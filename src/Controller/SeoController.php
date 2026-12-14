@@ -11,7 +11,10 @@ class SeoController extends AppController
 {
     public function robots(): Response
     {
-        $body = "User-agent: *\nDisallow: /admin\nDisallow: /sponsorship/proposal/\nAllow: /\n\nSitemap: " . Site::URL . "/sitemap.xml\n";
+        if (Site::isStaging()) {
+            return $this->response->withType('text/plain')->withStringBody("User-agent: *\nDisallow: /\n");
+        }
+        $body = "User-agent: *\nDisallow: /admin\nDisallow: /sponsorship/proposal/\nAllow: /\n\nSitemap: " . Site::url() . "/sitemap.xml\n";
 
         return $this->response->withType('text/plain')->withStringBody($body);
     }
@@ -27,7 +30,7 @@ class SeoController extends AppController
         }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($paths as $p) {
-            $xml .= '  <url><loc>' . htmlspecialchars(Site::URL . $p, ENT_XML1) . "</loc></url>\n";
+            $xml .= '  <url><loc>' . htmlspecialchars(Site::url() . $p, ENT_XML1) . "</loc></url>\n";
         }
         $xml .= "</urlset>\n";
 

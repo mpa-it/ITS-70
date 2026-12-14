@@ -15,17 +15,18 @@ $items = [['/#agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<?php if (Site::isStaging()) : ?><meta name="robots" content="noindex, nofollow"><?php endif; ?>
 <title><?= h($title) ?></title>
 <meta name="description" content="<?= h($desc) ?>">
 <meta name="theme-color" content="#013880">
-<link rel="canonical" href="<?= h(Site::URL . $this->request->getPath()) ?>">
+<link rel="canonical" href="<?= h(Site::url() . $this->request->getPath()) ?>">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="<?= h(Site::NAME) ?>">
 <meta property="og:title" content="<?= h($title) ?>">
 <meta property="og:description" content="<?= h($desc) ?>">
-<meta property="og:url" content="<?= h(Site::URL . $this->request->getPath()) ?>">
-<meta property="og:image" content="<?= h(Site::URL) ?>/media/hero-home-poster.jpg">
+<meta property="og:url" content="<?= h(Site::url() . $this->request->getPath()) ?>">
+<meta property="og:image" content="<?= h(Site::url()) ?>/media/hero-home-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>

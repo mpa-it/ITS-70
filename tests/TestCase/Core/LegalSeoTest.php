@@ -26,6 +26,31 @@ class LegalSeoTest extends AppTestCase
         $this->assertResponseContains('/sitemap.xml');
     }
 
+    public function testStagingModeBlocksIndexingAndUsesConfiguredUrl(): void
+    {
+        putenv('APP_STAGING=true');
+        putenv('APP_FULL_BASE_URL=https://stagits.example.test/');
+        try {
+            $this->get('/robots.txt');
+            $this->assertResponseContains('Disallow: /');
+            $this->assertResponseNotContains('Allow: /');
+            $this->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+            $this->get('/');
+            $this->assertResponseContains('<meta name="robots" content="noindex, nofollow">');
+            $this->assertResponseContains('href="https://stagits.example.test/"');
+        } finally {
+            putenv('APP_STAGING');
+            putenv('APP_FULL_BASE_URL');
+        }
+    }
+
+    public function testProductionModeIsIndexableByDefault(): void
+    {
+        $this->get('/');
+        $this->assertResponseNotContains('name="robots"');
+        $this->assertResponseContains('https://www.tekniksipilits70th.com/');
+    }
+
     public function testSitemapListsPublicPagesOnly(): void
     {
         (new AgendaSeeder())->run();
