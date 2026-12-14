@@ -6,12 +6,19 @@ $this->assign('title', 'Kebijakan Privasi · ' . Site::NAME);
 $this->assign('description', 'Kebijakan privasi situs Goes to 70th Teknik Sipil ITS sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.');
 ?>
 <main id="isi">
-<section class="section">
-  <div class="container prose">
-    <div class="s-head"><p class="tag s-head__no">Privasi</p>
-      <div><h1 class="display">Kebijakan Privasi</h1>
-      <p>Sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p></div></div>
-
+<section class="phero">
+  <div class="phero__aurora" aria-hidden="true"></div>
+  <div class="wrap phero__grid phero__grid--solo">
+    <div>
+      <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Privasi</nav>
+      <h1 class="display" data-split>Kebijakan Privasi</h1>
+      <p class="lead" data-reveal>Sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi.</p>
+    </div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+  <div class="prose">
     <h2>1. Pengendali data</h2>
     <p>Pengendali data adalah Panitia 70th Teknik Sipil ITS, Departemen Teknik Sipil, Institut Teknologi Sepuluh Nopember, yang mengelola situs ini.</p>
 
@@ -53,6 +60,7 @@ $this->assign('description', 'Kebijakan privasi situs Goes to 70th Teknik Sipil 
 
     <h2>8. Kontak</h2>
     <p>Permintaan terkait data pribadi dapat disampaikan melalui <a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a> atau WhatsApp <?= h(Site::WA_NAME) ?> (<a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>"><?= h(Site::WA_DISPLAY) ?></a>).</p>
+  </div>
   </div>
 </section>
 </main>

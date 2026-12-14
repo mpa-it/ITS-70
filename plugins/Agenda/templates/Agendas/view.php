@@ -14,23 +14,30 @@ $this->assign('description', $agenda->title . ', ' . IdDate::long($agenda->start
 $this->assign('nav', 'agenda');
 $wa = 'https://wa.me/' . Site::WA_NUMBER . '?text=' . rawurlencode('Halo Admin 70th Teknik Sipil ITS, saya ingin bertanya tentang ' . $agenda->title . '.');
 ?>
+<?php
+$photos = ['halaman', 'civil', 'gerbang', 'departemen', 'ring'];
+$photo = $photos[((int)$agenda->seq) % count($photos)];
+?>
 <main id="isi">
-<section class="page-hero">
-  <p class="page-hero__sta" aria-hidden="true">Stasiun<b>0+<?= sprintf('%02d', $agenda->seq) ?></b></p>
-  <div class="container">
-    <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / <a href="/#agenda">Agenda</a> / <?= sprintf('%02d', $agenda->seq) ?></nav>
-    <h1 class="display"><?= h($agenda->title) ?></h1>
-    <p class="tag tag--light">Rangkaian <?= h(Site::NAME) ?> · <?= h(Site::TAGLINE) ?></p>
-    <dl class="spec">
-      <div><dt>Tanggal</dt><dd><?= h(IdDate::long($agenda->starts_on)) ?></dd></div>
-      <div><dt>Lokasi</dt><dd><?= h($agenda->venue) ?></dd></div>
-      <div><dt>Status</dt><dd>Informasi &amp; pendaftaran segera dibuka</dd></div>
-    </dl>
+<section class="phero">
+  <div class="phero__aurora" aria-hidden="true"></div>
+  <p class="phero__big" aria-hidden="true" data-parallax="0.12"><?= sprintf('%02d', $agenda->seq) ?></p>
+  <div class="wrap phero__grid">
+    <div>
+      <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / <a href="/#agenda">Agenda</a> / <?= sprintf('%02d', $agenda->seq) ?></nav>
+      <h1 class="display" data-split><?= h($agenda->title) ?></h1>
+      <p class="eyebrow phero__sub">Rangkaian <?= h(Site::NAME) ?> · <?= h(Site::TAGLINE) ?></p>
+      <dl class="spec" data-stagger>
+        <div data-reveal><dt>Tanggal</dt><dd><?= h(IdDate::long($agenda->starts_on)) ?></dd></div>
+        <div data-reveal><dt>Lokasi</dt><dd><?= h($agenda->venue) ?></dd></div>
+        <div data-reveal><dt>Status</dt><dd>Informasi &amp; pendaftaran segera dibuka</dd></div>
+      </dl>
+    </div>
+    <div class="arch-wrap"><span class="arch-frame" aria-hidden="true" data-reveal="fade"></span><div class="arch" data-reveal="mask"><img src="/photo/<?= h($photo) ?>.webp" alt="" width="1600" height="900" decoding="async" data-parallax="0.06"></div></div>
   </div>
-  <svg class="hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 120C380 14 960-26 1440 74V120Z"/></svg>
 </section>
 <section class="section section--tight">
-  <div class="container layout">
+  <div class="wrap layout">
     <article class="prose">
       <h2>Tentang agenda</h2>
 <?php if ($agenda->note) :
@@ -64,12 +71,13 @@ endif; ?>
     </aside>
   </div>
 </section>
-<section class="sponsor on-dark" aria-labelledby="judul-sponsor">
-  <div class="container"><div class="sponsor__inner">
-    <p class="tag tag--light">Kemitraan</p>
-    <h2 class="display" id="judul-sponsor">Sponsor <?= h($agenda->title) ?></h2>
-    <p>Tumbuh bersama 70 tahun Teknik Sipil ITS.</p>
-    <a class="btn btn--light" href="/sponsorship">Jadi Sponsor 70th</a>
+<section class="cta on-dark" aria-labelledby="judul-sponsor">
+  <img class="cta__img" src="/photo/departemen.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.1">
+  <div class="wrap"><div class="cta__inner">
+    <p class="eyebrow eyebrow--light" data-reveal>Kemitraan</p>
+    <h2 class="display h-xl" id="judul-sponsor" data-split>Sponsor <?= h($agenda->title) ?></h2>
+    <p data-reveal>Tumbuh bersama 70 tahun Teknik Sipil ITS.</p>
+    <a class="btn btn--light" href="/sponsorship" data-reveal>Jadi Sponsor 70th</a>
   </div></div>
 </section>
 </main>

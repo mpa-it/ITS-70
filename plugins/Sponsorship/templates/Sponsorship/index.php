@@ -24,33 +24,38 @@ $err = static function (string $k) use ($errors): string {
 };
 ?>
 <main id="isi">
-<section class="page-hero">
-  <div class="container">
-    <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Sponsorship</nav>
-    <h1 class="display h-page">Tumbuh bersama<br>70 tahun Teknik Sipil ITS</h1>
-    <p class="tag tag--light">Rangkaian <?= h(Site::NAME) ?> · <?= h(Site::TAGLINE) ?></p>
-    <p class="btn-row"><a class="btn btn--light" href="#minat">Ajukan minat sponsorship</a></p>
+<section class="phero">
+  <div class="phero__aurora" aria-hidden="true"></div>
+  <p class="phero__big" aria-hidden="true" data-parallax="0.12">70</p>
+  <div class="wrap phero__grid">
+    <div>
+      <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Sponsorship</nav>
+      <h1 class="display" data-split>Tumbuh bersama 70 tahun Teknik Sipil ITS</h1>
+      <p class="eyebrow phero__sub">Rangkaian <?= h(Site::NAME) ?> · <?= h(Site::TAGLINE) ?></p>
+      <p class="btn-row" data-reveal><a class="btn btn--primary" href="#minat">Ajukan minat sponsorship</a></p>
+    </div>
+    <div class="arch-wrap"><span class="arch-frame" aria-hidden="true" data-reveal="fade"></span><div class="arch" data-reveal="mask"><img src="/photo/ring.webp" alt="" width="1600" height="900" decoding="async" data-parallax="0.06"></div></div>
   </div>
-  <svg class="hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 120C380 14 960-26 1440 74V120Z"/></svg>
 </section>
 
 <section class="section section--tight">
-  <div class="container">
-    <div class="s-head"><p class="tag s-head__no">01 — Mengapa sponsor</p>
-      <div><h2 class="display">Satu sponsorship, sembilan momen bersama keluarga besar Teknik Sipil ITS</h2></div></div>
-    <ul class="why">
-      <li><h3>9 agenda · 11 bulan</h3><p>Dari Soft Launching Logo 70th (13 Desember 2026) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
-      <li><h3>Jaringan alumni lintas generasi</h3><p>Alumni Teknik Sipil ITS sejak 1957 berkiprah sebagai pengambil keputusan di BUMN, kontraktor, konsultan, pemerintah, dan akademisi.</p></li>
-      <li><h3>Eksposur terukur</h3><p>Logo Anda tampil di portal digital Teknik Sipil ITS 70th. Laporan tayangan &amp; klik bulanan dapat disepakati bersama panitia.</p></li>
-      <li><h3>Kontribusi nyata</h3><p>Mendukung pengembangan Departemen Teknik Sipil ITS menuju Roadmap 100 Tahun dan kegiatan sosial Civil Care.</p></li>
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="eyebrow" data-reveal>Mengapa sponsor</p><h2 class="display h-xl" data-split>Satu sponsorship, sembilan momen bersama keluarga besar Teknik Sipil ITS</h2></div>
+    </div>
+    <ul class="why" data-stagger>
+      <li data-reveal><h3>9 agenda · 11 bulan</h3><p>Dari Soft Launching Logo 70th (13 Desember 2026) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
+      <li data-reveal><h3>Jaringan alumni lintas generasi</h3><p>Alumni Teknik Sipil ITS sejak 1957 berkiprah sebagai pengambil keputusan di BUMN, kontraktor, konsultan, pemerintah, dan akademisi.</p></li>
+      <li data-reveal><h3>Eksposur terukur</h3><p>Logo Anda tampil di portal digital Teknik Sipil ITS 70th. Laporan tayangan &amp; klik bulanan dapat disepakati bersama panitia.</p></li>
+      <li data-reveal><h3>Kontribusi nyata</h3><p>Mendukung pengembangan Departemen Teknik Sipil ITS menuju Roadmap 100 Tahun dan kegiatan sosial Civil Care.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="section section--paper2" aria-labelledby="judul-paket">
-  <div class="container">
-    <div class="s-head"><p class="tag s-head__no">02 — Paket</p>
-      <div><h2 class="display" id="judul-paket">Paket sponsorship</h2><p>Nilai dapat dinegosiasikan.</p></div></div>
+<section class="section section--ivory" aria-labelledby="judul-paket">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="eyebrow" data-reveal>Paket</p><h2 class="display h-xl" id="judul-paket" data-split>Paket sponsorship</h2></div><p class="lead" data-reveal>Nilai dapat dinegosiasikan.</p></div>
     <div class="table-wrap" role="region" aria-label="Tabel benefit paket sponsorship" tabindex="0">
       <table class="pkg">
         <caption class="visually-hidden">Benefit setiap paket sponsorship</caption>
@@ -79,11 +84,11 @@ $err = static function (string $k) use ($errors): string {
 </section>
 
 <section class="section" id="minat" aria-labelledby="judul-minat">
-  <div class="container layout">
-    <div>
-      <p class="tag">03 — Formulir minat</p>
-      <h2 class="display" id="judul-minat">Ajukan minat sponsorship</h2>
-      <p>Isi formulir berikut; panitia akan menghubungi Anda melalui e-mail atau WhatsApp. Anda juga dapat meminta proposal (PDF) yang kami kirim lewat tautan pribadi berumur 30 hari.</p>
+  <div class="wrap apply">
+    <div class="apply__intro">
+      <p class="eyebrow" data-reveal>Formulir minat</p>
+      <h2 class="display h-xl" id="judul-minat" data-split>Ajukan minat sponsorship</h2>
+      <p class="lead" data-reveal>Isi formulir berikut; panitia akan menghubungi Anda melalui e-mail atau WhatsApp. Anda juga dapat meminta proposal (PDF) yang kami kirim lewat tautan pribadi berumur 30 hari.</p>
     </div>
     <?= $this->Form->create(null, ['url' => '/sponsorship', 'class' => 'form', 'novalidate' => true]) ?>
       <?= $this->Flash->render() ?>

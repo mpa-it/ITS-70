@@ -18,19 +18,28 @@ $items = [['/#agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo'
 <title><?= h($title) ?></title>
 <meta name="description" content="<?= h($desc) ?>">
 <meta name="theme-color" content="#013880">
+<link rel="canonical" href="<?= h(Site::URL . $this->request->getPath()) ?>">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="<?= h(Site::NAME) ?>">
+<meta property="og:title" content="<?= h($title) ?>">
+<meta property="og:description" content="<?= h($desc) ?>">
+<meta property="og:url" content="<?= h(Site::URL . $this->request->getPath()) ?>">
+<meta property="og:image" content="<?= h(Site::URL) ?>/media/hero-home-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <?= $this->fetch('head') ?>
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/luxe.css">
-<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css">
 <script src="/js/site.js" defer></script>
 </head>
 <body class="<?= h($this->fetch('bodyClass')) ?>">
 <a class="skip-link" href="#isi">Lewati ke konten</a>
-<header class="site-header site-header--solid">
-  <div class="container">
+<div class="progress" aria-hidden="true"></div>
+<header class="site-header">
+  <div class="wrap">
     <a class="brand" href="/">
       <span class="brand__its"><img src="/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44"></span>
       <span class="brand__sep" aria-hidden="true"></span>
@@ -50,29 +59,36 @@ $items = [['/#agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo'
 </header>
 <?= $this->fetch('content') ?>
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer__org">
-      <img src="/logo/its-teknik-sipil-putih.png" alt="<?= h(Site::ITS_ALT) ?>" width="250" height="76">
+  <div class="footer__org">
+    <div class="wrap">
+      <img class="org-its" src="/logo/its-teknik-sipil-warna.png" alt="<?= h(Site::ITS_ALT) ?>" width="210" height="64" loading="lazy">
+      <img class="org-70" src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="102" height="96" loading="lazy">
       <div><span class="tag">Diselenggarakan oleh</span>
         <p>Departemen Teknik Sipil, Fakultas Teknik Sipil, Perencanaan, dan Kebumian (FTSPK) &ndash; Institut Teknologi Sepuluh Nopember, Surabaya, bersama Panitia 70th Teknik Sipil ITS.</p></div>
     </div>
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <div class="plate footer__logo"><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216"><i aria-hidden="true"></i></div>
+  </div>
+  <div class="footer__main">
+    <p class="footer__mark" aria-hidden="true">1957 · 2027</p>
+    <div class="wrap">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__lead">Sambung Rasa <em>Sambang Kampus</em></p>
+          <a class="link-arrow" href="/sponsorship">Jadi Sponsor 70th</a>
+        </div>
+        <div><h2>Rangkaian 70th</h2><?= $this->cell('Agenda.FooterAgendas') ?></div>
+        <div><h2>Tautan penting</h2><ul>
+          <li><a href="/identitas-logo">Identitas Logo</a></li><li><a href="/sponsorship">Sponsorship</a></li>
+          <li><a href="/panitia">Susunan Panitia</a></li><li><a href="/privasi">Kebijakan Privasi</a></li>
+          <?php if ((new \App\Service\Settings())->flag('feature.verifikasi')) : ?><li><a href="/verifikasi">Verifikasi Sertifikat</a></li><?php endif; ?></ul></div>
+        <div><h2>Narahubung</h2><ul>
+          <li><?= h(Site::WA_NAME) ?> · <a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>"><?= h(Site::WA_DISPLAY) ?></a></li>
+          <li><a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a></li>
+          <li><a href="<?= h(Site::INSTAGRAM) ?>" rel="noopener">Instagram @civilits70</a></li>
+          <li><a href="<?= h(Site::TIKTOK) ?>" rel="noopener">TikTok @civilits70</a></li>
+          <li><a href="<?= h(Site::YOUTUBE) ?>" rel="noopener">YouTube @civilits70</a></li></ul></div>
       </div>
-      <div><h2>Rangkaian 70th</h2><?= $this->cell('Agenda.FooterAgendas') ?></div>
-      <div><h2>Tautan penting</h2><ul>
-        <li><a href="/identitas-logo">Identitas Logo</a></li><li><a href="/sponsorship">Sponsorship</a></li>
-        <li><a href="/panitia">Susunan Panitia</a></li><li><a href="/privasi">Kebijakan Privasi</a></li>
-        <?php if ((new \App\Service\Settings())->flag('feature.verifikasi')) : ?><li><a href="/verifikasi">Verifikasi Sertifikat</a></li><?php endif; ?></ul></div>
-      <div><h2>Narahubung</h2><ul>
-        <li><?= h(Site::WA_NAME) ?> · <a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>"><?= h(Site::WA_DISPLAY) ?></a></li>
-        <li><a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a></li>
-        <li><a href="<?= h(Site::INSTAGRAM) ?>" rel="noopener">Instagram @civilits70</a></li>
-        <li><a href="<?= h(Site::TIKTOK) ?>" rel="noopener">TikTok @civilits70</a></li>
-        <li><a href="<?= h(Site::YOUTUBE) ?>" rel="noopener">YouTube @civilits70</a></li></ul></div>
+      <div class="footer__bottom"><span>© <?= date('Y') ?> Panitia 70th Teknik Sipil ITS</span><span>SAMBUNG RASA SAMBANG KAMPUS · 1957 - 2027</span></div>
     </div>
-    <div class="footer__bottom"><span>© <?= date('Y') ?> Panitia 70th Teknik Sipil ITS</span><span>SAMBUNG RASA SAMBANG KAMPUS · 1957 - 2027</span></div>
   </div>
 </footer>
 </body>

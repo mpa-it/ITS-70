@@ -20,7 +20,7 @@ foreach ($agendas as $i => $a) {
 }
 ?>
 <svg class="span-graphic" viewBox="0 20 1200 230" role="img" aria-label="Lini masa <?= $n ?> agenda, digambar sebagai jembatan lengkung">
-<path class="arch" d="M40 170 Q600 -60 1160 170"/><line class="deck" x1="20" y1="170" x2="1180" y2="170"/>
+<path class="arch" pathLength="1" d="M40 170 Q600 -60 1160 170"/><line class="deck" x1="20" y1="170" x2="1180" y2="170"/>
 <?php foreach ($agendas as $i => $a) :
     $x = 100 + (int)round($i * $step);
     $t = ($x - 40) / 1120;
@@ -37,7 +37,7 @@ foreach ($agendas as $i => $a) {
 <path class="now" d="M<?= $kini ?> 150 l7 -9 l-7 -9 l-7 9 z"/><text class="now-lbl" x="<?= $kini ?>" y="122">KINI</text>
 <?php endif; ?>
 </svg>
-<ol class="rows">
+<ol class="rows" data-reveal="fade">
 <?php $year = null; foreach ($agendas as $a) :
     $y = $a->starts_on->format('Y');
     if ($y !== $year) :
