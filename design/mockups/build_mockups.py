@@ -56,18 +56,16 @@ def header(solid=False, current=""):
     li = "".join(
         f'<li><a href="{h}"{" aria-current=&quot;page&quot;" if h == current else ""}>{n}</a></li>'.replace("&quot;", '"')
         for h, n in NAV)
-    return f"""<header class="site-header{' site-header--solid' if solid else ''}">
+    return f"""<header class="site-header site-header--solid">
   <div class="container">
     <a class="brand" href="index.html">
       <span class="brand__its">
-        <img class="on-photo" src="assets/logo/its-teknik-sipil-putih.png" alt="" width="145" height="44">
-        <img class="on-solid" src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
+        <img src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
       </span>
       <span class="brand__sep" aria-hidden="true"></span>
       <span class="visually-hidden">Beranda · Goes to 70th Teknik Sipil ITS, Departemen Teknik Sipil ITS</span>
       <span class="brand__70">
-        <img class="on-photo" src="assets/logo/mark-white.svg" alt="" width="58" height="36">
-        <img class="on-solid" src="assets/logo/mark-color.svg" alt="" width="58" height="36">
+        <img src="assets/logo/mark-color.svg" alt="" width="58" height="36">
       </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span></button>
@@ -91,7 +89,7 @@ def footer():
     </div>
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216">
+        <div class="plate footer__logo"><img src="assets/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216"><i aria-hidden="true"></i></div>
       </div>
       <div><h2>Rangkaian 70th</h2><ul>{ag}</ul></div>
       <div><h2>Tautan penting</h2><ul>
@@ -163,7 +161,6 @@ def home():
 <section class="hero">
   <video class="hero__video" data-hero data-src-webm="assets/media/hero-home.webm" data-src-mp4="assets/media/hero-home.mp4"
          poster="assets/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-  <img class="hero__watermark" src="assets/logo/mark-white.svg" alt="" aria-hidden="true">
   <div class="container hero__grid">
     <div class="hero__inner">
       <p class="tag tag--light">Goes to 70th · Teknik Sipil ITS</p>
@@ -179,7 +176,8 @@ def home():
         <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
       </div>
     </div>
-    <p class="hero__rail" aria-hidden="true">Puncak 70th — 20 November 2027 — Graha ITS</p>
+    <div class="plate hero__logo"><img src="assets/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="360" height="339"><i aria-hidden="true"></i>
+      <p class="plate__cap" aria-hidden="true"><span>The Connecting Span</span><span>1957 — 2027</span></p></div>
   </div>
   <div class="hero__ruler" aria-hidden="true"></div>
   {ARC}

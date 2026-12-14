@@ -81,7 +81,6 @@ html:not(.js) .nav-toggle { display: none; }
 .hero__watermark { position: absolute; right: -4%; top: 10%; width: min(54vw, 680px); opacity: .09; z-index: -1; pointer-events: none; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: var(--sp-6); align-items: end; }
 .hero__inner { display: grid; gap: var(--sp-5); max-width: 1120px; }
-@media (min-width: 700px) { .hero h1 span { white-space: nowrap; } }
 .hero h1 { font-size: clamp(2.7rem, .5rem + 8.4vw, 7.6rem); color: #fff; margin: 0; }
 .hero h1 span { display: block; }
 .hero h1 em { font-style: normal; color: var(--sky-300); }
@@ -318,3 +317,19 @@ html:not(.js) .nav-toggle { display: none; }
 .swatch__chip--mist { background: var(--mist); }
 .pillar p:not(.tag) { min-height: 7.6em; }
 @media (max-width: 860px) { .pillar p:not(.tag) { min-height: 0; } }
+
+/* --- Revisi: logo 70 tahun berwarna asli (header putih, pelat logo di hero & footer) --- */
+.site-header { color: var(--navy-900); background: #fff; border-bottom-color: var(--hair); }
+.hero__grid { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); align-items: center; gap: var(--sp-7); }
+.hero h1 { font-size: clamp(2.6rem, .6rem + 6.6vw, 6rem); }
+.hero__inner { max-width: none; }
+.hero__logo { padding: var(--sp-6); box-shadow: 0 30px 60px rgb(1 20 50 / .35); }
+.hero__logo img { max-width: 340px; }
+.hero__logo .plate__cap { position: static; transform: none; width: 100%; margin-top: var(--sp-4); padding: var(--sp-3) 0 0; border-top: 1px solid var(--hair); }
+.footer__logo { padding: var(--sp-5); max-width: 280px; }
+.footer__logo img { width: 100%; margin: 0; }
+@media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } .hero__logo { max-width: 320px; } }
+@media (max-width: 460px) { .hero__logo { padding: var(--sp-4); } }
+.hero__logo .plate__cap { display: flex; justify-content: space-between; gap: var(--sp-3); margin-bottom: 0; font: 500 .68rem/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--navy-900); }
+.hero h1 { font-size: clamp(2.6rem, .6rem + 5.4vw, 5.2rem); }
+@media (min-width: 700px) { .hero h1 span { white-space: nowrap; } }
