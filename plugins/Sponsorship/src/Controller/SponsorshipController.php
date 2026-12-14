@@ -11,7 +11,7 @@ use App\Service\SpamGuard;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
-use Sponsorship\Model\SponsorTables;
+use Sponsorship\Model\SponsorTablesTrait;
 use Sponsorship\Service\DownloadLog;
 use Sponsorship\Service\LeadService;
 use Sponsorship\Service\ProposalLink;
@@ -19,7 +19,7 @@ use Sponsorship\Service\ProposalStorage;
 
 class SponsorshipController extends AppController
 {
-    use SponsorTables;
+    use SponsorTablesTrait;
 
     public function index(): ?Response
     {

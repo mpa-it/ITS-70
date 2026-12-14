@@ -10,7 +10,7 @@ use Sponsorship\Model\Entity\SponsorPackage;
 use Sponsorship\Model\Table\SponsorLeadsTable;
 
 /** Akses bertipe ke tabel Sponsorship (PHPStan level 8 tanpa baseline). */
-trait SponsorTables
+trait SponsorTablesTrait
 {
     use LocatorAwareTrait;
 

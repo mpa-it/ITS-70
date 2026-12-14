@@ -8,12 +8,12 @@ use App\Service\AuditLogger;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Response;
 use Sponsorship\Model\Entity\SponsorLead;
-use Sponsorship\Model\SponsorTables;
+use Sponsorship\Model\SponsorTablesTrait;
 
 /** Super Admin + Admin. Data pribadi: setiap pembukaan detail dicatat di audit log. */
 class LeadsController extends AppController
 {
-    use SponsorTables;
+    use SponsorTablesTrait;
 
     public function index(): void
     {

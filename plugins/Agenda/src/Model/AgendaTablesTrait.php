@@ -9,7 +9,7 @@ use Cake\ORM\Locator\LocatorAwareTrait;
 use LogicException;
 
 /** Akses bertipe ke AgendasTable (menjaga PHPStan level 8 tanpa baseline). */
-trait AgendaTables
+trait AgendaTablesTrait
 {
     use LocatorAwareTrait;
 

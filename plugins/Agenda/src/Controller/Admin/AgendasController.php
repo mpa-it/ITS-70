@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Agenda\Controller\Admin;
 
-use Agenda\Model\AgendaTables;
+use Agenda\Model\AgendaTablesTrait;
 use App\Controller\Admin\AppController;
 use App\Service\AuditLogger;
 use App\Service\Clock;
@@ -13,7 +13,7 @@ use Cake\Http\Response;
 /** Super Admin + Admin. Slug dan urutan tidak dapat diubah dari form (menjaga URL & tautan lama). */
 class AgendasController extends AppController
 {
-    use AgendaTables;
+    use AgendaTablesTrait;
 
     public function index(): void
     {

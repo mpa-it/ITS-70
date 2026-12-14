@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Agenda\Controller;
 
-use Agenda\Model\AgendaTables;
+use Agenda\Model\AgendaTablesTrait;
 use Agenda\Service\AgendaTimeline;
 use App\Controller\AppController;
 use App\Service\Clock;
@@ -13,7 +13,7 @@ use Cake\Http\Response;
 
 class AgendasController extends AppController
 {
-    use AgendaTables;
+    use AgendaTablesTrait;
 
     public function view(string $slug): void
     {
