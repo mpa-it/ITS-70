@@ -344,3 +344,38 @@ html:not(.js) .nav-toggle { display: none; }
 @media (min-width: 700px) { .hero h1 span { white-space: nowrap; } }
 .hero__arc { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(60px, 9vw, 126px); z-index: 0; }
 .hero__arc path { fill: var(--paper); }
+
+/* --- Sponsorship & formulir (komponen dari design system; tanpa mockup terpisah) --- */
+.why { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--sp-5); list-style: none; padding: 0; margin: var(--sp-6) 0 0; }
+.why li { border-top: 2px solid var(--navy-900); padding-top: var(--sp-4); }
+.why h3 { margin: 0 0 var(--sp-2); font: 700 1.15rem/1.2 var(--font-display); color: var(--navy-900); }
+.why p { margin: 0; color: var(--ink-700); }
+.table-wrap { overflow-x: auto; margin-top: var(--sp-6); background: #fff; border: 1px solid var(--hair); }
+.table-wrap:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 2px; }
+.pkg { border-collapse: collapse; width: 100%; min-width: 860px; font-size: .95rem; }
+.pkg th, .pkg td { padding: .7rem .9rem; border-bottom: 1px solid var(--hair); text-align: center; vertical-align: middle; }
+.pkg thead th { background: var(--navy-900); color: #fff; font: 700 .95rem/1.2 var(--font-display); text-transform: uppercase; letter-spacing: .04em; }
+.pkg thead th small { font: 500 .78rem var(--font-mono); letter-spacing: .04em; color: #CFE0F8; text-transform: none; }
+.pkg tbody th { text-align: left; font-weight: 500; color: var(--ink-900); }
+.pkg thead th:first-child { text-align: left; }
+.pkg__grp th { background: #EEF4FC; color: var(--navy-900); font: 600 .75rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; text-align: left; }
+.form { display: grid; gap: var(--sp-4); background: #fff; border: 1px solid var(--hair); padding: var(--sp-6); }
+.form__row { display: grid; gap: .35rem; }
+.form label { font: 600 .85rem var(--font-body); color: var(--ink-900); }
+.form small { font-weight: 400; color: var(--ink-500); }
+.form input[type="text"], .form input[type="email"], .form input[type="tel"], .form select, .form textarea { font: inherit; padding: .7rem .8rem; border: 1.5px solid var(--ink-500); background: #fff; color: var(--ink-900); border-radius: 0; width: 100%; }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 3px solid var(--blue-600); outline-offset: 1px; }
+.form [aria-invalid="true"] { border-color: #B42318; }
+.form__err { margin: 0; color: #B42318; font-size: .85rem; }
+.form__check { display: flex; gap: .6rem; align-items: flex-start; }
+.form__check input { margin-top: .25rem; width: 1.1rem; height: 1.1rem; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.layout:has(> .form) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+@media (max-width: 960px) { .layout:has(> .form) { grid-template-columns: 1fr; } }
+
+.flash { margin: 0 0 1rem; padding: .8rem 1rem; border: 1px solid var(--hair); border-left-width: 4px; background: #fff; color: var(--ink-900); }
+.flash--success { border-left-color: #067647; }
+.flash--error { border-left-color: #B42318; }
+.flash--warning { border-left-color: #B54708; }
+.flash--info { border-left-color: var(--blue-600); }
+.page-hero h1.h-page { font-size: clamp(2.4rem, 1rem + 4vw, 4.4rem); }
