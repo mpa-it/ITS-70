@@ -333,3 +333,16 @@ html:not(.js) .nav-toggle { display: none; }
 .hero__logo .plate__cap { display: flex; justify-content: space-between; gap: var(--sp-3); margin-bottom: 0; font: 500 .68rem/1.2 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--navy-900); }
 .hero h1 { font-size: clamp(2.6rem, .6rem + 5.4vw, 5.2rem); }
 @media (min-width: 700px) { .hero h1 span { white-space: nowrap; } }
+
+/* --- Revisi #3: logo menyatu dengan hero (panel lengkung di tepi kanan, tanpa kartu tempelan) --- */
+.hero__grid { grid-template-columns: minmax(0, 1fr); }
+.hero__lead { max-width: 34rem; }
+.hero__logo { position: absolute; z-index: 1; right: 0; top: var(--header-h); bottom: 0; width: 42%; max-width: none; padding: 0 clamp(var(--sp-5), 4vw, var(--sp-8)) 0 clamp(var(--sp-7), 8vw, 140px); border: 0; box-shadow: none; display: grid; place-items: center; align-content: center;
+  background: linear-gradient(180deg, #fff 0%, #EDF3FB 50%, #fff 100%); clip-path: ellipse(100% 78% at 100% 50%); }
+.hero__logo::before, .hero__logo::after, .hero__logo > i, .hero__logo .plate__cap { display: none; }
+.hero__logo img { width: 100%; max-width: 420px; padding-bottom: 40px; }
+@media (max-width: 1100px) { .hero__lead { max-width: 30rem; } .hero__logo { width: 38%; } }
+@media (max-width: 860px) {
+  .hero__logo { position: relative; top: auto; bottom: auto; right: auto; width: auto; margin: var(--sp-7) calc(var(--gutter, 20px) * -1) calc(var(--sp-8) * -1 - 40px); padding: var(--sp-7) var(--sp-5) calc(var(--sp-7) + 48px); clip-path: ellipse(120% 100% at 50% 100%); max-width: none; }
+  .hero__logo img { max-width: 260px; padding: 0; }
+}

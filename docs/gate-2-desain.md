@@ -164,3 +164,9 @@ Lighthouse (mobile, throttling simulasi, **server lokal**, beranda): **Performan
 **Pemeriksaan ulang (otomatis, Chromium):** seluruh pemeriksaan lulus, 0 gagal (axe, overflow 320/390/1440, CSP-ready, tanpa pihak ketiga, perilaku video hero). Tangkapan layar diperbarui di `design/screens/`.
 
 **Belum diuji:** Lighthouse untuk versi ini; kontras teks hero di atas video bergerak; hanya Chromium.
+
+## 9. Revisi #3 - logo menyatu dengan hero (masukan: kartu logo "terlalu dipaksakan")
+
+**Diagnosis.** Pelat putih bertanda potong di hero terlihat seperti kartu yang ditempel di atas foto.
+**Perubahan.** Kartu dihapus. Logo berwarna asli kini berada pada **panel terang di tepi kanan hero dengan tepi kiri melengkung** (gema lengkung jembatan), mengalir dari header putih hingga lengkung putih di bawah hero; tanpa bingkai, tanda potong, maupun keterangan tambahan. Di layar ≤ 860 px panel menjadi pita terang melengkung di bawah teks. Footer tetap memakai pelat putih (di footer ini konteksnya katalog/identitas, bukan hero).
+**Pemeriksaan:** seluruh pemeriksaan otomatis lulus (axe, overflow, CSP, video). Kontras teks hero di atas video dan Lighthouse belum diukur ulang.
