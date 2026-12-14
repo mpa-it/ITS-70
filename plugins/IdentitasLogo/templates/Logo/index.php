@@ -18,47 +18,55 @@ $v = [
 ];
 ?>
 <main id="isi">
-<section class="section blueprint">
-  <div class="container">
-    <div class="s-head"><p class="tag s-head__no">Identitas logo</p>
-      <div><h1 class="display">The Connecting Span</h1>
-        <?php if ($meaning !== null) :
-            ?><?php foreach (preg_split('/\R{2,}/', $meaning) ?: [] as $p) :
+<section class="phero">
+  <div class="phero__aurora" aria-hidden="true"></div>
+  <p class="phero__big" aria-hidden="true" data-parallax="0.12">70</p>
+  <div class="wrap phero__grid">
+    <div>
+      <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Identitas Logo</nav>
+      <h1 class="display" data-split>The Connecting Span</h1>
+      <?php if ($meaning !== null) :
+            ?><div class="lead" data-reveal><?php foreach (preg_split('/\R{2,}/', $meaning) ?: [] as $p) :
     ?><p><?= nl2br(h($p)) ?></p><?php
-            endforeach; ?><?php
-        endif; ?>
-        <?php if ($winner !== null) :
+            endforeach; ?></div><?php
+      endif; ?>
+      <?php if ($winner !== null) :
             ?><p class="muted">Karya <strong><?= h($winner['name']) ?></strong><?= $winner['credit'] !== '' ? ' · ' . h($winner['credit']) : '' ?></p><?php
-        endif; ?>
-      </div></div>
+      endif; ?>
+    </div>
+    <div class="identity__logo" data-reveal><img src="/logo/logo-color.svg" alt="" width="360" height="339" decoding="async" data-parallax="-0.04"></div>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>Varian</p><h2 class="display h-xl" data-split>Empat varian resmi</h2></div><p class="lead" data-reveal>Unduh dalam format SVG (vektor) atau PNG transparan.</p></div>
     <div class="variants">
       <?php foreach ($v as [$k, $cls, $file, $alt, $cap, $dl]) : ?>
-      <figure class="variant"><div class="plate <?= h($cls) ?>"><img src="/logo/<?= h($file) ?>" alt="<?= h($alt) ?>" width="<?= $k === 'D' ? 160 : 300 ?>" height="<?= $k === 'D' ? 100 : 282 ?>"><i aria-hidden="true"></i></div>
+      <figure class="variant" data-reveal><div class="plate <?= h($cls) ?>"><img src="/logo/<?= h($file) ?>" alt="<?= h($alt) ?>" width="<?= $k === 'D' ? 160 : 300 ?>" height="<?= $k === 'D' ? 100 : 282 ?>" loading="lazy"><i aria-hidden="true"></i></div>
         <figcaption><b><?= h($k) ?></b><span><?= h($cap) ?></span>
-          <span class="btn-row"><a href="/logo/unduh/<?= h($dl) ?>.svg" download>SVG</a> · <a href="/logo/unduh/<?= h($dl) ?>.png" download>PNG</a></span></figcaption></figure>
+          <span class="btn-row"><a href="/logo/unduh/<?= h($dl) ?>.svg" download>SVG</a><a href="/logo/unduh/<?= h($dl) ?>.png" download>PNG</a></span></figcaption></figure>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
-<section class="section">
-  <div class="container">
-    <div class="s-head"><p class="tag s-head__no">Co-brand</p>
-      <div><h2 class="display">Bersama Departemen Teknik Sipil ITS</h2><p>Logo ITS dan Departemen Teknik Sipil selalu mendampingi logo 70th, dipisah garis tipis dan sejajar pada tinggi yang sama.</p></div></div>
-    <div class="cobrand">
-      <img src="/logo/its-teknik-sipil-warna.png" alt="<?= h(Site::ITS_ALT) ?>" width="184" height="56">
+<section class="section section--ivory">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>Co-brand</p><h2 class="display h-xl" data-split>Bersama Departemen Teknik Sipil ITS</h2></div><p class="lead" data-reveal>Logo ITS dan Departemen Teknik Sipil selalu mendampingi logo 70th, dipisah garis tipis dan sejajar pada tinggi yang sama.</p></div>
+    <div class="cobrand" data-reveal>
+      <img src="/logo/its-teknik-sipil-warna.png" alt="<?= h(Site::ITS_ALT) ?>" width="184" height="56" loading="lazy">
       <span class="cobrand__sep" aria-hidden="true"></span>
-      <img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS" width="60" height="56">
+      <img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS" width="60" height="56" loading="lazy">
     </div>
   </div>
 </section>
-<section class="section section--paper2">
-  <div class="container">
-    <div class="s-head"><p class="tag s-head__no">Aturan pemakaian</p><div><h2 class="display">Batasan pemakaian</h2></div></div>
+<section class="section">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>Aturan pemakaian</p><h2 class="display h-xl" data-split>Batasan pemakaian</h2></div></div>
     <div class="rules">
       <?php if ($rules) : ?>
-      <div class="clear-space"><div class="clear-space__inner"><img src="/logo/logo-color.svg" alt="Contoh ruang bebas logo" width="300" height="282"></div></div>
+      <div class="clear-space" data-reveal><div class="clear-space__inner"><img src="/logo/logo-color.svg" alt="Contoh ruang bebas logo" width="300" height="282" loading="lazy"></div></div>
       <?php endif; ?>
-      <div><ul class="rule-list">
+      <div data-reveal><ul class="rule-list">
         <?php if ($rules) : ?>
         <li><strong>Ruang bebas:</strong> sisakan jarak minimal setinggi angka "7" pada logo di semua sisi.</li>
         <li><strong>Ukuran minimum:</strong> lockup penuh 24 mm / 120 px lebar; ikon 70 saja 10 mm / 32 px lebar.</li>

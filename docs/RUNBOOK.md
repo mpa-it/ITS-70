@@ -1,4 +1,4 @@
-# RUNBOOK (dilengkapi lagi di Gerbang 6 setelah uji Hostinger)
+# RUNBOOK (deploy: lihat docs/gate-6-deploy.md)
 
 - **Cek kesehatan:** `GET /health` (200 `{"status":"ok"}`; 503 bila DB tidak terjangkau). Tanpa data sensitif.
 - **Deploy (idempoten):** tarik kode, `composer install --no-dev --optimize-autoloader`, `bin/cake migrations migrate` (aman diulang), `bin/cake cache clear_all`.

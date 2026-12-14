@@ -46,3 +46,14 @@ Subdomain staging dan akses Hostinger (hPanel/SSH/Git), versi PHP di paket, kred
 - **Huruf disamakan dengan logo 70th**: Montserrat (OFL, self-host) tebal kapital rapat untuk judul/label/tombol; kata penekanan memakai Montserrat miring emas (seperti subjudul miring pada logo); Inter tetap untuk teks isi. Cormorant (serif) sempat dicoba lalu dibuang atas permintaan.
 - Kontras: teks emas di atas terang memakai `--gold-700` (≥ 5:1); emas terang hanya di atas navy/untuk garis. E2E + axe: 132 pemeriksaan, 0 gagal setelah revisi.
 - Catatan: referensi Awwwards hanya bisa dibaca sebagai daftar situs + tag (tanpa detail visual), jadi arah desain mengikuti prinsip umum situs luxury (ruang lega, tipografi tegas, garis halus, aksen logam) dan bukan salinan situs tertentu. Mockup statis di `design/mockups/` **belum** disinkronkan.
+
+## 6. Redesain menyeluruh v2 ("Span")
+
+Perubahan: layout, komposisi, hierarki, interaksi dan UX dirancang ulang; konten, fungsi, DB, auth, dan admin tidak berubah.
+
+- Konsep: lengkung "connecting span" dari logo (jendela foto berbentuk lengkung, garis lengkung tergambar, numeral 1957/2027 berkontur sebagai kedalaman). Biru navy tetap dominan; emas hanya aksen (teks emas di latar terang memakai `--gold-700`).
+- CSS: `webroot/css/main.css` menggantikan `site.css` dan `luxe.css` (dihapus). JS: `webroot/js/site.js` ditulis ulang tanpa pustaka.
+- Gerak (hanya bila tidak `prefers-reduced-motion` dan ada IntersectionObserver): paralaks hero/foto, reveal judul per kata, masking foto, garis jembatan tergambar, kemiringan 3D logo (pointer halus), hitung mundur ke 20 Nov 2027 dengan animasi angka, bilah progres gulir, menu overlay mobile, view transition antarhalaman. Tanpa JS/gerak konten tetap tampil penuh.
+- Catatan teknis: elemen ber-`clip-path` tidak terdeteksi IntersectionObserver, sehingga yang diamati adalah elemen induknya.
+- Hasil uji: PHPUnit 95 OK; PHPStan level 8 bersih; PHPCS 0 galat; E2E 132 pemeriksaan, 0 gagal (axe 0 pelanggaran, desktop & mobile).
+- Belum diuji: Lighthouse ulang (LCP/CLS), peramban selain Chromium, perangkat nyata. Mockup di `design/mockups/` belum disinkronkan.
