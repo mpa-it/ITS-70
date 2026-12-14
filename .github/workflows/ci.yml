@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.2', '8.3']
+        php-version: ['8.3']  # PHPUnit 12 butuh PHP 8.3; produksi Hostinger disarankan 8.3 (8.2 berakhir dukungan keamanannya Des 2026)
     env:
       DATABASE_TEST_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC
       DATABASE_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC

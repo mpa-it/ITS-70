@@ -20,7 +20,7 @@
         "cakephp/cakephp-codesniffer": "^5.3",
         "cakephp/debug_kit": "^5.2",
         "josegonzalez/dotenv": "^4.0",
-        "phpunit/phpunit": "*"
+        "phpunit/phpunit": "^12.5"
     },
     "suggest": {
         "cakephp/repl": "Console tools for a REPL interface for CakePHP applications.",
