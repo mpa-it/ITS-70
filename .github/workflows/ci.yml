@@ -38,6 +38,7 @@ jobs:
           php-version: ${{ matrix.php-version }}
           extensions: mbstring, intl, pdo_mysql, pdo_sqlite, sodium, simplexml
           coverage: pcov
+          ini-values: pcov.directory=.
 
       - name: Composer validate + install
         run: |
@@ -58,10 +59,55 @@ jobs:
       - name: PHPUnit + cakupan
         run: vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
 
+      - name: Ambang cakupan (baris >= 80%)
+        run: |
+          php -r '$x=simplexml_load_file("coverage.xml");$m=$x->project->metrics;$p=100*(int)$m["coveredstatements"]/max(1,(int)$m["statements"]);printf("Cakupan baris: %.2f%%\n",$p);exit($p>=80?0:1);'
+
       - name: Migrasi dua kali (idempoten)
         run: |
           bin/cake migrations migrate
           bin/cake migrations migrate
+
+  e2e:
+    runs-on: ubuntu-24.04
+    needs: quality
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root
+          MARIADB_DATABASE: its70
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DATABASE_URL: mysql://root:ci-root@127.0.0.1/its70?encoding=utf8mb4&timezone=UTC
+      SECURITY_SALT: ci-only-salt-ci-only-salt-ci-only-salt-ci-only-salt-ci-only-salt-00
+      DEBUG: 'false'
+      APP_FULL_BASE_URL: http://127.0.0.1:8081
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_mysql, sodium, simplexml
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - name: Migrasi + seed
+        run: |
+          bin/cake migrations migrate
+          bin/cake agenda_seed && bin/cake sponsor_seed && bin/cake panitia_seed
+      - name: Jalankan server
+        run: |
+          nohup php -S 127.0.0.1:8081 -t webroot webroot/index.php > server.log 2>&1 &
+          sleep 3
+          curl -fsS http://127.0.0.1:8081/health
+      - name: Playwright + axe
+        run: |
+          mkdir -p /tmp/e2e && cd /tmp/e2e && npm init -y >/dev/null && npm i playwright axe-core >/dev/null
+          npx playwright install --with-deps chromium
+      - name: E2E (desktop + mobile)
+        run: NODE_PATH=/tmp/e2e/node_modules BASE=http://127.0.0.1:8081 AXE=/tmp/e2e/node_modules/axe-core/axe.min.js node e2e/run.js
 
   secrets:
     runs-on: ubuntu-24.04

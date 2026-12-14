@@ -27,7 +27,11 @@
     <source>
         <include>
             <directory suffix=".php">src/</directory>
-            <directory suffix=".php">plugins/*/src/</directory>
+            <directory suffix=".php">plugins/Agenda/src/</directory>
+            <directory suffix=".php">plugins/Sponsorship/src/</directory>
+            <directory suffix=".php">plugins/Panitia/src/</directory>
+            <directory suffix=".php">plugins/Konten/src/</directory>
+            <directory suffix=".php">plugins/IdentitasLogo/src/</directory>
         </include>
         <exclude>
             <file>src/Console/Installer.php</file>
