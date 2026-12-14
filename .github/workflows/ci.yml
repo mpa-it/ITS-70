@@ -30,7 +30,7 @@ jobs:
       DATABASE_TEST_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC
       DATABASE_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
 
       - uses: shivammathur/setup-php@v2
@@ -66,7 +66,7 @@ jobs:
   secrets:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
       - name: gitleaks
         uses: gitleaks/gitleaks-action@v2
