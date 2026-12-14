@@ -12,7 +12,7 @@ class PagesController extends AppController
         if ($path !== ['home']) {
             throw new NotFoundException();
         }
-        $this->set('title', 'Goes to 70th Teknik Sipil ITS');
+        $this->viewBuilder()->setLayout('public');
         $this->render('home');
     }
 }

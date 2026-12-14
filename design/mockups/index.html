@@ -16,18 +16,16 @@
 </head>
 <body class="">
 <a class="skip-link" href="#isi">Lewati ke konten</a>
-<header class="site-header">
+<header class="site-header site-header--solid">
   <div class="container">
     <a class="brand" href="index.html">
       <span class="brand__its">
-        <img class="on-photo" src="assets/logo/its-teknik-sipil-putih.png" alt="" width="145" height="44">
-        <img class="on-solid" src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
+        <img src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
       </span>
       <span class="brand__sep" aria-hidden="true"></span>
       <span class="visually-hidden">Beranda · Goes to 70th Teknik Sipil ITS, Departemen Teknik Sipil ITS</span>
       <span class="brand__70">
-        <img class="on-photo" src="assets/logo/mark-white.svg" alt="" width="58" height="36">
-        <img class="on-solid" src="assets/logo/mark-color.svg" alt="" width="58" height="36">
+        <img src="assets/logo/mark-color.svg" alt="" width="58" height="36">
       </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span></button>
@@ -40,16 +38,24 @@
 
 <main id="isi">
 <section class="hero">
-  <video class="hero__video" data-hero data-src-webm="assets/media/hero-home.webm" data-src-mp4="assets/media/hero-home.mp4"
-         poster="assets/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
-  <img class="hero__watermark" src="assets/logo/mark-white.svg" alt="" aria-hidden="true">
-  <div class="container hero__grid">
-    <div class="hero__inner">
-      <p class="tag tag--light">Goes to 70th · Teknik Sipil ITS</p>
-      <h1 class="display" id="judul-hero"><span>Sambung Rasa</span><span><em>Sambang Kampus</em></span></h1>
-      <p class="dim" aria-label="1957 sampai 2027, tujuh puluh tahun"><b>1957</b><i>70 TAHUN</i><b>2027</b></p>
-      <p class="hero__lead">Rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> menuju Puncak 70 Th Civil Reunion, <strong>20 November 2027</strong> di Graha ITS, Surabaya.</p>
-      <div class="btn-row hero__cta"><a class="btn btn--light" href="#agenda">Lihat Agenda 70th</a><a class="btn btn--ghost" href="identitas-logo.html">Identitas Logo</a></div>
+  <div class="hero__sky">
+    <div class="container hero__grid">
+      <div class="hero__inner">
+        <p class="tag">Goes to 70th · Teknik Sipil ITS</p>
+        <h1 class="display" id="judul-hero"><span>Sambung Rasa</span><span><em>Sambang Kampus</em></span></h1>
+        <p class="dim" aria-label="1957 sampai 2027, tujuh puluh tahun"><b>1957</b><i>70 TAHUN</i><b>2027</b></p>
+        <p class="hero__lead">Rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> menuju Puncak 70 Th Civil Reunion, <strong>20 November 2027</strong> di Graha ITS, Surabaya.</p>
+        <div class="btn-row hero__cta"><a class="btn btn--light" href="#agenda">Lihat Agenda 70th</a><a class="btn btn--ghost" href="identitas-logo.html">Identitas Logo</a></div>
+      </div>
+      <p class="hero__logo"><img src="assets/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="360" height="339"></p>
+    </div>
+  </div>
+  <div class="hero__deck">
+    <video class="hero__video" data-hero data-src-webm="assets/media/hero-home.webm" data-src-mp4="assets/media/hero-home.mp4"
+           poster="assets/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero__ruler" aria-hidden="true"></div>
+    <div class="container hero__deck-in">
+      <p class="hero__when">Puncak 70th · Civil Reunion<strong>20 November 2027 · Graha ITS</strong></p>
       <div class="countdown" data-countdown="2027-11-20T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju Civil Reunion">
         <p class="countdown__label">Menuju Puncak 70th · Civil Reunion</p>
         <div class="countdown__item"><span class="countdown__num" data-d>340</span><span class="countdown__unit">Hari</span></div>
@@ -58,10 +64,7 @@
         <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
       </div>
     </div>
-    <p class="hero__rail" aria-hidden="true">Puncak 70th — 20 November 2027 — Graha ITS</p>
   </div>
-  <div class="hero__ruler" aria-hidden="true"></div>
-  <svg class="hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 120C380 14 960-26 1440 74V120Z"/></svg>
 </section>
 
 <section class="section" id="agenda" aria-labelledby="judul-agenda">
@@ -137,7 +140,7 @@
     </div>
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216">
+        <div class="plate footer__logo"><img src="assets/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216"><i aria-hidden="true"></i></div>
       </div>
       <div><h2>Rangkaian 70th</h2><ul><li><a href="agenda-launching.html">Soft Launching Logo 70th</a></li><li><a href="agenda-bukber.html">Civil Bukber</a></li><li><a href="agenda-halalbihalal.html">Halal Bihalal</a></li><li><a href="agenda-golf.html">Civil Golf</a></li><li><a href="agenda-civilcare.html">Baksos (Civil Care)</a></li><li><a href="agenda-civilrun.html">ITS Ultra Maraton x Civil Run</a></li><li><a href="agenda-ricec.html">RICEC 2027</a></li><li><a href="agenda-talkshow.html">Talkshow Roadmap 100 Tahun Teknik Sipil</a></li><li><a href="agenda-reunion.html">Puncak 70 Th Teknik Sipil ITS</a></li></ul></div>
       <div><h2>Tautan penting</h2><ul>

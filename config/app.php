@@ -252,7 +252,7 @@ return [
     'Email' => [
         'default' => [
             'transport' => 'default',
-            'from' => 'you@localhost',
+            'from' => [(string)env('EMAIL_FROM', 'noreply@localhost') => 'Panitia 70th Teknik Sipil ITS'],
             /*
              * Will by default be set to config value of App.encoding, if that exists otherwise to UTF-8.
              */

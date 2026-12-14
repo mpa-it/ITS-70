@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Test\TestCase\Agenda;
+
+use Agenda\Service\AgendaSeeder;
+use Agenda\Service\AgendaTimeline;
+use App\Service\Clock;
+use App\Test\TestCase\AppTestCase;
+use Cake\I18n\Date;
+
+class AgendaPublicTest extends AppTestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        (new AgendaSeeder())->run();
+    }
+
+    public function testSeederIsIdempotentAndNeverOverwritesEdits(): void
+    {
+        $t = $this->getTableLocator()->get('Agenda.Agendas');
+        $this->assertSame(9, $t->find()->count());
+        $row = $t->find()->where(['slug' => 'golf'])->firstOrFail();
+        $row->patch(['venue' => 'Lapangan Uji'], ['guard' => false]);
+        $t->saveOrFail($row);
+        $this->assertSame(0, (new AgendaSeeder())->run());
+        $this->assertSame(9, $t->find()->count());
+        $this->assertSame('Lapangan Uji', $t->find()->where(['slug' => 'golf'])->firstOrFail()->venue);
+    }
+
+    public function testHomeRendersTimelineColourLogoAndNoInlineCode(): void
+    {
+        $this->get('/');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Sembilan agenda');
+        $this->assertResponseContains('ITS Ultra Maraton x Civil Run');
+        $this->assertResponseContains('/logo/logo-color.svg');
+        $this->assertResponseContains('href="/agenda/civilrun"');
+        $body = (string)$this->_response->getBody();
+        $this->assertDoesNotMatchRegularExpression('/\sstyle="/i', $body);
+        $this->assertDoesNotMatchRegularExpression('/\son[a-z]+="/i', $body);
+        $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\ssrc=)/i', $body);
+        $this->assertStringNotContainsString('Sayembara', $body);
+    }
+
+    public function testAgendaPageAndCalendarFile(): void
+    {
+        $this->get('/agenda/civilrun');
+        $this->assertResponseOk();
+        $this->assertResponseContains('ITS Ultra Maraton x Civil Run');
+        $this->assertResponseContains('19 September 2027');
+        $this->get('/agenda/civilrun/kalender.ics');
+        $this->assertResponseOk();
+        $this->assertContentType('text/calendar');
+        $this->assertResponseContains('DTSTART;VALUE=DATE:20270919');
+        $this->assertResponseContains('UID:agenda-civilrun@');
+    }
+
+    public function testUnknownUnpublishedAndDeletedAreNotFound(): void
+    {
+        $this->get('/agenda/tidak-ada');
+        $this->assertResponseCode(404);
+        $t = $this->getTableLocator()->get('Agenda.Agendas');
+        $a = $t->find()->where(['slug' => 'golf'])->firstOrFail();
+        $a->set('published', false);
+        $a->setAccess('published', true);
+        $t->saveOrFail($a);
+        $this->get('/agenda/golf');
+        $this->assertResponseCode(404);
+        $b = $t->find()->where(['slug' => 'bukber'])->firstOrFail();
+        $b->set('deleted', Clock::now());
+        $t->saveOrFail($b);
+        $this->get('/agenda/bukber');
+        $this->assertResponseCode(404);
+        $this->get('/');
+        $this->assertResponseNotContains('href="/agenda/bukber"');
+    }
+
+    public function testStatesAreDerivedFromTheDate(): void
+    {
+        $list = $this->getTableLocator()->get('Agenda.Agendas')->find('published')->all()->toList();
+        $s = AgendaTimeline::states($list, new Date('2027-03-01'));
+        $byslug = [];
+        foreach ($list as $a) {
+            $byslug[$a->slug] = $s[$a->id];
+        }
+        $this->assertSame('done', $byslug['launching']);
+        $this->assertSame('done', $byslug['bukber']);
+        $this->assertSame('next', $byslug['halalbihalal']);
+        $this->assertSame('soon', $byslug['golf']);
+        $this->assertSame('peak', $byslug['reunion']);
+        $after = AgendaTimeline::states($list, new Date('2027-12-01'));
+        $this->assertSame(['done'], array_values(array_unique($after)));
+    }
+}

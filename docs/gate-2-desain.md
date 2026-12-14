@@ -150,3 +150,24 @@ Lighthouse (mobile, throttling simulasi, **server lokal**, beranda): **Performan
 **Hasil pemeriksaan ulang (otomatis, Chromium):** 36 pemeriksaan lulus, 0 gagal - axe 0 pelanggaran di 4 halaman × 2 lebar, tanpa overflow di 320/390/1440 px, siap CSP, tanpa sumber pihak ketiga, perilaku video hero sama seperti sebelumnya. Cacat yang ditemukan di iterasi ini dan diperbaiki: tautan merek tanpa nama aksesibel pada header solid (kini teks tersembunyi), tautan di dalam `role=img` (nested-interactive), kontras baris "selesai" (redup via opacity → warna solid ink-500), judul hero 3 baris di desktop.
 
 **Belum diuji (tambahan):** Lighthouse belum dijalankan ulang untuk desain baru; kontras teks di atas video/foto tidak diukur per-frame; hanya Chromium; kecocokan visual dengan selera Bapak adalah penilaian subjektif - mohon dinilai pada `design/screens/`.
+
+## 8. Revisi #2 - logo 70 tahun berwarna asli (permintaan: "logo asli muncul, bukan hanya monokrom")
+
+**Diagnosis.** Pada revisi #1 logo 70th hanya tampil putih/monokrom (watermark transparan di hero, versi putih di footer, ikon putih di header saat di atas foto), sehingga warna asli (gradasi biru "7", lengkung "The Connecting Span") tidak pernah terlihat.
+
+**Perubahan.**
+- **Header** kini selalu putih; menampilkan lockup ITS/Departemen berwarna dan ikon "70" berwarna asli (bukan versi putih).
+- **Hero beranda**: watermark putih dan rel vertikal dihapus; diganti **pelat putih bertanda potong berisi logo lengkap berwarna asli** ("TEKNIK SIPIL ITS · 1957 - 2027 · SAMBUNG RASA SAMBANG KAMPUS") di sisi kanan judul; di layar ≤ 860 px pelat turun di bawah tombol/hitung mundur. Judul disesuaikan agar tetap 2 baris.
+- **Footer**: logo putih diganti pelat putih berisi logo berwarna asli. Versi monokrom/putih tetap hanya di halaman Identitas Logo sebagai varian resmi untuk latar gelap.
+- Halaman lain (Agenda, Identitas Logo, Panduan Gaya) memakai header putih yang sama.
+
+**Pemeriksaan ulang (otomatis, Chromium):** seluruh pemeriksaan lulus, 0 gagal (axe, overflow 320/390/1440, CSP-ready, tanpa pihak ketiga, perilaku video hero). Tangkapan layar diperbarui di `design/screens/`.
+
+**Belum diuji:** Lighthouse untuk versi ini; kontras teks hero di atas video bergerak; hanya Chromium.
+
+## 9. Revisi #3 - hero ditata ulang: "Langit & Dek" (masukan: panel/kartu logo terasa dipaksakan)
+
+**Diagnosis.** Dua upaya menempelkan logo berwarna di atas foto gelap (kartu putih, lalu panel melengkung) terasa serabutan: logo biru-navy memang tidak cocok dengan latar navy, sehingga selalu butuh "wadah".
+**Konsep baru.** Hero dibuat dua lapis seperti jembatan: **langit** (latar terang berkisi blueprint tipis) berisi judul navy dan **logo 70th berwarna asli tanpa wadah** sebagai subjek utama di kanan; **dek** (pita video navy dengan penggaris stasioning di tepi atas) berisi tanggal puncak dan hitung mundur. Warna logo tampil apa adanya di latar terang; video hero tetap ada (dipertahankan di dek, perilaku mp4/webm, reduced-motion, layar kecil tidak berubah). Di layar kecil logo berada di atas judul. Footer tetap memakai pelat putih.
+**Perbaikan selama pengerjaan:** pemeriksaan poster dipindah ke elemen dek; lengkung halaman Agenda sempat hilang (tampil hitam) karena aturan CSS ikut terhapus, sudah dikembalikan.
+**Pemeriksaan:** seluruh pemeriksaan otomatis lulus (axe, overflow 320/390/1440, CSP, video). Belum diukur ulang: Lighthouse, kontras teks dek di atas video bergerak.
