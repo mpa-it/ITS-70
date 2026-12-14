@@ -19,11 +19,12 @@ $items = [['/#agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo'
 <meta name="description" content="<?= h($desc) ?>">
 <meta name="theme-color" content="#013880">
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <?= $this->fetch('head') ?>
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/luxe.css">
+<link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/site.js" defer></script>
 </head>
 <body class="<?= h($this->fetch('bodyClass')) ?>">
