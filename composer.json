@@ -6,7 +6,7 @@
     "homepage": "https://www.tekniksipilits70th.com",
     "require": {
         "php": ">=8.2",
-        "cakephp/authentication": "^3",
+        "cakephp/authentication": "^4",
         "cakephp/authorization": "^3",
         "cakephp/cakephp": "5.4.*",
         "cakephp/migrations": "^5.0",
