@@ -18,7 +18,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
       page.on('pageerror', (e) => errs.push(String(e)));
       page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errs.push(m.text()); });
       page.on('requestfailed', (r) => errs.push('FAILED ' + r.url()));
-      const res = await page.goto(BASE + p); await page.waitForTimeout(700);
+      const res = await page.goto(BASE + p); await page.waitForTimeout(1500);
       check(`[${dev}] ${p} 200`, res.status() === 200, String(res.status()));
       check(`[${dev}] ${p} tanpa error konsol/CSP`, errs.length === 0, errs.join(' | '));
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

@@ -40,3 +40,9 @@ E2E mencakup: status 200, tanpa error konsol/CSP, tanpa scroll horizontal, heade
 
 ## 4. Yang dibutuhkan dari Anda untuk Gerbang 6
 Subdomain staging dan akses Hostinger (hPanel/SSH/Git), versi PHP di paket, kredensial MySQL (lewat env, bukan chat), SMTP, kunci publik + token untuk `/verifikasi`, proposal PDF.
+
+## 5. Revisi desain "Navy & Emas" (permintaan pemilik setelah Gerbang 5)
+- Lapisan baru `webroot/css/luxe.css` (dimuat setelah `site.css`) + token emas di `tokens.css`: garis/ornamen emas tipis ("foil"), tombol utama berbingkai emas, angka/label emas, latar gading hangat, cincin emas di sekitar logo hero, garis emas pada header/footer/pemisah, hitung mundur beraksen emas, gerak masuk pelan (dihormati `prefers-reduced-motion`).
+- **Huruf disamakan dengan logo 70th**: Montserrat (OFL, self-host) tebal kapital rapat untuk judul/label/tombol; kata penekanan memakai Montserrat miring emas (seperti subjudul miring pada logo); Inter tetap untuk teks isi. Cormorant (serif) sempat dicoba lalu dibuang atas permintaan.
+- Kontras: teks emas di atas terang memakai `--gold-700` (≥ 5:1); emas terang hanya di atas navy/untuk garis. E2E + axe: 132 pemeriksaan, 0 gagal setelah revisi.
+- Catatan: referensi Awwwards hanya bisa dibaca sebagai daftar situs + tag (tanpa detail visual), jadi arah desain mengikuti prinsip umum situs luxury (ruang lega, tipografi tegas, garis halus, aksen logam) dan bukan salinan situs tertentu. Mockup statis di `design/mockups/` **belum** disinkronkan.

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Lapisan "Navy & Emas" (Gerbang 5 revisi desain). Dimuat SETELAH site.css; hanya menimpa tampilan.
+   Prinsip: navy tetap warna merek; emas = aksen langka (garis tipis, angka, tombol utama, ornamen);
+   Montserrat (sepadan huruf logo 70th: sans geometris tebal, subjudul miring) untuk judul, label, tombol; Inter untuk isi.
+   Kontras: teks emas di atas terang memakai --gold-700; emas terang hanya di atas navy.
+   ========================================================================== */
+
+::selection { background: var(--gold-300); color: var(--navy-950); }
+body { background: var(--paper); }
+
+/* --- Tipografi: huruf kapital tebal rapat seperti logo --- */
+.display { font-family: var(--font-brand); font-weight: 800; font-stretch: 100%; text-transform: uppercase; letter-spacing: -.015em; line-height: 1.04; }
+.display em, .hero h1 em { font-style: italic; font-weight: 600; color: var(--gold-700); }
+.tema .display em, .sponsor .display em, .page-hero .display em { color: var(--gold-300); }
+.hero h1 { font-size: clamp(2rem, .6rem + 3.7vw, 3.9rem); }
+.s-head h2, .s-head h1 { font-size: clamp(2rem, 1.1rem + 3.4vw, 3.7rem); }
+.page-hero h1 { font-size: clamp(2.3rem, .8rem + 5.6vw, 5.8rem); letter-spacing: -.02em; }
+.page-hero h1.h-page { font-size: clamp(2.1rem, 1rem + 3.4vw, 3.8rem); }
+.sponsor h2 { font-size: clamp(2.1rem, 1.1rem + 3.9vw, 4.2rem); }
+.contact h2 { font-size: clamp(2rem, 1.1rem + 3.2vw, 3.4rem); }
+.pillar h3 { font-size: clamp(2rem, 1.1rem + 2.6vw, 3.2rem); }
+.row__title { font-family: var(--font-brand); font-weight: 700; font-stretch: 100%; text-transform: uppercase; font-size: clamp(1.1rem, .9rem + .7vw, 1.55rem); letter-spacing: -.005em; line-height: 1.1; }
+.row__title small { font-family: var(--font-body); text-transform: none; font-weight: 400; letter-spacing: 0; }
+.pager b { font-family: var(--font-brand); font-weight: 700; font-stretch: 100%; text-transform: uppercase; font-size: 1.05rem; }
+.prose h2 { font-family: var(--font-brand); font-weight: 800; font-stretch: 100%; text-transform: uppercase; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.7rem); }
+.why h3 { font-family: var(--font-brand); font-weight: 700; font-size: 1.1rem; }
+.committee ul { font-family: var(--font-brand); font-weight: 700; font-size: 1.05rem; }
+.hero__when strong { font-family: var(--font-brand); font-weight: 800; text-transform: uppercase; font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem); letter-spacing: -.005em; }
+.spec dd { font-family: var(--font-brand); font-weight: 700; font-stretch: 100%; font-size: 1.05rem; }
+
+/* --- Label: Inter kapital renggang, emas --- */
+.tag { font: 700 .7rem/1.3 var(--font-brand); letter-spacing: .24em; text-transform: uppercase; color: var(--gold-700); }
+.tag--light, .hero__deck .tag, .tema .tag, .sponsor .tag, .page-hero .tag, .site-footer .tag { color: var(--gold-300); }
+.s-head__no { position: relative; border-top: 1px solid var(--hair-gold); padding-top: var(--sp-4); }
+.s-head__no::before { content: ""; position: absolute; left: 0; top: -2px; width: 44px; height: 3px; background: var(--foil); }
+.tema .s-head__no { border-top-color: rgb(227 201 139 / .45); }
+
+/* --- Tombol: persegi tipis, bingkai emas --- */
+.btn { font-family: var(--font-brand); font-weight: 700; letter-spacing: .14em; border-radius: 0; transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow 400ms var(--ease); }
+.btn--primary { background: var(--navy-950); color: #fff; border-color: var(--gold-500); }
+.btn--primary:hover { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
+.btn--outline { color: var(--navy-900); border-color: var(--gold-600); }
+.btn--outline:hover { background: var(--navy-950); color: #fff; border-color: var(--navy-950); }
+.btn--light { background: var(--gold-400); color: var(--navy-950); border-color: var(--gold-400); }
+.btn--light:hover { background: var(--gold-200); border-color: var(--gold-200); color: var(--navy-950); }
+.btn--ghost { color: #fff; border-color: rgb(227 201 139 / .7); }
+.btn--ghost:hover { background: var(--gold-300); border-color: var(--gold-300); color: var(--navy-950); }
+.hero__cta .btn--light { background: var(--navy-950); color: #fff; border-color: var(--gold-500); }
+.hero__cta .btn--light:hover { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
+.hero__cta .btn--ghost { border-color: var(--gold-600); color: var(--navy-900); }
+.hero__cta .btn--ghost:hover { background: var(--navy-950); border-color: var(--navy-950); color: #fff; }
+.is-solid .nav .btn--light, .site-header--solid .nav .btn--light, .nav .btn--light { background: var(--navy-950); color: #fff; border-color: var(--gold-500); }
+.nav .btn--light:hover { background: var(--gold-400); border-color: var(--gold-400); color: var(--navy-950); }
+@media (max-width: 1020px) { .nav .btn--light { background: var(--gold-400); color: var(--navy-950); border-color: var(--gold-400); } }
+
+/* --- Header --- */
+.site-header { background: rgb(255 255 255 / .97); border-bottom: 0; }
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--foil); opacity: .9; }
+.nav a:not(.btn) { font: 700 .68rem/1 var(--font-brand); letter-spacing: .22em; }
+.nav a:not(.btn):hover, .nav a[aria-current="page"] { border-bottom-color: var(--gold-500); }
+@media (max-width: 1020px) { .nav { border-top: 1px solid var(--gold-500); } .nav a:not(.btn) { border-bottom-color: rgb(227 201 139 / .25); } .nav a:not(.btn):hover, .nav a[aria-current="page"] { border-bottom-color: var(--gold-300); } }
+
+/* --- Latar gading hangat + kisi tipis --- */
+.section--paper2 { background: var(--ivory); }
+.blueprint { background-color: #fff; background-image: linear-gradient(rgb(201 162 79 / .13) 1px, transparent 1px), linear-gradient(90deg, rgb(201 162 79 / .13) 1px, transparent 1px); }
+
+/* --- Hero --- */
+.hero__sky { background: linear-gradient(180deg, #fff 0%, var(--ivory) 100%); }
+.hero__sky::before { background-image: linear-gradient(rgb(201 162 79 / .3) 1px, transparent 1px), linear-gradient(90deg, rgb(201 162 79 / .3) 1px, transparent 1px); }
+.dim { color: var(--gold-700); }
+.hero__logo { position: relative; padding: var(--sp-5); }
+.hero__logo::before, .hero__logo::after { content: ""; position: absolute; border: 1px solid var(--gold-500); border-radius: 50%; pointer-events: none; }
+.hero__logo::before { inset: 0; opacity: .55; }
+.hero__logo::after { inset: -4%; opacity: .25; }
+.hero__logo img { filter: drop-shadow(0 22px 30px rgb(122 92 30 / .18)); }
+.hero__deck { border-top: 1px solid var(--gold-500); }
+.hero__deck::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--foil); }
+.hero__ruler { opacity: .35; background: repeating-linear-gradient(90deg, var(--gold-300) 0 1px, transparent 1px 12px) top / 100% 6px no-repeat, repeating-linear-gradient(90deg, var(--gold-300) 0 1px, transparent 1px 12px) top / 100% 14px no-repeat; background-size: 100% 6px, 100% 14px; }
+.hero__when { color: var(--gold-200); }
+.countdown { border-color: rgb(227 201 139 / .6); background: rgb(1 36 86 / .62); }
+.countdown__label { color: var(--gold-200); border-right-color: rgb(227 201 139 / .35); }
+.countdown__item { border-right-color: rgb(227 201 139 / .35); }
+.countdown__num { color: var(--gold-300); }
+.countdown__unit { color: var(--gold-200); }
+@media (max-width: 600px) { .countdown__label { border-bottom-color: rgb(227 201 139 / .35); } }
+@media (max-width: 860px) { .hero__logo { padding: var(--sp-3); } .hero__logo::before, .hero__logo::after { display: none; } }
+
+/* --- Agenda --- */
+.rows { border-top: 1px solid var(--gold-500); }
+.rows__year { color: var(--gold-700); letter-spacing: .24em; }
+.rows__year::after { background: var(--hair-gold); }
+.row { border-bottom-color: rgb(201 162 79 / .38); }
+.row__no { color: var(--gold-700); }
+.row__date { color: var(--navy-900); }
+.row:hover { background: var(--navy-950); }
+.row:hover .row__no { color: var(--gold-300); }
+.row:hover .row__status { color: var(--gold-300); }
+.row:hover::before { background: var(--gold-400); }
+.row[data-state="next"] { background: var(--ivory); }
+.row[data-state="next"]::before { background: var(--foil); }
+.row[data-state="next"] .row__status { color: var(--gold-700); }
+.row[data-state="next"]:hover { background: var(--navy-950); }
+.row[data-state="next"]:hover .row__status { color: var(--gold-300); }
+.row[data-state="peak"] .row__title { color: var(--gold-700); }
+.row[data-state="peak"]:hover .row__title { color: #fff; }
+.span-graphic .hanger { stroke: var(--gold-500); }
+.span-graphic .node { stroke: var(--gold-600); }
+.span-graphic .node--done { fill: var(--gold-600); }
+.span-graphic .node--next { fill: var(--gold-300); }
+.span-graphic .node--peak { fill: var(--gold-500); stroke: var(--navy-900); }
+.span-graphic .lbl--no { fill: var(--gold-700); }
+
+/* --- Tema --- */
+.tema { background: radial-gradient(ellipse at 50% 0%, rgb(201 162 79 / .14), transparent 60%), var(--navy-950); }
+.pillar { border-color: rgb(227 201 139 / .4); }
+.pillars__span path { stroke: var(--gold-400); }
+.pillars__span circle { stroke: var(--gold-400); }
+
+/* --- Pelat logo, ko-brand, panel --- */
+.plate { border-color: rgb(201 162 79 / .55); }
+.plate::before, .plate::after, .plate > i::before, .plate > i::after { border-color: var(--gold-500); }
+.plate--navy { border-color: var(--gold-500); }
+.plate--navy::before, .plate--navy::after, .plate--navy > i::before, .plate--navy > i::after { border-color: var(--gold-300); }
+.cobrand { border-block: 1px solid var(--hair-gold); }
+.cobrand__sep { background: var(--hair-gold); }
+.panel { border-top: 1px solid var(--gold-500); }
+.panel h2 { font: 700 .68rem/1 var(--font-brand); letter-spacing: .22em; color: var(--gold-700); }
+.stations { border-left-color: var(--gold-600); }
+.stations li::before { border-color: var(--gold-600); }
+.stations li[aria-current="step"]::before { background: var(--gold-400); }
+.stations li[aria-current="step"] { color: var(--navy-900); }
+.pager { border-top: 1px solid var(--gold-500); }
+.pager a + a { border-left-color: var(--hair-gold); }
+.pager a:hover b { color: var(--gold-700); }
+.rule-list { border-top-color: var(--gold-500); }
+.rule-list li { border-bottom-color: rgb(201 162 79 / .38); }
+.winner-block { border-left-color: var(--gold-500); background: var(--ivory); }
+
+/* --- Sponsor, kontak --- */
+.sponsor { background: var(--navy-950); }
+.sponsor::after { background: linear-gradient(90deg, var(--navy-950) 38%, rgb(1 36 86 / .6) 75%, rgb(1 36 86 / .3) 100%); }
+.sponsor__inner { position: relative; }
+.sponsor__inner::before { content: ""; display: block; width: 64px; height: 2px; background: var(--foil); margin-bottom: var(--sp-5); }
+.contact__list { border-top-color: var(--gold-500); }
+.contact__list li { border-bottom-color: rgb(201 162 79 / .38); }
+.contact__list .tag { color: var(--gold-700); }
+.contact__place { border-top: 2px solid var(--gold-400); }
+
+/* --- Hero halaman dalam --- */
+.page-hero { border-bottom: 1px solid var(--gold-500); }
+.spec { border-top-color: rgb(227 201 139 / .45); }
+.spec div { border-bottom-color: rgb(227 201 139 / .35); }
+.spec div + div { border-left-color: rgb(227 201 139 / .35); }
+.spec dt { color: var(--gold-300); }
+.page-hero__sta { color: var(--gold-300); }
+.page-hero__sta b { color: #fff; }
+.crumbs { color: var(--gold-200); }
+
+/* --- Tabel sponsor, formulir, panitia --- */
+.why li { border-top: 1px solid var(--gold-500); }
+.table-wrap, .form { border-color: rgb(201 162 79 / .45); }
+.pkg thead th { background: var(--navy-950); border-bottom: 2px solid var(--gold-500); font-family: var(--font-brand); font-size: .9rem; font-weight: 800; letter-spacing: .06em; }
+.pkg thead th small { color: var(--gold-300); }
+.pkg tbody th, .pkg td { border-bottom-color: rgb(201 162 79 / .3); }
+.pkg__grp th { background: var(--ivory-2); color: var(--gold-700); letter-spacing: .2em; }
+.committee { border-top: 1px solid var(--gold-500); }
+.committee__role { border-bottom-color: rgb(201 162 79 / .38); }
+.committee dt { color: var(--gold-700); letter-spacing: .2em; }
+.form input[type="text"]:focus, .form input[type="email"]:focus, .form select:focus, .form textarea:focus { border-color: var(--gold-600); }
+
+/* --- Footer --- */
+.site-footer { position: relative; background: var(--navy-950); }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--foil); }
+.site-footer a:hover { color: var(--gold-200); }
+.footer__org, .footer__bottom { border-color: rgb(227 201 139 / .28); }
+.footer__grid h2 { font: 700 .68rem/1 var(--font-brand); letter-spacing: .22em; color: var(--gold-300); }
+.footer__bottom { color: #B7C7E0; }
+.footer__logo { border: 1px solid var(--gold-500); }
+
+/* --- Gerak: masuk pelan saat muat (hormati reduced-motion) --- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes luxe-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .hero__inner > *, .page-hero .container > * { animation: luxe-rise .7s var(--ease) both; }
+  .hero__inner > :nth-child(2) { animation-delay: .06s; }
+  .hero__inner > :nth-child(3) { animation-delay: .12s; }
+  .hero__inner > :nth-child(n+4) { animation-delay: .18s; }
+  .hero__logo { animation: luxe-rise .9s var(--ease) .1s both; }
+}
+.hero .tag { color: var(--gold-700); }
+.display, .row__title, .pager b, .prose h2, .why h3, .committee ul, .hero__when strong, .spec dd, .pkg thead th { font-variant-numeric: lining-nums; }
+.s-head { grid-template-columns: 230px minmax(0, 1fr); }
+.s-head__no { letter-spacing: .2em; font-size: .68rem; padding-right: var(--sp-3); }
+@media (max-width: 860px) { .s-head { grid-template-columns: 1fr; } }
+.tema .s-head h2 em { color: var(--gold-300); }
+.sponsor h2 { text-wrap: balance; }
