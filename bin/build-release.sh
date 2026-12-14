@@ -13,6 +13,12 @@ git ls-files -z -- bin config plugins resources src templates webroot index.php 
 mkdir -p "$STAGE"/{logs,tmp/cache/models,tmp/cache/persistent,tmp/cache/views,tmp/sessions,tmp/tests,storage/private}
 touch "$STAGE"/logs/.gitkeep "$STAGE"/tmp/.gitkeep "$STAGE"/storage/.gitkeep
 ( cd "$STAGE" && composer install --no-dev --no-scripts --optimize-autoloader --no-interaction --no-progress -q )
+# Pengaman: paket produksi harus berjalan di PHP 8.2 (target Hostinger)
+if grep -q "PHP_VERSION_ID >= 8[0-9][0-9][0-9][0-9]" "$STAGE/vendor/composer/platform_check.php" \
+   && ! grep -q "PHP_VERSION_ID >= 80[0-2][0-9][0-9]" "$STAGE/vendor/composer/platform_check.php"; then
+  grep -m1 'PHP_VERSION_ID' "$STAGE/vendor/composer/platform_check.php" >&2
+  echo "GAGAL: dependensi produksi membutuhkan PHP > 8.2" >&2; exit 1
+fi
 # Pengaman: tidak boleh ada rahasia/lokal di paket; buang tes & dokumentasi vendor
 rm -f "$STAGE/config/app_local.php" "$STAGE/config/.env"
 find "$STAGE/vendor" -type d \( -name tests -o -name Tests -o -name test -o -name docs \) -prune -exec rm -rf {} +
