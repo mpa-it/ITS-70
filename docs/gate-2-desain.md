@@ -131,3 +131,22 @@ Lighthouse (mobile, throttling simulasi, **server lokal**, beranda): **Performan
 4. Penomoran/penghitungan agenda baru (9 agenda) dan judul hero.
 5. Footer/lokasi: setuju **tanpa peta tersemat** (privasi dan kecepatan)?
 6. Lanjut ke **Gerbang 3 (Fondasi)**: pertanyaan Gerbang 1 yang belum terjawab (akses repo lama untuk kunci publik sertifikat, versi PHP/SSH/document root Hostinger, captcha) tetap berlaku dan memakai default bila tidak dijawab.
+
+---
+
+## 7. Revisi desain (menanggapi: "terlalu terlihat AI-generated dan plain, logo ITS tidak ada")
+
+**Diagnosis.** Versi pertama memakai pola generik (kartu membulat seragam, lencana pil, kaca-buram, teks gradasi, angka berkontur). Logo ITS/Departemen memang belum dimasukkan.
+
+**Arah baru: bahasa gambar teknik sipil.** Tipografi kapital rapat (Archivo, sumbu lebar 76%) seperti huruf logo; label mono (IBM Plex Mono) bergaya stasioning ("STA 0+06"); garis dimensi "1957 ↔ 70 TAHUN ↔ 2027"; kisi blueprint; tanda potong pada pelat logo; tombol persegi; foto kampus nyata dari video hero dalam duotone navy.
+- **Agenda** digambar sebagai jembatan lengkung (dek = waktu, gantungan = agenda, penanda "KINI"), diikuti daftar baris bergaya tabel stasiun. Grafik disembunyikan di bawah 760 px (daftar tetap).
+- **Tema**: dua pilar foto (Sambung Rasa / Sambang Kampus) dihubungkan satu lengkung.
+- **Sponsor/Kontak**: foto papan Departemen Teknik Sipil dan gerbang kampus (duotone), tanpa peta tersemat.
+
+**Logo ITS.** Lockup resmi ITS + "Departemen Teknik Sipil" dipasang di header (kiri, dipisah garis tipis dari logo 70th), footer ("Diselenggarakan oleh"), dan lockup co-brand di beranda dan halaman Identitas Logo. **Keterbatasan:** file hanya raster 697×212 px yang diambil dari situs lama (`/brand/its-teknik-sipil*.png`); tajam di header tetapi tidak layak untuk cetak/layar retina besar. **Mohon file vektor resmi (SVG/AI/CDR) dan konfirmasi izin pemakaian logo ITS.**
+
+**Foto.** Lima still dari video hero situs lama (gerbang ITS, ring road layang, papan Departemen, gerbang "Civil Engineering", halaman) - duotone navy. Pastikan panitia berhak memakai materi tersebut; idealnya diganti foto dokumentasi resmi.
+
+**Hasil pemeriksaan ulang (otomatis, Chromium):** 36 pemeriksaan lulus, 0 gagal - axe 0 pelanggaran di 4 halaman × 2 lebar, tanpa overflow di 320/390/1440 px, siap CSP, tanpa sumber pihak ketiga, perilaku video hero sama seperti sebelumnya. Cacat yang ditemukan di iterasi ini dan diperbaiki: tautan merek tanpa nama aksesibel pada header solid (kini teks tersembunyi), tautan di dalam `role=img` (nested-interactive), kontras baris "selesai" (redup via opacity → warna solid ink-500), judul hero 3 baris di desktop.
+
+**Belum diuji (tambahan):** Lighthouse belum dijalankan ulang untuk desain baru; kontras teks di atas video/foto tidak diukur per-frame; hanya Chromium; kecocokan visual dengan selera Bapak adalah penilaian subjektif - mohon dinilai pada `design/screens/`.

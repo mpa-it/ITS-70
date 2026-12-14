@@ -7,7 +7,7 @@
 <meta name="description" content="ITS Ultra Maraton x Civil Run, 19 September 2027. Bagian dari rangkaian Goes to 70th Teknik Sipil ITS.">
 <meta name="theme-color" content="#013880">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -18,9 +18,16 @@
 <header class="site-header">
   <div class="container">
     <a class="brand" href="index.html">
-      <img class="brand__mark-white" src="assets/logo/mark-white.svg" alt="" width="64" height="40">
-      <img class="brand__mark-color" src="assets/logo/mark-color.svg" alt="" width="64" height="40">
-      <span class="brand__text"><b>Goes to 70th</b><span>Teknik Sipil ITS · 1957 – 2027</span></span>
+      <span class="brand__its">
+        <img class="on-photo" src="assets/logo/its-teknik-sipil-putih.png" alt="" width="145" height="44">
+        <img class="on-solid" src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
+      </span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <span class="visually-hidden">Beranda · Goes to 70th Teknik Sipil ITS, Departemen Teknik Sipil ITS</span>
+      <span class="brand__70">
+        <img class="on-photo" src="assets/logo/mark-white.svg" alt="" width="58" height="36">
+        <img class="on-solid" src="assets/logo/mark-color.svg" alt="" width="58" height="36">
+      </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Navigasi utama">
@@ -32,12 +39,12 @@
 
 <main id="isi">
 <section class="page-hero">
-  <span class="page-hero__no" aria-hidden="true">06</span>
+  <p class="page-hero__sta" aria-hidden="true">Stasiun<b>0+06</b></p>
   <div class="container">
-    <nav class="crumbs" aria-label="Jejak halaman"><a href="index.html">Beranda</a> / <a href="index.html#agenda">Agenda</a> / Agenda 06</nav>
-    <h1>ITS Ultra Maraton x Civil Run</h1>
-    <p class="page-hero__sub">Bagian dari rangkaian Goes to 70th Teknik Sipil ITS bertema Sambung Rasa Sambang Kampus.</p>
-    <dl class="meta">
+    <nav class="crumbs" aria-label="Jejak halaman"><a href="index.html">Beranda</a> / <a href="index.html#agenda">Agenda</a> / 06</nav>
+    <h1 class="display">ITS Ultra Maraton x Civil Run</h1>
+    <p class="tag tag--light">Rangkaian Goes to 70th Teknik Sipil ITS · Sambung Rasa Sambang Kampus</p>
+    <dl class="spec">
       <div><dt>Tanggal</dt><dd>19 September 2027</dd></div>
       <div><dt>Lokasi</dt><dd>Diumumkan panitia</dd></div>
       <div><dt>Status</dt><dd>Informasi &amp; pendaftaran segera dibuka</dd></div>
@@ -51,33 +58,39 @@
     <article class="prose">
       <h2>Tentang agenda</h2>
       <p>Agenda ini merupakan bagian dari rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> bertema <em>Sambung Rasa Sambang Kampus</em>, menuju Puncak Civil Reunion pada 20 November 2027 di Graha ITS. Rincian acara, biaya, dan pendaftaran akan diumumkan di halaman ini serta kanal resmi panitia.</p>
-      <p class="hero__cta"><a class="btn btn--primary" href="agenda-civilrun.ics" download>Simpan ke Kalender</a>
+      <p class="btn-row"><a class="btn btn--primary" href="agenda-civilrun.ics" download>Simpan ke Kalender</a>
         <a class="btn btn--outline" href="https://wa.me/628113328445?text=Halo%20Admin%2070th%20Teknik%20Sipil%20ITS%2C%20saya%20ingin%20bertanya%E2%80%A6">Tanya Panitia</a></p>
       <div class="pager">
         <a href="agenda-civilcare.html"><small>← Sebelumnya</small><b>Baksos (Civil Care)</b></a>
-        <a class="next" href="agenda-ricec.html"><small>Berikutnya →</small><b>RICEC 2027</b></a>
+        <a href="agenda-ricec.html"><small>Berikutnya →</small><b>RICEC 2027</b></a>
       </div>
     </article>
     <aside class="aside" aria-label="Informasi pendukung">
-      <div class="panel"><h2>Rangkaian 70th</h2><ol class="mini-timeline"><li><a href="agenda-launching.html">Soft Launching Logo 70th</a><br><small>13 Desember 2026</small></li><li><a href="agenda-bukber.html">Civil Bukber</a><br><small>20 Februari 2027</small></li><li><a href="agenda-halalbihalal.html">Halal Bihalal</a><br><small>19 Maret 2027</small></li><li><a href="agenda-golf.html">Civil Golf</a><br><small>22 Mei 2027</small></li><li><a href="agenda-civilcare.html">Baksos (Civil Care)</a><br><small>28 Agustus 2027</small></li><li aria-current="step"><a href="agenda-civilrun.html">ITS Ultra Maraton x Civil Run</a><br><small>19 September 2027</small></li><li><a href="agenda-ricec.html">RICEC 2027</a><br><small>5 Oktober 2027</small></li><li><a href="agenda-talkshow.html">Talkshow Roadmap 100 Tahun Teknik Sipil</a><br><small>19 November 2027</small></li><li><a href="agenda-reunion.html">Puncak 70 Th Teknik Sipil ITS</a><br><small>20 November 2027</small></li></ol></div>
+      <div class="panel"><h2>Rangkaian 70th</h2><ol class="stations"><li><a href="agenda-launching.html">Soft Launching Logo 70th</a><br><small>13 Desember 2026</small></li><li><a href="agenda-bukber.html">Civil Bukber</a><br><small>20 Februari 2027</small></li><li><a href="agenda-halalbihalal.html">Halal Bihalal</a><br><small>19 Maret 2027</small></li><li><a href="agenda-golf.html">Civil Golf</a><br><small>22 Mei 2027</small></li><li><a href="agenda-civilcare.html">Baksos (Civil Care)</a><br><small>28 Agustus 2027</small></li><li aria-current="step"><a href="agenda-civilrun.html">ITS Ultra Maraton x Civil Run</a><br><small>19 September 2027</small></li><li><a href="agenda-ricec.html">RICEC 2027</a><br><small>5 Oktober 2027</small></li><li><a href="agenda-talkshow.html">Talkshow Roadmap 100 Tahun Teknik Sipil</a><br><small>19 November 2027</small></li><li><a href="agenda-reunion.html">Puncak 70 Th Teknik Sipil ITS</a><br><small>20 November 2027</small></li></ol></div>
       <div class="panel"><h2>Narahubung panitia</h2><p>Iqbal<br><a href="https://wa.me/628113328445">WhatsApp 0811-3328-445</a><br><a href="mailto:official.civilits70@gmail.com">Email panitia</a></p></div>
     </aside>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="container"><div class="cta-band">
-    <div><h2>Sponsor ITS Ultra Maraton x Civil Run</h2><p>Tumbuh bersama 70 tahun Teknik Sipil ITS.</p></div>
-    <a class="btn btn--light" href="sponsorship.html">Jadi Sponsor 70th <span aria-hidden="true">→</span></a>
+<section class="sponsor on-dark" aria-labelledby="judul-sponsor">
+  <div class="container"><div class="sponsor__inner">
+    <p class="tag tag--light">Kemitraan</p>
+    <h2 class="display" id="judul-sponsor">Sponsor ITS Ultra Maraton x Civil Run</h2>
+    <p>Tumbuh bersama 70 tahun Teknik Sipil ITS.</p>
+    <a class="btn btn--light" href="sponsorship.html">Jadi Sponsor 70th</a>
   </div></div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
+    <div class="footer__org">
+      <img src="assets/logo/its-teknik-sipil-putih.png" alt="Institut Teknologi Sepuluh Nopember, Departemen Teknik Sipil" width="250" height="76">
+      <div><span class="tag">Diselenggarakan oleh</span>
+        <p>Departemen Teknik Sipil, Fakultas Teknik Sipil, Perencanaan, dan Kebumian (FTSPK) &ndash; Institut Teknologi Sepuluh Nopember, Surabaya, bersama Panitia 70th Teknik Sipil ITS.</p></div>
+    </div>
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="220" height="207">
-        <p>Penyelenggara: Departemen Teknik Sipil, FTSPK – Institut Teknologi Sepuluh Nopember, Surabaya. Panitia 70th Teknik Sipil ITS.</p>
+        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216">
       </div>
       <div><h2>Rangkaian 70th</h2><ul><li><a href="agenda-launching.html">Soft Launching Logo 70th</a></li><li><a href="agenda-bukber.html">Civil Bukber</a></li><li><a href="agenda-halalbihalal.html">Halal Bihalal</a></li><li><a href="agenda-golf.html">Civil Golf</a></li><li><a href="agenda-civilcare.html">Baksos (Civil Care)</a></li><li><a href="agenda-civilrun.html">ITS Ultra Maraton x Civil Run</a></li><li><a href="agenda-ricec.html">RICEC 2027</a></li><li><a href="agenda-talkshow.html">Talkshow Roadmap 100 Tahun Teknik Sipil</a></li><li><a href="agenda-reunion.html">Puncak 70 Th Teknik Sipil ITS</a></li></ul></div>
       <div><h2>Tautan penting</h2><ul>
@@ -91,7 +104,7 @@
         <li><a href="https://www.tiktok.com/@civilits70" rel="noopener">TikTok @civilits70</a></li>
         <li><a href="https://www.youtube.com/@civilits70" rel="noopener">YouTube @civilits70</a></li></ul></div>
     </div>
-    <div class="footer__bottom"><span>© 2026 70th Teknik Sipil ITS · Departemen Teknik Sipil ITS</span><span>Sambung Rasa Sambang Kampus · 1957–2027</span></div>
+    <div class="footer__bottom"><span>© 2026 Panitia 70th Teknik Sipil ITS</span><span>SAMBUNG RASA SAMBANG KAMPUS · 1957 - 2027</span></div>
   </div>
 </footer>
 </body>

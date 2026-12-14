@@ -6,8 +6,18 @@
 
 @font-face {
   font-family: "Archivo";
-  src: url("../fonts/archivo-latin-wght-normal.woff2") format("woff2");
-  font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: "Inter";
@@ -39,6 +49,11 @@
   --line:    #D5E1F0;
   --paper:   #FFFFFF;
   --mist:    #F5F8FC;
+  --paper-2: #EDF2F9;
+  --hair: rgb(1 56 128 / .22);        /* garis tipis gambar teknik */
+  --hair-light: rgb(255 255 255 / .28);
+  --grid: rgb(1 56 128 / .07);        /* kisi blueprint */
+  --grid-light: rgb(255 255 255 / .06);
 
   /* --- Semantik --- */
   --color-bg: var(--paper);
@@ -55,7 +70,8 @@
   --grad-hero-side: linear-gradient(90deg, rgb(1 36 86 / .85) 0%, rgb(1 36 86 / .35) 60%, rgb(1 36 86 / 0) 100%);
 
   /* --- Tipografi --- */
-  --font-display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --fs-xs: .8125rem;
   --fs-sm: .9375rem;
@@ -75,7 +91,7 @@
   --gutter: clamp(1rem, 4vw, 2rem);
 
   /* --- Bentuk, bayangan, gerak --- */
-  --r-sm: 6px; --r-md: 14px; --r-lg: 28px; --r-pill: 999px;
+  --r-sm: 2px; --r-md: 4px; --r-lg: 6px; --r-pill: 999px;
   --shadow-1: 0 1px 2px rgb(1 36 86 / .08), 0 4px 14px rgb(1 36 86 / .06);
   --shadow-2: 0 2px 4px rgb(1 36 86 / .08), 0 14px 40px rgb(1 36 86 / .14);
   --ease: cubic-bezier(.2, .7, .2, 1);

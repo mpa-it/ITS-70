@@ -7,7 +7,7 @@
 <meta name="description" content="Token desain dan komponen.">
 <meta name="theme-color" content="#013880">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/site.css">
@@ -18,9 +18,16 @@
 <header class="site-header site-header--solid">
   <div class="container">
     <a class="brand" href="index.html">
-      <img class="brand__mark-white" src="assets/logo/mark-white.svg" alt="" width="64" height="40">
-      <img class="brand__mark-color" src="assets/logo/mark-color.svg" alt="" width="64" height="40">
-      <span class="brand__text"><b>Goes to 70th</b><span>Teknik Sipil ITS · 1957 – 2027</span></span>
+      <span class="brand__its">
+        <img class="on-photo" src="assets/logo/its-teknik-sipil-putih.png" alt="" width="145" height="44">
+        <img class="on-solid" src="assets/logo/its-teknik-sipil-warna.png" alt="" width="145" height="44">
+      </span>
+      <span class="brand__sep" aria-hidden="true"></span>
+      <span class="visually-hidden">Beranda · Goes to 70th Teknik Sipil ITS, Departemen Teknik Sipil ITS</span>
+      <span class="brand__70">
+        <img class="on-photo" src="assets/logo/mark-white.svg" alt="" width="58" height="36">
+        <img class="on-solid" src="assets/logo/mark-color.svg" alt="" width="58" height="36">
+      </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Buka menu"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Navigasi utama">
@@ -31,22 +38,27 @@
 </header>
 
 <main id="isi"><section class="section"><div class="container">
-<div class="section__head"><p class="eyebrow">/_styleguide · hanya admin</p><h1 class="hero__title-sm">Token &amp; komponen</h1><p>Satu sumber nilai: <code>assets/css/tokens.css</code>.</p></div>
-<h2>Warna</h2><div class="swatches"><figure class="swatch"><div class="swatch__chip swatch__chip--navy-950"></div><figcaption><b>--navy-950</b><code>#012456</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--navy-900"></div><figcaption><b>--navy-900</b><code>#013880</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-700"></div><figcaption><b>--blue-700</b><code>#02479A</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-600"></div><figcaption><b>--blue-600</b><code>#0458A9</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-500"></div><figcaption><b>--blue-500</b><code>#1B78CC</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-400"></div><figcaption><b>--blue-400</b><code>#3496E4</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--sky-300"></div><figcaption><b>--sky-300</b><code>#49AFF7</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--sky-100"></div><figcaption><b>--sky-100</b><code>#E4F2FE</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-900"></div><figcaption><b>--ink-900</b><code>#0A1A33</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-700"></div><figcaption><b>--ink-700</b><code>#33445E</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-500"></div><figcaption><b>--ink-500</b><code>#5A6B85</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--line"></div><figcaption><b>--line</b><code>#D5E1F0</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--mist"></div><figcaption><b>--mist</b><code>#F5F8FC</code></figcaption></figure></div>
-<h2>Kontras (WCAG 2.1, dihitung otomatis)</h2>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel kontras warna"><table class="sg-table"><thead><tr><th>Pasangan</th><th>Depan / belakang</th><th>Rasio</th><th>Hasil</th></tr></thead><tbody><tr><td>Teks isi</td><td><code>#33445E</code> / <code>#FFFFFF</code></td><td>9.86:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks sekunder</td><td><code>#5A6B85</code> / <code>#FFFFFF</code></td><td>5.42:1</td><td class="pass">AA lulus</td></tr><tr><td>Judul (navy)</td><td><code>#013880</code> / <code>#FFFFFF</code></td><td>11.18:1</td><td class="pass">AA lulus</td></tr><tr><td>Tautan</td><td><code>#0458A9</code> / <code>#FFFFFF</code></td><td>7.06:1</td><td class="pass">AA lulus</td></tr><tr><td>Putih di navy</td><td><code>#FFFFFF</code> / <code>#013880</code></td><td>11.18:1</td><td class="pass">AA lulus</td></tr><tr><td>Putih di navy gelap</td><td><code>#FFFFFF</code> / <code>#012456</code></td><td>15.13:1</td><td class="pass">AA lulus</td></tr><tr><td>Biru muda di navy</td><td><code>#49AFF7</code> / <code>#013880</code></td><td>4.66:1</td><td class="pass">AA lulus</td></tr><tr><td>Biru muda di navy gelap (footer)</td><td><code>#49AFF7</code> / <code>#012456</code></td><td>6.31:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks footer di navy gelap</td><td><code>#C9D8EE</code> / <code>#012456</code></td><td>10.48:1</td><td class="pass">AA lulus</td></tr><tr><td>Navy di biru muda 100</td><td><code>#013880</code> / <code>#E4F2FE</code></td><td>9.81:1</td><td class="pass">AA lulus</td></tr><tr><td>Eyebrow biru tengah di putih</td><td><code>#0458A9</code> / <code>#FFFFFF</code></td><td>7.06:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks isi di mist</td><td><code>#33445E</code> / <code>#F5F8FC</code></td><td>9.26:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks sekunder di mist</td><td><code>#5A6B85</code> / <code>#F5F8FC</code></td><td>5.09:1</td><td class="pass">AA lulus</td></tr></tbody></table></div>
-<h2>Tipografi</h2>
-<p class="hero__title-sm sg-type">Archivo 800 · Judul tebal bergaya grotesk</p>
-<p>Inter 400 · Teks isi netral, mudah dibaca di layar kecil. 1957 – 2027.</p>
-<h2>Tombol</h2><p class="hero__cta"><a class="btn btn--primary" href="#">Utama</a> <a class="btn btn--outline" href="#">Garis</a> <span class="on-dark sg-dark"><a class="btn btn--light" href="#">Terang</a> <a class="btn btn--ghost" href="#">Ghost</a></span></p>
-<h2>Lencana</h2><p><span class="badge badge--done">Telah berlangsung</span> <span class="badge badge--soon">Segera</span> <span class="badge sg-next-on-navy badge--next">Agenda berikutnya</span></p>
+<div class="s-head"><p class="tag s-head__no">/_styleguide · hanya admin</p><div><h1 class="display">Token &amp; komponen</h1><p>Satu sumber nilai: <code>assets/css/tokens.css</code>.</p></div></div>
+<div class="sg-block"><h2>Warna</h2><div class="swatches"><figure class="swatch"><div class="swatch__chip swatch__chip--navy-950"></div><figcaption><b>--navy-950</b><code>#012456</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--navy-900"></div><figcaption><b>--navy-900</b><code>#013880</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-700"></div><figcaption><b>--blue-700</b><code>#02479A</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-600"></div><figcaption><b>--blue-600</b><code>#0458A9</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-500"></div><figcaption><b>--blue-500</b><code>#1B78CC</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--blue-400"></div><figcaption><b>--blue-400</b><code>#3496E4</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--sky-300"></div><figcaption><b>--sky-300</b><code>#49AFF7</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--sky-100"></div><figcaption><b>--sky-100</b><code>#E4F2FE</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-900"></div><figcaption><b>--ink-900</b><code>#0A1A33</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-700"></div><figcaption><b>--ink-700</b><code>#33445E</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--ink-500"></div><figcaption><b>--ink-500</b><code>#5A6B85</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--line"></div><figcaption><b>--line</b><code>#D5E1F0</code></figcaption></figure><figure class="swatch"><div class="swatch__chip swatch__chip--mist"></div><figcaption><b>--mist</b><code>#F5F8FC</code></figcaption></figure></div></div>
+<div class="sg-block"><h2>Kontras (WCAG 2.1, dihitung otomatis)</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabel kontras warna"><table class="sg-table"><thead><tr><th>Pasangan</th><th>Depan / belakang</th><th>Rasio</th><th>Hasil</th></tr></thead><tbody><tr><td>Teks isi</td><td><code>#33445E</code> / <code>#FFFFFF</code></td><td>9.86:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks sekunder</td><td><code>#5A6B85</code> / <code>#FFFFFF</code></td><td>5.42:1</td><td class="pass">AA lulus</td></tr><tr><td>Judul (navy)</td><td><code>#013880</code> / <code>#FFFFFF</code></td><td>11.18:1</td><td class="pass">AA lulus</td></tr><tr><td>Tautan</td><td><code>#0458A9</code> / <code>#FFFFFF</code></td><td>7.06:1</td><td class="pass">AA lulus</td></tr><tr><td>Putih di navy</td><td><code>#FFFFFF</code> / <code>#013880</code></td><td>11.18:1</td><td class="pass">AA lulus</td></tr><tr><td>Putih di navy gelap</td><td><code>#FFFFFF</code> / <code>#012456</code></td><td>15.13:1</td><td class="pass">AA lulus</td></tr><tr><td>Biru muda di navy</td><td><code>#49AFF7</code> / <code>#013880</code></td><td>4.66:1</td><td class="pass">AA lulus</td></tr><tr><td>Biru muda di navy gelap (footer)</td><td><code>#49AFF7</code> / <code>#012456</code></td><td>6.31:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks footer di navy gelap</td><td><code>#C9D8EE</code> / <code>#012456</code></td><td>10.48:1</td><td class="pass">AA lulus</td></tr><tr><td>Navy di biru muda 100</td><td><code>#013880</code> / <code>#E4F2FE</code></td><td>9.81:1</td><td class="pass">AA lulus</td></tr><tr><td>Eyebrow biru tengah di putih</td><td><code>#0458A9</code> / <code>#FFFFFF</code></td><td>7.06:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks isi di mist</td><td><code>#33445E</code> / <code>#F5F8FC</code></td><td>9.26:1</td><td class="pass">AA lulus</td></tr><tr><td>Teks sekunder di mist</td><td><code>#5A6B85</code> / <code>#F5F8FC</code></td><td>5.09:1</td><td class="pass">AA lulus</td></tr></tbody></table></div></div>
+<div class="sg-block"><h2>Tipografi</h2>
+<p class="display h-xl">Archivo 800 rapat · Sambung Rasa</p>
+<p class="tag">IBM Plex Mono 500 · STA 0+06 · 20 NOV 2027</p>
+<p>Inter 400 · Teks isi netral, mudah dibaca di layar kecil. 1957 – 2027.</p></div>
+<div class="sg-block"><h2>Tombol</h2><p class="btn-row"><a class="btn btn--primary" href="#">Utama</a> <a class="btn btn--outline" href="#">Garis</a> <span class="sg-dark"><a class="btn btn--light" href="#">Terang</a> <a class="btn btn--ghost" href="#">Ghost</a></span></p></div>
+<div class="sg-block"><h2>Baris agenda</h2><ol class="rows"><li><a class="row" data-state="done" href="agenda-launching.html"><span class="row__no">STA 01</span><span class="row__date">13 Desember 2026</span><span class="row__title">Soft Launching Logo 70th<small>Pengumuman pemenang dan peluncuran logo resmi di Civil Expo.</small></span><span class="row__venue">Civil Expo</span><span class="row__status">Selesai</span><span class="row__arrow" aria-hidden="true">→</span></a></li><li><a class="row" data-state="next" href="agenda-bukber.html"><span class="row__no">STA 02</span><span class="row__date">20 Februari 2027</span><span class="row__title">Civil Bukber</span><span class="row__venue">Diumumkan panitia</span><span class="row__status">Berikutnya</span><span class="row__arrow" aria-hidden="true">→</span></a></li><li><a class="row" data-state="soon" href="agenda-halalbihalal.html"><span class="row__no">STA 03</span><span class="row__date">19 Maret 2027</span><span class="row__title">Halal Bihalal</span><span class="row__venue">Diumumkan panitia</span><span class="row__status">Segera</span><span class="row__arrow" aria-hidden="true">→</span></a></li></ol></div>
 </div></section></main>
 <footer class="site-footer">
   <div class="container">
+    <div class="footer__org">
+      <img src="assets/logo/its-teknik-sipil-putih.png" alt="Institut Teknologi Sepuluh Nopember, Departemen Teknik Sipil" width="250" height="76">
+      <div><span class="tag">Diselenggarakan oleh</span>
+        <p>Departemen Teknik Sipil, Fakultas Teknik Sipil, Perencanaan, dan Kebumian (FTSPK) &ndash; Institut Teknologi Sepuluh Nopember, Surabaya, bersama Panitia 70th Teknik Sipil ITS.</p></div>
+    </div>
     <div class="footer__grid">
       <div class="footer__brand">
-        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="220" height="207">
-        <p>Penyelenggara: Departemen Teknik Sipil, FTSPK – Institut Teknologi Sepuluh Nopember, Surabaya. Panitia 70th Teknik Sipil ITS.</p>
+        <img src="assets/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027" width="230" height="216">
       </div>
       <div><h2>Rangkaian 70th</h2><ul><li><a href="agenda-launching.html">Soft Launching Logo 70th</a></li><li><a href="agenda-bukber.html">Civil Bukber</a></li><li><a href="agenda-halalbihalal.html">Halal Bihalal</a></li><li><a href="agenda-golf.html">Civil Golf</a></li><li><a href="agenda-civilcare.html">Baksos (Civil Care)</a></li><li><a href="agenda-civilrun.html">ITS Ultra Maraton x Civil Run</a></li><li><a href="agenda-ricec.html">RICEC 2027</a></li><li><a href="agenda-talkshow.html">Talkshow Roadmap 100 Tahun Teknik Sipil</a></li><li><a href="agenda-reunion.html">Puncak 70 Th Teknik Sipil ITS</a></li></ul></div>
       <div><h2>Tautan penting</h2><ul>
@@ -60,7 +72,7 @@
         <li><a href="https://www.tiktok.com/@civilits70" rel="noopener">TikTok @civilits70</a></li>
         <li><a href="https://www.youtube.com/@civilits70" rel="noopener">YouTube @civilits70</a></li></ul></div>
     </div>
-    <div class="footer__bottom"><span>© 2026 70th Teknik Sipil ITS · Departemen Teknik Sipil ITS</span><span>Sambung Rasa Sambang Kampus · 1957–2027</span></div>
+    <div class="footer__bottom"><span>© 2026 Panitia 70th Teknik Sipil ITS</span><span>SAMBUNG RASA SAMBANG KAMPUS · 1957 - 2027</span></div>
   </div>
 </footer>
 </body>
