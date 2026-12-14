@@ -31,7 +31,8 @@
         "psr-4": {
             "App\\": "src/",
             "Agenda\\": "plugins/Agenda/src/",
-            "Sponsorship\\": "plugins/Sponsorship/src/"
+            "Sponsorship\\": "plugins/Sponsorship/src/",
+            "Panitia\\": "plugins/Panitia/src/"
         }
     },
     "autoload-dev": {

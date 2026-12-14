@@ -35,3 +35,4 @@ code { font-family: var(--font-mono); background: var(--paper-2); padding: 0 .3e
 .flash--error { border-left-color: #B42318; }
 .flash--warning { border-left-color: #B54708; }
 .flash--info { border-left-color: var(--blue-600); }
+.flash ul { margin: 0; padding-left: 1.1rem; }

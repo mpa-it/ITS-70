@@ -379,3 +379,13 @@ html:not(.js) .nav-toggle { display: none; }
 .flash--warning { border-left-color: #B54708; }
 .flash--info { border-left-color: var(--blue-600); }
 .page-hero h1.h-page { font-size: clamp(2.4rem, 1rem + 4vw, 4.4rem); }
+
+/* --- Susunan panitia --- */
+.committee { display: grid; gap: 0; margin: var(--sp-6) 0 0; border-top: 2px solid var(--navy-900); }
+.committee__role { display: grid; grid-template-columns: minmax(160px, 260px) 1fr; gap: var(--sp-5); padding: var(--sp-5) 0; border-bottom: 1px solid var(--hair); }
+.committee dt { font: 600 .8rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue-600); }
+.committee dd { margin: 0; }
+.committee ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font: 600 1.15rem/1.3 var(--font-display); color: var(--navy-900); }
+.committee__ang { font: 400 .9rem var(--font-mono); color: var(--ink-500); }
+@media (max-width: 640px) { .committee__role { grid-template-columns: 1fr; gap: var(--sp-2); } }
+.flash ul { margin: 0; padding-left: 1.1rem; }

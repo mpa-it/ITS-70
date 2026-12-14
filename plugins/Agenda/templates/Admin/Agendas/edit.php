@@ -7,6 +7,7 @@
 <h1>Ubah agenda <?= sprintf('%02d', $agenda->seq) ?></h1>
 <div class="card">
 <?= $this->Form->create($agenda, ['url' => '/admin/agenda/' . (int)$agenda->id . '/ubah']) ?>
+<?= $this->element('form_errors', ['entity' => $agenda]) ?>
 <?= $this->Form->hidden('version', ['value' => $agenda->version]) ?>
 <div class="field"><label for="title">Judul</label><?= $this->Form->text('title', ['id' => 'title', 'required' => true, 'maxlength' => 160]) ?></div>
 <div class="field"><label for="short_title">Judul singkat</label><?= $this->Form->text('short_title', ['id' => 'short_title', 'required' => true, 'maxlength' => 80]) ?></div>
