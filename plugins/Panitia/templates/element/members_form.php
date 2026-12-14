@@ -10,7 +10,9 @@
     ?><input type="hidden" name="version" value="<?= (int)$member->version ?>"><?php
 endif; ?>
 <div class="field"><label for="role_id">Peran</label><select id="role_id" name="role_id">
-<?php foreach ($roles as $r) : ?><option value="<?= (int)$r->id ?>"<?= (int)($member->role_id ?? 0) === $r->id ? ' selected' : '' ?>><?= h($r->name) ?></option><?php endforeach; ?>
+<?php foreach ($roles as $r) :
+    ?><option value="<?= (int)$r->id ?>"<?= (int)($member->role_id ?? 0) === $r->id ? ' selected' : '' ?>><?= h($r->name) ?></option><?php
+endforeach; ?>
 </select></div>
 <div class="field"><label for="title_prefix">Gelar depan (mis. Prof., Dr.)</label><?= $this->Form->text('title_prefix', ['id' => 'title_prefix', 'maxlength' => 40]) ?></div>
 <div class="field"><label for="name">Nama (tanpa gelar)</label><?= $this->Form->text('name', ['id' => 'name', 'required' => true, 'maxlength' => 120]) ?></div>

@@ -41,6 +41,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         $this->addPlugin('Agenda');
         $this->addPlugin('Sponsorship');
         $this->addPlugin('Panitia');
+        $this->addPlugin('Konten');
         FactoryLocator::add('Table', (new TableLocator())->allowFallbackClass(false));
     }
 

@@ -32,7 +32,8 @@
             "App\\": "src/",
             "Agenda\\": "plugins/Agenda/src/",
             "Sponsorship\\": "plugins/Sponsorship/src/",
-            "Panitia\\": "plugins/Panitia/src/"
+            "Panitia\\": "plugins/Panitia/src/",
+            "Konten\\": "plugins/Konten/src/"
         }
     },
     "autoload-dev": {

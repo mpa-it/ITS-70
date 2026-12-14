@@ -23,7 +23,7 @@ abstract class AppTestCase extends TestCase
     {
         parent::setUp();
         $conn = ConnectionManager::get('test');
-        foreach (['agendas', 'committee_members', 'committee_roles', 'sponsor_leads', 'sponsor_packages', 'sponsor_benefit_rows', 'proposal_downloads', 'email_outbox', 'rate_hits', 'users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys'] as $t) {
+        foreach (['agendas', 'content_items', 'committee_members', 'committee_roles', 'sponsor_leads', 'sponsor_packages', 'sponsor_benefit_rows', 'proposal_downloads', 'email_outbox', 'rate_hits', 'users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys'] as $t) {
             $conn->execute("DELETE FROM {$t}");
         }
         Clock::freeze(null);

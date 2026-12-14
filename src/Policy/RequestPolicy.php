@@ -31,6 +31,7 @@ final class RequestPolicy implements RequestPolicyInterface
         'Admin/Outbox' => ['index' => [self::SA, self::AD]],
         'Panitia' => ['index' => self::PUBLIC],
         'Admin/Members' => ['index' => [self::SA, self::AD], 'add' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
+        'Admin/Items' => ['index' => self::AUTH, 'edit' => self::AUTH, 'add' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::AUTH],
         'Admin/TwoFactor' => ['index' => self::AUTH],
