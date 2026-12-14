@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>03-editor-video</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Allura&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#2c1e18;--accent:#c9a227;--accent2:#e6c14d;--accent3:#eae6db;--bg:#f5f4f2;--hd:#2c1e18;--font:'Outfit',sans-serif}
+body{width:1080px;height:1350px;background:var(--bg);font-family:var(--font);color:var(--ink);position:relative;overflow:hidden}
+.header{height:150px;background:var(--hd);display:flex;align-items:center;justify-content:space-between;padding:0 64px;position:relative;z-index:3}
+.header img{height:128px}
+.open{font-size:21px;letter-spacing:.42em;font-weight:500;color:#e6c14d}
+.tri1{position:absolute;right:-30px;top:110px;width:0;height:0;border-left:280px solid transparent;border-bottom:360px solid var(--accent);transform:rotate(8deg);z-index:1}
+.tri2{position:absolute;right:190px;top:330px;width:0;height:0;border-left:160px solid transparent;border-bottom:120px solid var(--accent3);transform:rotate(8deg);opacity:.55;z-index:1}
+.main{position:relative;z-index:2;padding:40px 64px 0}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-size:21px;font-weight:600;letter-spacing:.32em;padding:15px 28px}
+h1{font-size:118px;font-weight:800;line-height:1;margin-top:22px;letter-spacing:-.02em}
+h1 em{display:block;font-family:'Allura',cursive;font-style:normal;font-weight:400;color:var(--accent);font-size:130px;line-height:.95;margin-top:4px;letter-spacing:0}
+.sub{font-size:23px;color:#6a615d;margin-top:14px;font-weight:400}
+.rule{height:2px;background:var(--ink);margin:26px 0 0}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1.5px solid rgba(0,0,0,.1)}
+.info div{padding:16px 16px 16px 0}.info div+div{padding-left:22px;border-left:1.5px solid rgba(0,0,0,.1)}
+.info small{display:block;font-size:15px;letter-spacing:.3em;color:#6a615d;font-weight:500;margin-bottom:6px}
+.info b{font-size:25px;font-weight:700;line-height:1.15}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}
+.cols h3{font-size:19px;letter-spacing:.3em;font-weight:700;display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.cols h3:before{content:"";width:40px;height:5px;background:var(--accent);flex:none}
+.cols li{list-style:none;font-size:23px;line-height:1.28;margin-bottom:15px;padding-left:32px;position:relative}
+.cols li:before{content:"";position:absolute;left:0;top:9px;width:11px;height:11px;border:3px solid var(--accent);border-radius:50%}
+.footer{position:absolute;left:0;right:0;bottom:0;height:200px;background:var(--ink);color:#fff;padding:0 64px;display:flex;align-items:center;justify-content:space-between;z-index:3;border-top:8px solid var(--accent)}
+.footer small{font-size:15px;letter-spacing:.3em;color:#b9a98f;display:block;margin-bottom:12px}
+.footer .l p{font-size:22px;color:#ddd}
+.footer .mail{font-size:34px;font-weight:700;color:var(--accent2);margin:6px 0 10px}
+.footer .subj{font-size:21px}.footer .subj b{font-weight:700}
+.footer .r{text-align:right}.footer .wa{font-size:46px;font-weight:700;letter-spacing:.01em}
+.footer .r p{font-size:21px;color:#ddd;margin-top:8px}
+</style></head><body>
+<div class="header"><img src="assets/ramada-logo-putih.png" alt="logo"><div class="open">OPEN RECRUITMENT</div></div>
+<div class="tri1"></div><div class="tri2"></div>
+<div class="main">
+ <div class="tag">WE'RE HIRING</div>
+ <h1>Editor<em>Video</em></h1>
+ <div class="sub">Event organizer profesional · konten visual &amp; dokumentasi event</div>
+ <div class="rule"></div>
+ <div class="info"><div><small>PERUSAHAAN</small><b>Ramada Event Organizer</b></div><div><small>PENGALAMAN</small><b>Min. 3 Tahun</b></div><div><small>KANAL</small><b>IG · TikTok · YT</b></div></div>
+ <div class="cols">
+  <div><h3>TUGAS UTAMA</h3><ul><li>Edit video event: highlight, recap &amp; after movie</li><li>Produksi konten Reels, TikTok &amp; YouTube</li><li>Motion graphic, subtitle, color grading &amp; audio</li><li>Mengelola arsip footage &amp; file project</li><li>Revisi cepat sesuai brief &amp; deadline</li></ul></div>
+  <div><h3>KUALIFIKASI</h3><ul><li>Pengalaman editor video min. 3 tahun</li><li>Menguasai Premiere Pro / After Effects / DaVinci</li><li>Wajib melampirkan portofolio / showreel</li><li>Kreatif, rapi &amp; disiplin deadline</li><li>Siap standby / meliput saat event</li></ul></div>
+ </div>
+</div>
+<div class="footer">
+ <div class="l"><small>CARA MELAMAR</small><p>Kirim CV + portofolio ke</p><div class="mail">ramada.organizer@gmail.com</div><div class="subj">Subjek: <b>EditorVideo_Nama_Domisili</b></div></div>
+ <div class="r"><small>INFO</small><div class="wa">0857-3384-4255</div><p>WhatsApp</p></div>
+</div>
+</body></html>
