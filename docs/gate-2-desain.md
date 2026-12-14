@@ -165,8 +165,9 @@ Lighthouse (mobile, throttling simulasi, **server lokal**, beranda): **Performan
 
 **Belum diuji:** Lighthouse untuk versi ini; kontras teks hero di atas video bergerak; hanya Chromium.
 
-## 9. Revisi #3 - logo menyatu dengan hero (masukan: kartu logo "terlalu dipaksakan")
+## 9. Revisi #3 - hero ditata ulang: "Langit & Dek" (masukan: panel/kartu logo terasa dipaksakan)
 
-**Diagnosis.** Pelat putih bertanda potong di hero terlihat seperti kartu yang ditempel di atas foto.
-**Perubahan.** Kartu dihapus. Logo berwarna asli kini berada pada **panel terang di tepi kanan hero dengan tepi kiri melengkung** (gema lengkung jembatan), mengalir dari header putih hingga lengkung putih di bawah hero; tanpa bingkai, tanda potong, maupun keterangan tambahan. Di layar ≤ 860 px panel menjadi pita terang melengkung di bawah teks. Footer tetap memakai pelat putih (di footer ini konteksnya katalog/identitas, bukan hero).
-**Pemeriksaan:** seluruh pemeriksaan otomatis lulus (axe, overflow, CSP, video). Kontras teks hero di atas video dan Lighthouse belum diukur ulang.
+**Diagnosis.** Dua upaya menempelkan logo berwarna di atas foto gelap (kartu putih, lalu panel melengkung) terasa serabutan: logo biru-navy memang tidak cocok dengan latar navy, sehingga selalu butuh "wadah".
+**Konsep baru.** Hero dibuat dua lapis seperti jembatan: **langit** (latar terang berkisi blueprint tipis) berisi judul navy dan **logo 70th berwarna asli tanpa wadah** sebagai subjek utama di kanan; **dek** (pita video navy dengan penggaris stasioning di tepi atas) berisi tanggal puncak dan hitung mundur. Warna logo tampil apa adanya di latar terang; video hero tetap ada (dipertahankan di dek, perilaku mp4/webm, reduced-motion, layar kecil tidak berubah). Di layar kecil logo berada di atas judul. Footer tetap memakai pelat putih.
+**Perbaikan selama pengerjaan:** pemeriksaan poster dipindah ke elemen dek; lengkung halaman Agenda sempat hilang (tampil hitam) karena aturan CSS ikut terhapus, sudah dikembalikan.
+**Pemeriksaan:** seluruh pemeriksaan otomatis lulus (axe, overflow 320/390/1440, CSP, video). Belum diukur ulang: Lighthouse, kontras teks dek di atas video bergerak.

@@ -43,7 +43,7 @@ const PAGES = ['index', 'agenda-civilrun', 'identitas-logo', 'styleguide'];
     await page.goto(BASE + 'index.html'); await page.waitForTimeout(1500);
     const st = await page.evaluate(() => { const v = document.querySelector('video[data-hero]'); return v ? { playing: !v.paused, src: v.currentSrc.split('/').pop() } : null; });
     log(expectVideo ? !!(st && st.playing) : st === null, `video hero - ${name}: ${st ? 'tayang (' + st.src + ')' : 'tidak dimuat, poster saja'}`);
-    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('.hero')).backgroundImage);
+    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('.hero__deck')).backgroundImage);
     log(/hero-home-poster/.test(bg), `poster tersedia sebagai latar - ${name}`);
     await ctx.close();
   }
