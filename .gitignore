@@ -1,25 +1,28 @@
-# CakePHP 3
+# --- Rahasia & konfigurasi lokal: JANGAN PERNAH dikomit ---
+/config/.env
+/.env
+/.env.*
+!/.env.example
+/config/app_local.php
+*.pem
+*.key
+*.sql
+*.sqlite
+*.sqlite3
+/storage/*
+!/storage/.gitkeep
 
-/vendor/*
-/config/app.php
-
-/tmp/cache/models/*
-!/tmp/cache/models/empty
-/tmp/cache/persistent/*
-!/tmp/cache/persistent/empty
-/tmp/cache/views/*
-!/tmp/cache/views/empty
-/tmp/sessions/*
-!/tmp/sessions/empty
-/tmp/tests/*
-!/tmp/tests/empty
-
+# --- CakePHP 5 ---
+/vendor/
+/node_modules/
 /logs/*
-!/logs/empty
-
-# CakePHP 2
-
-/app/tmp/*
-/app/Config/core.php
-/app/Config/database.php
-/vendors/*
+!/logs/.gitkeep
+/tmp/*
+!/tmp/.gitkeep
+/webroot/uploads/
+/.phpunit.cache/
+.phpunit.result.cache
+.phpcs-cache
+/.idea/
+/.vscode/
+.DS_Store

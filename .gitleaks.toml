@@ -1,0 +1,11 @@
+title = "ITS-70 gitleaks"
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Nilai uji/contoh yang sengaja palsu"
+paths = [
+  '''^\.env\.example$''',
+  '''^tests/''',
+  '''^docs/''',
+]

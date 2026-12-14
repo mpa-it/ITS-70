@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-root
+          MARIADB_DATABASE: its70_test
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['8.2', '8.3']
+    env:
+      DATABASE_TEST_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC
+      DATABASE_URL: mysql://root:ci-root@127.0.0.1/its70_test?encoding=utf8mb4&timezone=UTC
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: mbstring, intl, pdo_mysql, pdo_sqlite, sodium, simplexml
+          coverage: pcov
+
+      - name: Composer validate + install
+        run: |
+          composer validate --strict --no-check-publish
+          composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Audit dependensi (harus bersih)
+        run: composer audit --locked
+
+      - name: PHPCS
+        run: vendor/bin/phpcs
+
+      - name: PHPStan (level 8)
+        run: |
+          curl -sSfL -o phpstan.phar "https://github.com/phpstan/phpstan/releases/download/2.1.17/phpstan.phar"
+          php phpstan.phar analyse --no-progress --memory-limit=1G
+
+      - name: PHPUnit + cakupan
+        run: vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
+
+      - name: Migrasi dua kali (idempoten)
+        run: |
+          bin/cake migrations migrate
+          bin/cake migrations migrate
+
+  secrets:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
