@@ -41,10 +41,10 @@ $err = static function (string $k) use ($errors): string {
 <section class="section section--tight">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eyebrow" data-reveal>Mengapa sponsor</p><h2 class="display h-xl" data-split>Satu sponsorship, sembilan momen bersama keluarga besar Teknik Sipil ITS</h2></div>
+      <div><p class="eyebrow" data-reveal>Mengapa sponsor</p><h2 class="display h-xl" data-split>Satu sponsorship, delapan momen bersama keluarga besar Teknik Sipil ITS</h2></div>
     </div>
     <ul class="why" data-stagger>
-      <li data-reveal><h3>9 agenda · 11 bulan</h3><p>Dari Soft Launching Logo 70th (13 Desember 2026) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
+      <li data-reveal><h3>8 agenda · Februari–November 2027</h3><p>Dari Civil Bukber (20 Februari 2027) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
       <li data-reveal><h3>Jaringan alumni lintas generasi</h3><p>Alumni Teknik Sipil ITS sejak 1957 berkiprah sebagai pengambil keputusan di BUMN, kontraktor, konsultan, pemerintah, dan akademisi.</p></li>
       <li data-reveal><h3>Eksposur terukur</h3><p>Logo Anda tampil di portal digital Teknik Sipil ITS 70th. Laporan tayangan &amp; klik bulanan dapat disepakati bersama panitia.</p></li>
       <li data-reveal><h3>Kontribusi nyata</h3><p>Mendukung pengembangan Departemen Teknik Sipil ITS menuju Roadmap 100 Tahun dan kegiatan sosial Civil Care.</p></li>

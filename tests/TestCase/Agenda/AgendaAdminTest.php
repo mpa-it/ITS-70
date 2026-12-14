@@ -46,7 +46,7 @@ class AgendaAdminTest extends AppTestCase
         $g2 = $this->golf();
         $this->assertSame('Civil Golf Edisi Uji', $g2->title);
         $this->assertSame('golf', $g2->slug);
-        $this->assertSame(4, $g2->seq);
+        $this->assertSame(3, $g2->seq);
         $this->assertNull($this->getTableLocator()->get('Agenda.Agendas')->get($g->id)->get('deleted'));
         $this->assertSame($g->version + 1, $g2->version);
         $this->assertGreaterThan(0, $this->getTableLocator()->get('AuditLogs')->find()->where(['action' => 'agenda.updated'])->count());

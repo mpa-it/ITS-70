@@ -57,7 +57,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
       <p class="statement" data-words>Visualisasi 70 tahun keeratan alumni Teknik Sipil ITS dalam membangun individu, institusi, dan bangsa.</p>
       <div class="stats" data-stagger>
         <div class="stat" data-reveal><span class="stat__num num" data-count="70">70</span><p class="stat__label">Tahun perjalanan · 1957–2027</p></div>
-        <div class="stat" data-reveal><span class="stat__num num" data-count="9">9</span><p class="stat__label">Agenda · Des 2026 – Nov 2027</p></div>
+        <div class="stat" data-reveal><span class="stat__num num" data-count="8">8</span><p class="stat__label">Agenda · Feb – Nov 2027</p></div>
         <div class="stat" data-reveal><span class="stat__num num" data-count="1">1</span><p class="stat__label">Puncak · Civil Reunion</p></div>
       </div>
     </div>
@@ -67,7 +67,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
 <section class="section section--ivory" id="agenda" aria-labelledby="judul-agenda">
   <div class="wrap">
     <div class="shead">
-      <div><p class="eyebrow" data-reveal>Agenda</p><h2 class="display h-xl" id="judul-agenda" data-split>Sembilan agenda, satu <em>lengkung</em> bersama</h2></div>
+      <div><p class="eyebrow" data-reveal>Agenda</p><h2 class="display h-xl" id="judul-agenda" data-split>Delapan agenda, satu <em>lengkung</em> bersama</h2></div>
       <p class="lead" data-reveal>Desember 2026 sampai November 2027. Setiap agenda adalah satu titik tumpu pada jembatan menuju Puncak Civil Reunion.</p>
     </div>
     <?= $this->cell('Agenda.Timeline') ?>
@@ -118,7 +118,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
   <div class="wrap"><div class="cta__inner">
     <p class="eyebrow eyebrow--light" data-reveal>Kemitraan</p>
     <h2 class="display h-xl" id="judul-sponsor" data-split>Tumbuh bersama 70 tahun Teknik Sipil ITS</h2>
-    <p data-reveal>Jadilah bagian dari rangkaian peringatan: sembilan agenda dan alumni lintas generasi dalam satu perjalanan menuju Puncak Civil Reunion.</p>
+    <p data-reveal>Jadilah bagian dari rangkaian peringatan: delapan agenda dan alumni lintas generasi dalam satu perjalanan menuju Puncak Civil Reunion.</p>
     <a class="btn btn--light" href="/sponsorship" data-reveal>Jadi Sponsor 70th</a>
   </div></div>
 </section>

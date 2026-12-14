@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE || 'http://127.0.0.1:8081';
 const AXE = process.env.AXE && fs.existsSync(process.env.AXE) ? fs.readFileSync(process.env.AXE, 'utf8') : null;
-const PAGES = ['/', '/agenda/launching', '/agenda/civilrun', '/agenda/reunion', '/sponsorship', '/panitia', '/identitas-logo', '/privasi', '/admin/masuk'];
+const PAGES = ['/', '/agenda/civilrun', '/agenda/reunion', '/sponsorship', '/panitia', '/identitas-logo', '/privasi', '/admin/masuk'];
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (detail && !ok ? '  -> ' + detail : '')); };
 

@@ -65,3 +65,10 @@ Tidak perlu hosting ulang. Di hPanel tambahkan domain itu sebagai domain tambaha
 - **Error "Invalid Host header" / 400**: `APP_FULL_BASE_URL` tidak sama dengan alamat yang dibuka (harus `https://stagits.multipowerabadi.co.id`, tanpa garis miring akhir).
 - **404 di semua halaman selain beranda**: `.htaccess` di `webroot/` tidak terbawa (berkas titik tersembunyi di File Manager; aktifkan "tampilkan berkas tersembunyi") atau mod_rewrite mati.
 - **Perubahan `.env` tak berpengaruh**: hapus isi `its70/tmp/cache/*` lalu muat ulang.
+
+## Memasang pembaruan (setelah deploy pertama)
+1. Unggah zip baru ke `its70`, hapus folder `stagits-its70/vendor` lebih dulu, lalu Extract dan timpa. `config/.env` tidak tersentuh (tidak ada di dalam zip).
+2. Bila `webroot/` berubah, salin ulang isi `its70/stagits-its70/webroot/` ke `public_html/stagits` (kecuali `app-root.txt`).
+3. Di SSH: `cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && rm -rf tmp/cache/*`.
+4. Migrasi aman diulang dan tidak menghapus data.
+Catatan: migrasi `RetireLaunchingAgenda` (Des 2026) meng-unpublish agenda Soft Launching yang sudah lewat (bisa diaktifkan lagi dari admin) dan merapikan urutan agenda menjadi 1–8.
