@@ -1,6 +1,6 @@
 # Gerbang 6: Deploy ke subdomain staging Hostinger
 
-Status: **paket rilis siap dan teruji lokal; eksekusi di Hostinger menunggu masukan panitia** (lihat bagian 1). Tidak ada rahasia di repositori maupun di paket.
+Status: paket staging siap dan teruji lokal (simulasi ekstrak + MySQL/MariaDB + host stagits). Panduan langkah demi langkah: `docs/PANDUAN-HOSTINGER-STAGING.md`. Eksekusi di server dilakukan panitia.
 
 ## 1. Yang dibutuhkan dari panitia (jangan kirim lewat chat publik/repo)
 | # | Kebutuhan | Catatan |
