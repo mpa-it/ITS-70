@@ -16,7 +16,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
         <p class="hero__lead">Rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> menuju Puncak 70 Th Civil Reunion, <strong>20 November 2027</strong> di Graha ITS, Surabaya.</p>
         <div class="btn-row hero__cta"><a class="btn btn--light" href="#agenda">Lihat Agenda 70th</a><a class="btn btn--ghost" href="/identitas-logo">Identitas Logo</a></div>
       </div>
-      <p class="hero__logo"><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="360" height="339"></p>
+      <p class="hero__logo"><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="360" height="339" fetchpriority="high"></p>
     </div>
   </div>
   <div class="hero__deck">

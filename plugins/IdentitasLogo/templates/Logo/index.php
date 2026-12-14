@@ -33,7 +33,7 @@ $v = [
       </div></div>
     <div class="variants">
       <?php foreach ($v as [$k, $cls, $file, $alt, $cap, $dl]) : ?>
-      <figure class="variant"><div class="plate <?= h($cls) ?>"><img src="/logo/<?= h($file) ?>" alt="<?= h($alt) ?>"><i aria-hidden="true"></i></div>
+      <figure class="variant"><div class="plate <?= h($cls) ?>"><img src="/logo/<?= h($file) ?>" alt="<?= h($alt) ?>" width="<?= $k === 'D' ? 160 : 300 ?>" height="<?= $k === 'D' ? 100 : 282 ?>"><i aria-hidden="true"></i></div>
         <figcaption><b><?= h($k) ?></b><span><?= h($cap) ?></span>
           <span class="btn-row"><a href="/logo/unduh/<?= h($dl) ?>.svg" download>SVG</a> · <a href="/logo/unduh/<?= h($dl) ?>.png" download>PNG</a></span></figcaption></figure>
       <?php endforeach; ?>

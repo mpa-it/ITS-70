@@ -17,7 +17,7 @@ final class Settings
         'feature.logo_winner' => false, // blok pemenang/kredit logo (default MATI)
         'feature.logo_rules' => false, // ruang bebas & ukuran minimum tampil setelah pedoman resmi
         'feature.chatbot' => false, // ditunda ke fase 2
-        'feature.verifikasi' => true, // /verifikasi hanya-baca
+        'feature.verifikasi' => false, // /verifikasi hanya-baca; MATI sampai kunci publik & format token tersedia
     ];
 
     public function get(string $name, ?string $default = null): ?string

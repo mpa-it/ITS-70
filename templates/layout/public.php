@@ -63,7 +63,7 @@ $items = [['/#agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo'
       <div><h2>Tautan penting</h2><ul>
         <li><a href="/identitas-logo">Identitas Logo</a></li><li><a href="/sponsorship">Sponsorship</a></li>
         <li><a href="/panitia">Susunan Panitia</a></li><li><a href="/privasi">Kebijakan Privasi</a></li>
-        <li><a href="/verifikasi">Verifikasi Sertifikat</a></li></ul></div>
+        <?php if ((new \App\Service\Settings())->flag('feature.verifikasi')) : ?><li><a href="/verifikasi">Verifikasi Sertifikat</a></li><?php endif; ?></ul></div>
       <div><h2>Narahubung</h2><ul>
         <li><?= h(Site::WA_NAME) ?> · <a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>"><?= h(Site::WA_DISPLAY) ?></a></li>
         <li><a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a></li>

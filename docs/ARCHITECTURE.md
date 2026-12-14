@@ -14,9 +14,12 @@ src/
 templates/ tests/ design/ (rancangan statis Gerbang 2)
 ```
 Prinsip: 12-factor (konfigurasi lewat env), semua waktu UTC (tampil Asia/Jakarta), tanpa rute otomatis, data-driven, fitur di balik bendera.
-Modul domain (Agenda, Sponsorship, Panitia, Konten/Medkom, Verifikasi, IdentitasLogo) menjadi plugin di `plugins/` pada Gerbang 4;
-layanan inti di atas dipakai bersama (peristiwa/event CakePHP sebagai antarmuka antarmodul).
+Modul domain adalah plugin di `plugins/` (namespace sendiri, rute eksplisit lewat `routes()`, didaftarkan di `Application::bootstrap`):
+Agenda, Sponsorship (+ proposal & outbox admin), Panitia, Konten (Medkom), IdentitasLogo. **Verifikasi belum ada** (terblokir, lihat gate-4).
+Layanan inti di `src/Service` (Signer, RateLimiter, Outbox, SpamGuard, AuditLogger, Settings/bendera, JobLock, IdempotencyGuard) dipakai bersama;
+antarmodul memakai event CakePHP (mis. `Sponsorship.leadCreated`). Migrasi sengaja dipusatkan di `config/Migrations/` agar urutannya satu garis.
+Akses tabel plugin memakai trait bertipe (`*TablesTrait`) agar PHPStan level 8 lolos tanpa baseline.
 
 ## Skema Gerbang 3
-users, login_attempts, settings, audit_logs, job_locks, idempotency_keys (lihat `config/Migrations/`). Tabel agenda, sponsor_leads,
-email_outbox, proposal_downloads menyusul di Gerbang 4 sesuai sketsa di `docs/gate-1-audit-dan-rencana.md`.
+users, login_attempts, settings, audit_logs, job_locks, idempotency_keys (lihat `config/Migrations/`). Gerbang 4 menambah: agendas, email_outbox, rate_hits,
+sponsor_packages, sponsor_benefit_rows, sponsor_leads, proposal_downloads, committee_roles, committee_members, content_items.

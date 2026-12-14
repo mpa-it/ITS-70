@@ -18,8 +18,22 @@ Acuan: OWASP Top 10 dan ASVS Level 2. Laporkan kerentanan secara privat ke offic
 | Rahasia | Hanya via env / `config/app_local.php` (gitignored); `.gitleaks.toml` + gitleaks di CI | CI |
 | Idempotensi | Unique index (token form, kunci cron), migrasi dapat diulang | `ThrottleSettingsIdempotencyTest`, migrasi 2x |
 
-## Belum ada (dijadwalkan)
-Rate-limit/honeypot/captcha formulir publik, unggah berkas (admin, luar webroot, tolak/sanitasi SVG), tautan bertanda tangan HMAC untuk proposal, verifikasi sertifikat Ed25519: Gerbang 4. Pemindaian gitleaks lokal belum dijalankan (alat tidak tersedia di lingkungan build); dijalankan di CI.
+## Kontrol tambahan (Gerbang 4)
+| Kontrol | Implementasi | Tes |
+|---|---|---|
+| Formulir publik | Honeypot `website`, token waktu bertanda tangan (min 3 dtk, maks 2 jam), rate limit 5/jam/IP, token idempotensi unik; penolakan dicatat tanpa IP mentah | `SponsorshipPublicTest::testBotsAreRejected`, `testRateLimitPerIpBlocksSixthAttempt`, `testRejectedAttemptsAreAuditedWithoutRawIp` |
+| Tautan proposal | HMAC per-tujuan, kedaluwarsa 30 hari, perbandingan waktu-konstan, semua kegagalan 404, rate limit 30/jam | `testProposalLinkRejectsTamperedExpiredForeignAndMissingFile`, `SignerRateOutboxTest` |
+| Unggah proposal | Hanya Super Admin; cek `%PDF-` + finfo, maks 15 MB, simpan di luar webroot, tulis atomik; unduhan tercatat audit | `testSuperAdminUploadsOnlyRealPdfsAndDownloadIsAudited` |
+| Header injection e-mail | Karakter kontrol dibuang dari subjek; outbox dedupe key | `testOutboxEnqueueIsIdempotentAndStripsHeaderInjection` |
+| Host header | Ditolak bila tak cocok `App.fullBaseUrl`; gagal-tutup bila kosong di produksi | `HostHeaderTest` |
+| XSS | Semua keluaran di-escape `h()`; teks makna logo diuji berisi `<script>` | `IdentitasLogoTest::testAdminSavesEscapedText` |
+| Berkas sensitif | `.htaccess` menolak `.env/.sql/.sqlite/.log/...`; E2E memastikan `/.env`, `/config/app.php`, `/vendor/...`, `/storage/...` tidak terbuka | `e2e/run.js` |
+| Cache | Aset tak berversi tidak lagi `immutable` (temuan Gerbang 5) | pemeriksaan manual |
+
+## Belum ada / terblokir
+- Verifikasi sertifikat Ed25519 (`/verifikasi`): terblokir menunggu kunci publik dan format token dari sistem lama. Bendera `feature.verifikasi` MATI dan tautan footer disembunyikan.
+- CAPTCHA pihak ketiga tidak dipakai (honeypot + token waktu + rate limit sebagai gantinya).
+- Pemindaian gitleaks lokal belum dijalankan (alat tak tersedia di lingkungan build); dijalankan di CI. Pemindaian regex manual: tanpa temuan.
 
 ## Kebijakan data (UU PDP)
 Data pribadi minimal; IP hanya sebagai HMAC; log percobaan login dipangkas (`LoginThrottle::purge`); data sayembara (KTP, rekening, catatan juri) tidak dimigrasikan.
