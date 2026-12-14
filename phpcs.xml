@@ -10,6 +10,7 @@
     <rule ref="Generic.Files.LineLength"><properties><property name="lineLimit" value="160"/><property name="absoluteLineLimit" value="0"/></properties></rule>
 
     <file>src/</file>
+    <file>plugins/</file>
     <file>tests/</file>
     <file>config/Migrations/</file>
 </ruleset>

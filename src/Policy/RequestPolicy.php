@@ -24,6 +24,8 @@ final class RequestPolicy implements RequestPolicyInterface
     public const RULES = [
         'Pages' => ['display' => self::PUBLIC],
         'Health' => ['index' => self::PUBLIC],
+        'Agendas' => ['view' => self::PUBLIC, 'ics' => self::PUBLIC],
+        'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::AUTH],
         'Admin/TwoFactor' => ['index' => self::AUTH],
         'Admin/Dashboard' => ['index' => self::AUTH],

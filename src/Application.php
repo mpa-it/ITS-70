@@ -38,6 +38,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         parent::bootstrap();
         $this->addPlugin('Authentication');
         $this->addPlugin('Authorization');
+        $this->addPlugin('Agenda');
         FactoryLocator::add('Table', (new TableLocator())->allowFallbackClass(false));
     }
 

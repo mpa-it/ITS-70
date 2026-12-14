@@ -9,6 +9,7 @@ use App\Service\Clock;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
+use OTPHP\TOTP;
 
 abstract class AppTestCase extends TestCase
 {
@@ -22,7 +23,7 @@ abstract class AppTestCase extends TestCase
     {
         parent::setUp();
         $conn = ConnectionManager::get('test');
-        foreach (['users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys'] as $t) {
+        foreach (['agendas', 'users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys'] as $t) {
             $conn->execute("DELETE FROM {$t}");
         }
         Clock::freeze(null);
@@ -52,6 +53,20 @@ abstract class AppTestCase extends TestCase
         ], ['guard' => false]);
 
         return $t->saveOrFail($u);
+    }
+
+    /** Login penuh termasuk 2FA (Super Admin/Admin wajib TOTP). */
+    protected function loginFully(string $role): User
+    {
+        $u = $this->makeUser($role);
+        $this->loginAs($u);
+        if ($role !== 'medkom') {
+            $this->get('/admin/2fa');
+            $secret = $_SESSION['Auth2fa']['pending'] ?? null;
+            $this->post('/admin/2fa', ['code' => TOTP::createFromSecret($secret)->now()]);
+        }
+
+        return $u;
     }
 
     protected function loginAs(User $u): void
