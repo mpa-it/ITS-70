@@ -108,12 +108,12 @@ class SponsorshipPublicTest extends AppTestCase
     public function testMassAssignmentOfStatusAndConsentFieldsIsIgnored(): void
     {
         $tok = $this->formTokens();
-        $this->post('/sponsorship', $this->valid(['status' => 'closed', 'idem_token' => 'x', 'ip_hash' => 'x', 'version' => 99, 'id' => 5]) + $tok);
+        $this->post('/sponsorship', $this->valid(['status' => 'closed', 'idem_token' => 'x', 'ip_hash' => 'x', 'version' => 99, 'id' => 987654]) + $tok);
         $lead = $this->getTableLocator()->get('Sponsorship.SponsorLeads')->find()->firstOrFail();
         $this->assertSame('new', $lead->status);
         $this->assertSame($tok['idem'], $lead->idem_token);
         $this->assertSame(1, $lead->version);
-        $this->assertNotSame(5, $lead->id);
+        $this->assertNotSame(987654, $lead->id);
     }
 
     public function testValidationErrorsKeepTokenUsableAndSaveNothing(): void

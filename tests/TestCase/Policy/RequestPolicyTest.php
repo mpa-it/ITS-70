@@ -8,6 +8,7 @@ use App\Policy\RequestPolicy;
 use Authorization\AuthorizationService;
 use Authorization\IdentityDecorator;
 use Authorization\Policy\MapResolver;
+use Cake\Routing\Route\RedirectRoute;
 use Cake\Routing\Router;
 use Cake\TestSuite\TestCase;
 
@@ -25,7 +26,7 @@ class RequestPolicyTest extends TestCase
         $this->assertNotEmpty(Router::routes(), 'rute harus termuat');
         $missing = [];
         foreach (Router::routes() as $route) {
-            if ($route instanceof \Cake\Routing\Route\RedirectRoute) {
+            if ($route instanceof RedirectRoute) {
                 continue; // redirect 301 murni, tanpa controller
             }
             $d = $route->defaults;

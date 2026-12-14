@@ -6,6 +6,7 @@ namespace App;
 /** Data kontak publik (dari situs lama). Satu sumber; tidak ada rahasia di sini. */
 final class Site
 {
+    public const URL = 'https://www.tekniksipilits70th.com';
     public const NAME = 'Goes to 70th Teknik Sipil ITS';
     public const TAGLINE = 'Sambung Rasa Sambang Kampus';
     public const WA_NAME = 'Iqbal';

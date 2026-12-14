@@ -23,6 +23,8 @@ final class RequestPolicy implements RequestPolicyInterface
     /** @var array<string, array<string, string|list<string>>> */
     public const RULES = [
         'Pages' => ['display' => self::PUBLIC],
+        'Legal' => ['privacy' => self::PUBLIC],
+        'Seo' => ['robots' => self::PUBLIC, 'sitemap' => self::PUBLIC],
         'Health' => ['index' => self::PUBLIC],
         'Agendas' => ['view' => self::PUBLIC, 'ics' => self::PUBLIC],
         'Sponsorship' => ['index' => self::PUBLIC, 'thanks' => self::PUBLIC, 'proposal' => self::PUBLIC],

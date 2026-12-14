@@ -13,6 +13,9 @@ return function (RouteBuilder $routes): void {
 
     $routes->scope('/', function (RouteBuilder $builder): void {
         $builder->connect('/', ['controller' => 'Pages', 'action' => 'display', 'home']);
+        $builder->connect('/privasi', ['controller' => 'Legal', 'action' => 'privacy']);
+        $builder->connect('/robots.txt', ['controller' => 'Seo', 'action' => 'robots']);
+        $builder->connect('/sitemap.xml', ['controller' => 'Seo', 'action' => 'sitemap']);
         $builder->connect('/health', ['controller' => 'Health', 'action' => 'index']);
         // Redirect 301 deterministik dari situs lama (file statis di webroot/logo tetap dilayani server lebih dulu).
         $builder->redirect('/logo', '/identitas-logo', ['status' => 301]);
