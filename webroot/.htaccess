@@ -1,0 +1,25 @@
+# Hostinger / Apache. Hanya webroot/ yang boleh publik (document root diarahkan ke folder ini).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Paksa HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    # Berkas dan direktori sembunyi tidak pernah dilayani
+    RewriteRule (^|/)\.(?!well-known/) - [F,L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Aset statis juga mendapat header dasar (halaman dinamis diurus SecurityHeadersMiddleware).
+    Header always set X-Content-Type-Options "nosniff"
+    <FilesMatch "\.(css|js|woff2|svg|png|jpg|jpeg|webp|mp4|webm|ico)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+Options -Indexes
+<FilesMatch "\.(sql|sqlite|sqlite3|env|log|bak|md|lock|dist|neon|xml|toml)$">
+    Require all denied
+</FilesMatch>

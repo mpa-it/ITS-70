@@ -1,0 +1,65 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Policy;
+
+use App\Model\Entity\User;
+use Authorization\IdentityInterface;
+use Authorization\Policy\RequestPolicyInterface;
+use Cake\Http\ServerRequest;
+
+/**
+ * RBAC DENY-BY-DEFAULT di tingkat rute. Setiap pasangan controller/action harus terdaftar di sini;
+ * yang tidak terdaftar ditolak (404/403) tanpa terkecuali. Tes otomatis menelusuri seluruh rute
+ * untuk memastikan tidak ada yang lolos tanpa aturan.
+ */
+final class RequestPolicy implements RequestPolicyInterface
+{
+    public const PUBLIC = 'public'; // tanpa login
+    public const AUTH = 'auth'; // login saja (semua peran staf)
+    private const SA = User::ROLE_SUPER_ADMIN;
+    private const AD = User::ROLE_ADMIN;
+
+    /** @var array<string, array<string, string|list<string>>> */
+    public const RULES = [
+        'Pages' => ['display' => self::PUBLIC],
+        'Health' => ['index' => self::PUBLIC],
+        'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::AUTH],
+        'Admin/TwoFactor' => ['index' => self::AUTH],
+        'Admin/Dashboard' => ['index' => self::AUTH],
+        'Admin/Users' => ['index' => [self::SA], 'add' => [self::SA], 'edit' => [self::SA], 'deactivate' => [self::SA]],
+        'Admin/Settings' => ['index' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD]],
+        'Admin/AuditLogs' => ['index' => [self::SA]],
+    ];
+
+    public function canAccess(?IdentityInterface $identity, ServerRequest $request): bool
+    {
+        $controller = (string)$request->getParam('controller');
+        $prefix = (string)$request->getParam('prefix');
+        $key = ($prefix !== '' ? $prefix . '/' : '') . $controller;
+        $action = (string)$request->getParam('action');
+        $rule = self::RULES[$key][$action] ?? null;
+
+        return self::decide($rule, $identity);
+    }
+
+    /** @param list<string>|string|null $rule*/
+    public static function decide(string|array|null $rule, ?IdentityInterface $identity): bool
+    {
+        if ($rule === null) {
+            return false;
+        }
+        if ($rule === self::PUBLIC) {
+            return true;
+        }
+        $user = $identity?->getOriginalData();
+        if (!$user instanceof User || !$user->is_active) {
+            return false;
+        }
+        if ($rule === self::AUTH) {
+            return in_array($user->role, User::ROLES, true);
+        }
+
+        return is_array($rule) && in_array($user->role, $rule, true);
+    }
+}

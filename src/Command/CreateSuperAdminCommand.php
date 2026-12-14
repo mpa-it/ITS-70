@@ -1,0 +1,85 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Command;
+
+use App\Model\Entity\User;
+use App\Model\Table\UsersTable;
+use App\Service\AuditLogger;
+use Cake\Command\Command;
+use Cake\Console\Arguments;
+use Cake\Console\ConsoleIo;
+use Cake\Console\ConsoleOptionParser;
+
+/**
+ * Membuat Super Admin pertama. Kata sandi dibaca dari prompt interaktif (tidak lewat argumen/env/riwayat shell).
+ * Idempoten: jika e-mail sudah ada, tidak mengubah apa pun. Wajib 2FA saat login pertama.
+ */
+class CreateSuperAdminCommand extends Command
+{
+    public static function defaultName(): string
+    {
+        return 'create_super_admin';
+    }
+
+    public function buildOptionParser(ConsoleOptionParser $parser): ConsoleOptionParser
+    {
+        return $parser
+            ->setDescription('Buat akun Super Admin (kata sandi diminta lewat prompt).')
+            ->addArgument('email', ['help' => 'E-mail Super Admin', 'required' => true])
+            ->addArgument('nama', ['help' => 'Nama lengkap (dengan gelar bila ada)', 'required' => true]);
+    }
+
+    public function execute(Arguments $args, ConsoleIo $io): int
+    {
+        $email = trim((string)$args->getArgument('email'));
+        $name = trim((string)$args->getArgument('nama'));
+        $users = $this->fetchTable('Users');
+        if (!$users instanceof UsersTable) {
+            $io->error('Tabel Users tidak tersedia.');
+
+            return self::CODE_ERROR;
+        }
+        if ($users->find()->where(['email' => $email])->count() > 0) {
+            $io->out('Akun dengan e-mail itu sudah ada; tidak ada perubahan.');
+
+            return self::CODE_SUCCESS;
+        }
+        $password = $this->readSecret($io, 'Kata sandi (min. ' . UsersTable::MIN_PASSWORD . ' karakter): ');
+        if (mb_strlen($password) < UsersTable::MIN_PASSWORD) {
+            $io->error('Kata sandi terlalu pendek.');
+
+            return self::CODE_ERROR;
+        }
+        $user = $users->newEntity(['email' => $email, 'name' => $name]);
+        if ($user->hasErrors()) {
+            $io->error('Data tidak valid: ' . json_encode($user->getErrors()));
+
+            return self::CODE_ERROR;
+        }
+        $user->set('role', User::ROLE_SUPER_ADMIN);
+        $user->set('password_hash', UsersTable::hashPassword($password));
+        $user->set('is_active', true);
+        $users->saveOrFail($user);
+        (new AuditLogger())->log('user.created', null, 'Users', $user->get('id'), ['role' => User::ROLE_SUPER_ADMIN, 'via' => 'cli']);
+        $io->success('Super Admin dibuat. 2FA wajib diaktifkan saat login pertama.');
+
+        return self::CODE_SUCCESS;
+    }
+
+    private function readSecret(ConsoleIo $io, string $prompt): string
+    {
+        $io->out($prompt, 0);
+        $tty = function_exists('posix_isatty') && posix_isatty(STDIN);
+        if ($tty) {
+            shell_exec('stty -echo');
+        }
+        $line = fgets(STDIN);
+        if ($tty) {
+            shell_exec('stty echo');
+        }
+        $io->out('');
+
+        return rtrim((string)$line, "\r\n");
+    }
+}

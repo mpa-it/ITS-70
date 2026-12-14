@@ -1,0 +1,9 @@
+/* Sumber gambar OG 1200x630 (dirender ke PNG oleh tools/export_png.js) */
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; display: flex; align-items: center; gap: 56px; padding: 0 72px; box-sizing: border-box; color: #fff;
+  background: linear-gradient(135deg, var(--blue-600) -10%, var(--navy-900) 45%, var(--navy-950) 100%); }
+.og img { width: 440px; height: auto; flex: none; }
+.og h1 { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em; font-size: 62px; line-height: 1.04; margin: 0 0 18px; color: #fff; }
+.og h1 em { font-style: normal; color: var(--sky-300); }
+.og p { font: 500 28px/1.35 var(--font-body); margin: 0; color: #DCE9FB; }
+.og .tag { margin-top: 26px; line-height: 1.5; font-weight: 700; font-size: 20px; letter-spacing: .08em; color: var(--sky-300); text-transform: uppercase; }

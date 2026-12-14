@@ -1,0 +1,54 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Service;
+
+use App\Model\Entity\Setting;
+use Cake\ORM\Locator\LocatorAwareTrait;
+use InvalidArgumentException;
+
+/** Setelan sederhana kunci-nilai + bendera fitur (prefix "feature."). Default aman = mati. */
+final class Settings
+{
+    use LocatorAwareTrait;
+
+    /** Daftar bendera fitur yang dikenal, beserta default. Kunci tak dikenal ditolak. */
+    public const FLAGS = [
+        'feature.logo_winner' => false, // blok pemenang/kredit logo (default MATI)
+        'feature.chatbot' => false, // ditunda ke fase 2
+        'feature.verifikasi' => true, // /verifikasi hanya-baca
+    ];
+
+    public function get(string $name, ?string $default = null): ?string
+    {
+        $row = $this->fetchTable('Settings')->find()->where(['name' => $name])->first();
+
+        return $row instanceof Setting ? $row->value : $default;
+    }
+
+    public function set(string $name, ?string $value, ?int $userId = null): void
+    {
+        $t = $this->fetchTable('Settings');
+        $row = $t->find()->where(['name' => $name])->first() ?? $t->newEmptyEntity();
+        $t->patchEntity($row, ['name' => $name, 'value' => $value, 'modified' => Clock::now(), 'modified_by' => $userId], ['accessibleFields' => ['*' => true]]);
+        $t->saveOrFail($row);
+    }
+
+    public function flag(string $name): bool
+    {
+        if (!array_key_exists($name, self::FLAGS)) {
+            return false;
+        }
+        $v = $this->get($name);
+
+        return $v === null ? self::FLAGS[$name] : $v === '1';
+    }
+
+    public function setFlag(string $name, bool $on, ?int $userId = null): void
+    {
+        if (!array_key_exists($name, self::FLAGS)) {
+            throw new InvalidArgumentException('Bendera fitur tidak dikenal.');
+        }
+        $this->set($name, $on ? '1' : '0', $userId);
+    }
+}

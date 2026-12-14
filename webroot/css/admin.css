@@ -1,0 +1,31 @@
+/* Panel admin: gaya minimal berbasis token. Tanpa inline style (CSP). */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.55 var(--font-body); color: var(--ink-700); background: var(--mist); }
+a { color: var(--blue-600); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+h1, h2 { font-family: var(--font-display); color: var(--navy-900); text-transform: uppercase; font-stretch: 80%; margin: 0 0 1rem; line-height: 1.05; }
+.adm-bar { background: var(--navy-950); color: #fff; }
+.adm-bar__in { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; padding: .75rem 1.25rem; max-width: 1100px; margin: auto; }
+.adm-bar a { color: #E8F1FF; text-decoration: none; font: 500 .78rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.adm-bar a:hover { text-decoration: underline; }
+.adm-bar form { margin-left: auto; }
+.adm-main { max-width: 1100px; margin: 2rem auto; padding: 0 1.25rem; }
+.card { background: #fff; border: 1px solid var(--hair); padding: 1.5rem; margin-bottom: 1.5rem; }
+.field { display: grid; gap: .35rem; margin-bottom: 1rem; max-width: 420px; }
+.field label { font: 500 .75rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-700); }
+.field input, .field select { font: inherit; padding: .65rem .75rem; border: 1.5px solid var(--ink-500); border-radius: var(--r-sm); background: #fff; }
+.btn { font: 600 .8rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: .75rem 1.25rem; background: var(--navy-900); color: #fff; border: 0; border-radius: var(--r-sm); cursor: pointer; }
+.btn:hover { background: var(--blue-600); }
+.btn--ghost { background: transparent; color: var(--navy-900); border: 1.5px solid var(--navy-900); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--hair); vertical-align: top; }
+th { font: 500 .7rem var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-500); }
+code { font-family: var(--font-mono); background: var(--paper-2); padding: 0 .3em; overflow-wrap: anywhere; }
+.flash { padding: .75rem 1rem; margin-bottom: 1rem; border-left: 4px solid var(--blue-600); background: #fff; }
+.flash.error { border-color: var(--color-danger); }
+.flash.success { border-color: var(--color-success); }
+.error-message { color: var(--color-danger); font-size: .85rem; }
+.bare { max-width: 440px; margin: 10vh auto; padding: 0 1.25rem; }
+.tag { font: 500 .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--blue-600); }
+.warn { border-left: 4px solid var(--color-danger); padding-left: 1rem; }
+.inline { display: inline; }
