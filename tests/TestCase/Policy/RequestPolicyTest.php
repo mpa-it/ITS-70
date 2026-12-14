@@ -25,6 +25,9 @@ class RequestPolicyTest extends TestCase
         $this->assertNotEmpty(Router::routes(), 'rute harus termuat');
         $missing = [];
         foreach (Router::routes() as $route) {
+            if ($route instanceof \Cake\Routing\Route\RedirectRoute) {
+                continue; // redirect 301 murni, tanpa controller
+            }
             $d = $route->defaults;
             if (!isset($d['controller'], $d['action'])) {
                 $missing[] = 'rute tanpa controller/action: ' . $route->template;

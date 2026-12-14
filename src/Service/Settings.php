@@ -15,6 +15,7 @@ final class Settings
     /** Daftar bendera fitur yang dikenal, beserta default. Kunci tak dikenal ditolak. */
     public const FLAGS = [
         'feature.logo_winner' => false, // blok pemenang/kredit logo (default MATI)
+        'feature.logo_rules' => false, // ruang bebas & ukuran minimum tampil setelah pedoman resmi
         'feature.chatbot' => false, // ditunda ke fase 2
         'feature.verifikasi' => true, // /verifikasi hanya-baca
     ];

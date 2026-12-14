@@ -64,7 +64,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
     <div>
       <p class="tag">03 — Identitas visual</p>
       <h2 class="display h-xl" id="judul-logo">The Connecting Span</h2>
-      <p>Logo ini menjadi identitas resmi seluruh rangkaian Goes to 70th hingga Puncak Civil Reunion. [TODO: naskah makna logo dari pembuat/panitia - jangan diisi tafsir tanpa persetujuan.]</p>
+      <p>Logo ini menjadi identitas resmi seluruh rangkaian Goes to 70th hingga Puncak Civil Reunion.</p>
       <div class="cobrand">
         <img src="/logo/its-teknik-sipil-warna.png" alt="<?= h(Site::ITS_ALT) ?>" width="184" height="56">
         <span class="cobrand__sep" aria-hidden="true"></span>

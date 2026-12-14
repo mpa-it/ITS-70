@@ -33,7 +33,8 @@
             "Agenda\\": "plugins/Agenda/src/",
             "Sponsorship\\": "plugins/Sponsorship/src/",
             "Panitia\\": "plugins/Panitia/src/",
-            "Konten\\": "plugins/Konten/src/"
+            "Konten\\": "plugins/Konten/src/",
+            "IdentitasLogo\\": "plugins/IdentitasLogo/src/"
         }
     },
     "autoload-dev": {

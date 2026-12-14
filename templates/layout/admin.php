@@ -15,7 +15,7 @@ $user = $this->request->getAttribute('identity')?->getOriginalData();
 </head>
 <body>
 <header class="adm-bar"><nav class="adm-bar__in" aria-label="Navigasi panel">
-<a href="/admin">Ringkasan</a><a href="/admin/konten">Konten</a>
+<a href="/admin">Ringkasan</a><a href="/admin/konten">Konten</a><a href="/admin/identitas-logo">Identitas Logo</a>
 <?php if ($user && in_array($user->role, ['super_admin', 'admin'], true)) : ?><a href="/admin/agenda">Agenda</a><a href="/admin/panitia">Panitia</a><a href="/admin/sponsor">Sponsor</a><a href="/admin/outbox">Outbox</a><a href="/admin/pengaturan">Pengaturan</a><?php endif; ?>
 <?php if ($user && $user->role === 'super_admin') : ?><a href="/admin/proposal">Proposal</a><a href="/admin/pengguna">Pengguna</a><a href="/admin/audit">Audit</a><?php endif; ?>
 <?php if ($user) : ?>
