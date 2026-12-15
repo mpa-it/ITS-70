@@ -185,3 +185,25 @@ Catatan/brief, Catatan revisi, Link draf, Link referensi, Link terbit.
 
 Prinsip yang tidak berubah: rute & URL publik tetap; data tidak dihapus; migrasi hanya aditif dan dapat diulang;
 CSP tanpa inline; RBAC deny-by-default; tidak ada rahasia maupun berkas data di repo.
+
+## 8. Hasil Fase A (16 Desember 2026)
+
+Dikerjakan:
+- **Sistem desain v3**: aksen serif Cinzel (OFL, lokal) hanya untuk angka besar/hitung mundur/tanggal; set ikon garis
+  lokal `webroot/img/icons.svg` (+ `IconHelper`, termasuk ikon per agenda); `components.css` dipakai publik **dan** admin
+  (chip status, empty state, catatan, ikon).
+- **Beranda**: hitung mundur pindah ke hero (nilai awal dihitung server agar benar tanpa JavaScript); seksi Puncak
+  dengan tombol rincian & kalender; kontak berikon dengan jam layanan WhatsApp (09.00–17.00 WIB, dari situs lama);
+  **kartu lokasi** dengan alamat, "Petunjuk arah", dan "Buka di Google Maps" tanpa peta tertanam (tanpa cookie pihak ketiga);
+  tombol "Lihat halaman agenda lengkap".
+- **Halaman baru `/agenda`**: ringkasan angka (agenda/mendatang/selesai), kartu "Agenda berikutnya" dengan hitung mundur,
+  filter Semua/Mendatang/Selesai (nilai query di-whitelist), daftar per bulan, simpan ke kalender per agenda, empty state.
+  Menu "Agenda" kini menuju `/agenda`; `/agenda` masuk sitemap.
+- **Detail agenda**: kepala navy dengan ikon & nomor agenda, status, hitung mundur per agenda (atau "telah terlaksana"),
+  kartu fakta Tanggal/Waktu/Lokasi/Pendaftaran, "Cara mengikuti", daftar rangkaian dengan status, narahubung berikon.
+  Header otomatis berwarna terang di atas kepala gelap.
+- **Perbaikan**: kontras paragraf di seksi gelap (cacat lama); E2E kini menjalankan axe **setelah animasi ditampilkan penuh**.
+
+Uji: PHPUnit 102 tes/538 asersi OK · PHPStan level 8 bersih · PHPCS 0 pelanggaran · composer audit bersih ·
+E2E 144 pemeriksaan 0 gagal (desktop 1440 & mobile 390, axe, tanpa error konsol/CSP, tanpa scroll horizontal).
+Belum diuji: lebar tablet 834 px secara otomatis, Safari/Firefox, Lighthouse.

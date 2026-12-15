@@ -1,5 +1,5 @@
 <?php
-/** @var \Cake\View\View $this */
+/** @var \App\View\AppView $this */
 use App\Site;
 
 $this->assign('bodyClass', 'home');
@@ -18,7 +18,16 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
       <p class="eyebrow">Goes to 70th · Teknik Sipil ITS</p>
       <h1 class="display" id="judul-hero" data-split><span>Sambung Rasa</span> <span><em>Sambang Kampus</em></span></h1>
       <p class="lead hero__lead">Rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> menuju Puncak 70 Th Civil Reunion, <strong>20 November 2027</strong> di Graha ITS, Surabaya.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="#agenda">Lihat Agenda 70th</a><a class="btn btn--outline" href="/identitas-logo">Identitas Logo</a></div>
+      <div class="btn-row"><a class="btn btn--primary" href="/agenda">Lihat Agenda 70th</a><a class="btn btn--outline" href="/sponsorship">Jadi Sponsor</a></div>
+      <div class="hero__cd">
+        <p class="hero__cd-label">Menuju Puncak 70th · Civil Reunion</p>
+        <div class="countdown countdown--hero" data-countdown="2027-11-20T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju Civil Reunion, 20 November 2027">
+          <div class="countdown__item"><span class="countdown__num" data-d><?= \App\Service\IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></span><span class="countdown__unit">Hari</span></div>
+          <div class="countdown__item"><span class="countdown__num" data-h>00</span><span class="countdown__unit">Jam</span></div>
+          <div class="countdown__item"><span class="countdown__num" data-m>00</span><span class="countdown__unit">Menit</span></div>
+          <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
+        </div>
+      </div>
     </div>
     <p class="hero__logo">
       <span class="hero__logo-in">
@@ -40,13 +49,8 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
     <p class="eyebrow eyebrow--light">Puncak 70th · Civil Reunion</p>
     <h2 class="display summit__date" id="judul-puncak" data-split>20 November 2027</h2>
     <p class="summit__place">Graha ITS · Surabaya</p>
-    <div class="countdown" data-countdown="2027-11-20T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju Civil Reunion" data-reveal>
-      <div class="countdown__item"><span class="countdown__num" data-d>340</span><span class="countdown__unit">Hari</span></div>
-      <div class="countdown__item"><span class="countdown__num" data-h>00</span><span class="countdown__unit">Jam</span></div>
-      <div class="countdown__item"><span class="countdown__num" data-m>00</span><span class="countdown__unit">Menit</span></div>
-      <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
-    </div>
-    <p class="countdown__label">Menuju Puncak 70th · Civil Reunion</p>
+    <p class="summit__text" data-reveal>Main event puncak peringatan 70 tahun Teknik Sipil ITS yang menutup seluruh rangkaian Goes to 70th.</p>
+    <p class="btn-row" data-reveal><a class="btn btn--light" href="/agenda/reunion">Rincian Civil Reunion</a><a class="btn btn--ghost" href="/agenda/reunion/kalender.ics" download>Simpan ke kalender</a></p>
   </div>
 </section>
 
@@ -130,15 +134,23 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
       <h2 class="display h-xl" id="judul-kontak" data-split>Hubungi Panitia</h2>
       <p class="lead" data-reveal>Untuk pertanyaan seputar rangkaian 70th maupun sponsorship, hubungi admin kami melalui WhatsApp pada jam kerja (09.00–17.00 WIB) atau kirim email kapan saja.</p>
       <ul class="contact__list" data-stagger>
-        <li data-reveal><span class="tag">WhatsApp · Iqbal</span><a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>"><?= h(Site::WA_DISPLAY) ?></a></li>
-        <li data-reveal><span class="tag">Email</span><a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a></li>
-        <li data-reveal><span class="tag">Media sosial</span><span><a href="<?= h(Site::INSTAGRAM) ?>" rel="noopener">Instagram</a> · <a href="<?= h(Site::TIKTOK) ?>" rel="noopener">TikTok</a> · <a href="<?= h(Site::YOUTUBE) ?>" rel="noopener">YouTube</a> (@civilits70)</span></li>
+        <li data-reveal><span class="contact__ico"><?= $this->Icon->i('chat') ?></span><span><span class="tag">WhatsApp · <?= h(Site::WA_NAME) ?></span><a href="https://wa.me/<?= h(Site::WA_NUMBER) ?>" rel="noopener"><?= h(Site::WA_DISPLAY) ?></a><small>Jam kerja, <?= h(Site::WA_HOURS) ?></small></span></li>
+        <li data-reveal><span class="contact__ico"><?= $this->Icon->i('mail') ?></span><span><span class="tag">Email</span><a href="mailto:<?= h(Site::EMAIL) ?>"><?= h(Site::EMAIL) ?></a><small>Kapan saja</small></span></li>
+        <li data-reveal><span class="contact__ico"><?= $this->Icon->i('instagram') ?></span><span><span class="tag">Media sosial · @civilits70</span><span class="contact__social"><a href="<?= h(Site::INSTAGRAM) ?>" rel="noopener"><?= $this->Icon->i('instagram') ?>Instagram</a><a href="<?= h(Site::TIKTOK) ?>" rel="noopener"><?= $this->Icon->i('tiktok') ?>TikTok</a><a href="<?= h(Site::YOUTUBE) ?>" rel="noopener"><?= $this->Icon->i('youtube') ?>YouTube</a></span></span></li>
       </ul>
     </div>
-    <div class="contact__photo">
-      <div class="arch-wrap"><span class="arch-frame" aria-hidden="true" data-reveal="fade"></span><div class="arch" data-reveal="mask"><img src="/photo/gerbang.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.06"></div></div>
-      <div class="contact__place" data-reveal><p><strong>Departemen Teknik Sipil ITS</strong><br>Kampus ITS Sukolilo, Surabaya</p>
-        <a class="btn btn--light" href="<?= h(Site::MAPS) ?>" rel="noopener">Buka di Google Maps</a></div>
+    <div class="place" data-reveal>
+      <div class="place__map" aria-hidden="true">
+        <svg viewBox="0 0 480 300" focusable="false"><path class="place__road" d="M-10 210 C120 190 210 230 300 170 S430 90 500 100"/><path class="place__road place__road--b" d="M150 -10 C170 80 160 160 200 310"/><path class="place__road place__road--c" d="M330 -10 C320 90 360 200 340 310"/><path class="place__span" d="M60 260 Q240 120 420 260"/></svg>
+        <span class="place__pin"><?= $this->Icon->i('pin') ?></span>
+      </div>
+      <div class="place__body">
+        <p class="tag">Lokasi</p>
+        <h3 class="place__title">Departemen Teknik Sipil ITS</h3>
+        <p class="place__addr"><?= h(Site::ADDRESS) ?></p>
+        <p class="btn-row"><a class="btn btn--primary" href="<?= h(Site::MAPS_DIR) ?>" rel="noopener">Petunjuk arah</a><a class="btn btn--outline" href="<?= h(Site::MAPS) ?>" rel="noopener">Buka di Google Maps</a></p>
+        <p class="place__note">Peta interaktif dibuka di Google Maps; halaman ini tidak memuat skrip atau cookie pihak ketiga.</p>
+      </div>
     </div>
   </div>
 </section>

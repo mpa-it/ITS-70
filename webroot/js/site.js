@@ -43,20 +43,21 @@
   }
 
   /* ---------- Hitung mundur ke 20 Nov 2027 00.00 WIB (jam acara belum ditetapkan) ---------- */
-  var cd = document.querySelector("[data-countdown]");
   var cdReady = false;
-  if (cd) {
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  $("[data-countdown]").forEach(function (cd) {
     var target = Date.parse(cd.getAttribute("data-countdown"));
+    if (isNaN(target)) return;
     var els = { d: cd.querySelector("[data-d]"), h: cd.querySelector("[data-h]"), m: cd.querySelector("[data-m]"), s: cd.querySelector("[data-s]") };
-    var pad = function (n) { return String(n).padStart(2, "0"); };
-    var set = function (el, v) { if (el.textContent !== v) { el.textContent = v; if (cdReady && motion) { el.classList.remove("roll"); void el.offsetWidth; el.classList.add("roll"); } } };
+    var set = function (el, v) { if (!el) return; if (el.textContent !== v) { el.textContent = v; if (cdReady && motion && el.classList.contains("countdown__num")) { el.classList.remove("roll"); void el.offsetWidth; el.classList.add("roll"); } } };
     var tick = function () {
       var t = Math.max(0, target - Date.now());
       set(els.d, String(Math.floor(t / 864e5))); set(els.h, pad(Math.floor(t / 36e5) % 24));
       set(els.m, pad(Math.floor(t / 6e4) % 60)); set(els.s, pad(Math.floor(t / 1e3) % 60));
     };
-    tick(); cdReady = true; setInterval(tick, 1000);
-  }
+    tick(); setInterval(tick, 1000);
+  });
+  cdReady = true;
 
   /* ---------- Angka naik (count-up) ---------- */
   var countUp = function (el) {

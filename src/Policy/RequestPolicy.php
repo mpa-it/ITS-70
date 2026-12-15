@@ -26,7 +26,7 @@ final class RequestPolicy implements RequestPolicyInterface
         'Legal' => ['privacy' => self::PUBLIC],
         'Seo' => ['robots' => self::PUBLIC, 'sitemap' => self::PUBLIC],
         'Health' => ['index' => self::PUBLIC],
-        'Agendas' => ['view' => self::PUBLIC, 'ics' => self::PUBLIC],
+        'Agendas' => ['index' => self::PUBLIC, 'view' => self::PUBLIC, 'ics' => self::PUBLIC],
         'Sponsorship' => ['index' => self::PUBLIC, 'thanks' => self::PUBLIC, 'proposal' => self::PUBLIC],
         'Admin/Leads' => ['index' => [self::SA, self::AD], 'view' => [self::SA, self::AD], 'status' => [self::SA, self::AD]],
         'Admin/Proposal' => ['index' => [self::SA], 'upload' => [self::SA], 'download' => [self::SA]],

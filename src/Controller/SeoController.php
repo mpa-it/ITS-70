@@ -21,7 +21,7 @@ class SeoController extends AppController
 
     public function sitemap(): Response
     {
-        $paths = ['/', '/identitas-logo', '/sponsorship', '/panitia', '/privasi'];
+        $paths = ['/', '/agenda', '/identitas-logo', '/sponsorship', '/panitia', '/privasi'];
         /** @var \Agenda\Model\Table\AgendasTable $agendas */
         $agendas = $this->fetchTable('Agenda.Agendas');
         foreach ($agendas->find('published')->all() as $a) {

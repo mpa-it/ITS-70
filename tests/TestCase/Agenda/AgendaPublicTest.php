@@ -88,7 +88,24 @@ class AgendaPublicTest extends AppTestCase
         $this->get('/');
         $this->assertResponseContains('08.00 - 12.00 WIB');
         $this->get('/agenda/golf');
-        $this->assertResponseContains('<dt>Waktu</dt><dd>08.00 - 12.00 WIB</dd>');
+        $this->assertResponseContains('Waktu</dt><dd>08.00 - 12.00 WIB</dd>');
+    }
+
+    public function testAgendaIndexListsAllAndFiltersWithWhitelist(): void
+    {
+        $this->get('/agenda');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Rangkaian <em>Agenda</em> 70th');
+        $this->assertResponseContains('href="/agenda/civilrun"');
+        $this->assertResponseContains('/agenda/reunion/kalender.ics');
+        $this->assertResponseContains('aria-current="page">Semua');
+        $this->get('/agenda?tampil=selesai');
+        $this->assertResponseOk();
+        $this->assertResponseContains('aria-current="page">Selesai');
+        $this->get('/agenda?tampil=<script>');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('<script>');
+        $this->assertResponseContains('aria-current="page">Semua');
     }
 
     public function testSoftLaunchingIsRetiredAndRedirected(): void

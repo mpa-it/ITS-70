@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const BASE = process.env.BASE || 'http://127.0.0.1:8081';
 const AXE = process.env.AXE && fs.existsSync(process.env.AXE) ? fs.readFileSync(process.env.AXE, 'utf8') : null;
-const PAGES = ['/', '/agenda/civilrun', '/agenda/reunion', '/sponsorship', '/panitia', '/identitas-logo', '/privasi', '/admin/masuk'];
+const PAGES = ['/', '/agenda', '/agenda?tampil=selesai', '/agenda/civilrun', '/agenda/reunion', '/sponsorship', '/panitia', '/identitas-logo', '/privasi', '/admin/masuk'];
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (detail && !ok ? '  -> ' + detail : '')); };
 
@@ -27,6 +27,9 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
       check(`[${dev}] ${p} header keamanan`, /nonce-/.test(h['content-security-policy'] || '') && !/unsafe-inline/.test((h['content-security-policy'] || '').replace(/style-src[^;]*/, '')) && h['x-content-type-options'] === 'nosniff', h['content-security-policy']);
       check(`[${dev}] ${p} satu h1`, (await page.locator('h1').count()) === 1);
       if (AXE) {
+        // Uji kontras pada keadaan akhir: semua elemen animasi ditampilkan penuh (bukan saat masih transparan).
+        await page.evaluate(() => { document.documentElement.classList.remove('motion'); document.documentElement.classList.add('reveal-all'); });
+        await page.waitForTimeout(400);
         await page.addScriptTag({ content: AXE });
         const v = (await page.evaluate(() => axe.run())).violations;
         check(`[${dev}] ${p} axe tanpa pelanggaran`, v.length === 0, v.map((x) => x.id + ':' + x.nodes.length).join(', '));

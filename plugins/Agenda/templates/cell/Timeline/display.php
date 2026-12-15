@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var \App\View\AppView $this
  * @var list<\Agenda\Model\Entity\Agenda> $agendas
  * @var array<int, string> $states
  * @var array<string, string> $labels
@@ -43,15 +44,8 @@ foreach ($agendas as $i => $a) {
     if ($y !== $year) :
         $year = $y; ?>
 <li class="tl__year" aria-hidden="true"><?= h($y) ?></li>
-    <?php endif;
-    $state = $states[$a->id];
-    $time = trim((string)($a->time_text ?? '')); ?>
-<li class="tl__item" data-state="<?= h($state) ?>"><a class="tl__card" href="/agenda/<?= h($a->slug) ?>">
-<span class="tl__date"><b class="tl__day"><?= h($a->starts_on->format('j')) ?></b><span class="tl__mon"><?= h(IdDate::month($a->starts_on)) ?></span><span class="tl__wd"><?= h(IdDate::weekday($a->starts_on)) ?></span></span>
-<span class="tl__body"><span class="tl__top"><span class="tl__no">Agenda <?= sprintf('%02d', $a->seq) ?></span><span class="tl__chip"><?= h($labels[$state]) ?></span></span>
-<span class="tl__title"><?= h($a->title) ?></span>
-    <?= $a->note ? '<span class="tl__desc">' . h($a->note) . '</span>' : '' ?>
-<span class="tl__meta"><span><i class="ico ico--pin" aria-hidden="true"></i><span class="visually-hidden">Lokasi: </span><?= h($a->venue) ?></span><span><i class="ico ico--clock" aria-hidden="true"></i><span class="visually-hidden">Waktu: </span><?= $time !== '' ? h($time) : 'Waktu diumumkan panitia' ?></span></span></span>
-<span class="tl__arrow" aria-hidden="true">→</span></a></li>
+    <?php endif; ?>
+    <?= $this->element('Agenda.agenda_item', ['a' => $a, 'state' => $states[$a->id], 'label' => $labels[$states[$a->id]]]) ?>
 <?php endforeach; ?>
 </ol>
+<p class="tl__more"><a class="btn btn--outline" href="/agenda">Lihat halaman agenda lengkap</a></p>

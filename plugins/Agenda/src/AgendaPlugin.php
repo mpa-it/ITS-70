@@ -16,6 +16,7 @@ class AgendaPlugin extends BasePlugin
         $routes->scope('/', function (RouteBuilder $b): void {
             // Agenda yang sudah selesai dan ditarik dari situs: alihkan permanen (bukan 404) agar tautan lama tidak mati.
             $b->redirect('/agenda/launching', '/', ['status' => 301]);
+            $b->connect('/agenda', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'index']);
             $b->connect('/agenda/{slug}', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'view'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
             $b->connect('/agenda/{slug}/kalender.ics', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'ics'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
         });
