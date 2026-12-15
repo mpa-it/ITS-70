@@ -4,6 +4,7 @@
  * @var iterable<\Sponsorship\Model\Entity\SponsorLead> $leads
  */
 use Sponsorship\Model\Entity\SponsorLead;
+$this->assign('title', 'Calon Sponsor');
 ?>
 <h1>Minat sponsor</h1>
 <div class="card"><table><thead><tr><th>#</th><th>Masuk</th><th>Perusahaan</th><th>Nama</th><th>Paket</th><th>Status</th><th></th></tr></thead><tbody>

@@ -4,6 +4,7 @@
  * @var iterable<\Cake\Datasource\EntityInterface> $rows
  * @var bool $smtp
  */
+$this->assign('title', 'Email & Outbox');
 ?>
 <h1>Kotak keluar e-mail</h1>
 <p><?= $smtp ? 'SMTP terkonfigurasi: pesan dikirim oleh cron <code>bin/cake outbox_send</code>.' : 'SMTP belum dikonfigurasi: pesan hanya dicatat (status LOGGED), tidak ada e-mail keluar.' ?></p>

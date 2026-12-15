@@ -228,3 +228,32 @@ Catatan pemasangan: setelah migrasi **wajib** `bin/cake.php schema_cache clear`;
 
 Uji: PHPUnit 106 tes/560 asersi OK · PHPStan 8 bersih · PHPCS 0 · E2E 146 pemeriksaan 0 gagal (termasuk 404 + axe,
 formulir sponsor dengan Jabatan). Belum: tablet 834 px otomatis, Safari/Firefox, Lighthouse.
+
+## 10. Hasil Fase C (16 Desember 2026)
+
+- **Kerangka admin baru**: sidebar berikon dan berkelompok (Ringkasan, Acara, Media & Konten, Sponsorship, Sistem) yang
+  dapat diciutkan (diingat di peramban), laci + latar gelap di mobile, bilah atas dengan judul halaman, **jam WIB**, menu
+  pengguna (email, lihat situs, keluar); dialog konfirmasi bersama untuk aksi berisiko; pesan dapat ditutup.
+- **Dashboard**: sapaan + hari menuju agenda berikutnya & puncak; kartu angka (calon sponsor baru, konten 7 hari, lewat
+  tanggal, terbit); **"Perlu tindakan"** dihitung otomatis (konten lewat tanggal, calon sponsor baru, email gagal, SMTP belum
+  diatur, agenda belum lengkap, panitia tanpa gelar, proposal belum diunggah); grafik konten per bulan (CSS, tanpa pustaka,
+  dengan tabel tersembunyi untuk pembaca layar); konten 7 hari ke depan; pintasan; aktivitas terbaru berlabel manusiawi
+  (Super Admin). Isi menyesuaikan peran.
+- **Kalender Konten**: tampilan **Kalender bulanan** (chip kanal + warna status, tanda lewat tanggal, "+N lainnya", tambah dari
+  sel tanggal) ↔ **Daftar** (tanggal+hari, judul+topik, pilar, kanal, PIC, ubah status langsung, sembunyikan dengan konfirmasi,
+  paginasi 50); kartu statistik; pencarian; filter pilar/status/kanal/PIC/lewat tanggal (semua di-whitelist); **dialog tambah
+  cepat**; formulir lengkap per bagian (Rencana, Klasifikasi, Isi & arahan, Tautan) dengan kanal & PIC pilihan ganda;
+  **Ekspor CSV** (UTF-8 + BOM, mengikuti filter, sel berawalan rumus dinetralkan); **Impor XLSX/CSV** dengan pratinjau
+  (baru/sudah ada/tidak valid/master baru) lalu simpan; **Pilar & PIC** dikelola (tambah, ganti nama, aktif/nonaktif).
+- Model data: migrasi aditif `20261218000001_ExtendContentCalendar` (12 kolom + tabel `content_pillars`, `content_pics`).
+  Status baru: Ide, Belum mulai, Dikerjakan, Ditinjau, Terjadwal, Terbit, Ditunda (kunci lama tetap sah).
+- **Migrasi data lama**: berkas ekspor 121 konten terbaca utuh (14 baris judul bulan diabaikan, 0 tidak valid): 23 Terbit,
+  89 Belum mulai, 9 Ditunda, 17 pilar, 6 PIC. Impor ulang melewati 121 baris (idempoten). Perintah CLI: `konten_import`.
+- RBAC: Medkom dapat melihat, mengubah, mengubah status, dan mengekspor; tidak dapat menambah, menyembunyikan, mengimpor,
+  atau mengelola pilar/PIC (diuji).
+
+Uji: PHPUnit 110 tes/592 asersi OK (termasuk kalender, normalisasi kanal, RBAC Medkom, CSV + netralisasi rumus, impor
+idempoten) · PHPStan 8 bersih · PHPCS 0 · E2E publik 146/0 · axe halaman admin Fase C: 0 pelanggaran di 1440 & 390 px,
+tanpa scroll horizontal · alur nyata di peramban: dialog tambah cepat, ubah status otomatis, konfirmasi sembunyikan,
+unggah impor XLSX, unduh ekspor — semua berhasil.
+Belum: halaman admin Fase D (agenda, panitia, sponsor, outbox, pengguna, pengaturan, audit) masih tampilan lama di kerangka baru.

@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Pengaturan');
+?>
 <h1>Bendera fitur</h1>
 <div class="card"><table><thead><tr><th>Fitur</th><th>Status</th><th></th></tr></thead><tbody>
 <?php foreach ($flags as $name => $on) : ?>

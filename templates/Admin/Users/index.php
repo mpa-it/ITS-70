@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Akun Staf');
+?>
 <h1>Pengguna</h1>
 <p><a class="btn" href="/admin/pengguna/baru">Tambah pengguna</a></p>
 <div class="card"><table><thead><tr><th>Nama</th><th>E-mail</th><th>Peran</th><th>2FA</th><th>Aktif</th><th></th></tr></thead><tbody>

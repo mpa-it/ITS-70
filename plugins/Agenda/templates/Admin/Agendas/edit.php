@@ -3,6 +3,7 @@
  * @var \Cake\View\View $this
  * @var \Agenda\Model\Entity\Agenda $agenda
  */
+$this->assign('title', 'Ubah agenda');
 ?>
 <h1>Ubah agenda <?= sprintf('%02d', $agenda->seq) ?></h1>
 <div class="card">

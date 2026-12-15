@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Audit Log');
+?>
 <h1>Log audit</h1>
 <?php if ($brokenAt !== null) : ?><p class="warn"><strong>Rantai hash putus pada baris #<?= (int)$brokenAt ?>.</strong> Kemungkinan ada perubahan langsung di basis data.</p>
 <?php else : ?><p>Rantai hash utuh.</p><?php endif; ?>

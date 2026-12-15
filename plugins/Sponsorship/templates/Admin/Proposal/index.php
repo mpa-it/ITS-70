@@ -3,6 +3,7 @@
  * @var \Cake\View\View $this
  * @var array{size:int, sha256:string}|null $info
  */
+$this->assign('title', 'Proposal');
 ?>
 <h1>Proposal sponsorship (PDF)</h1>
 <div class="card">

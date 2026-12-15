@@ -4,6 +4,7 @@
  * @var \Sponsorship\Model\Entity\SponsorLead $lead
  * @var array<string, string> $statuses
  */
+$this->assign('title', 'Detail calon sponsor');
 ?>
 <h1>Minat sponsor #<?= (int)$lead->id ?></h1>
 <div class="card"><dl>

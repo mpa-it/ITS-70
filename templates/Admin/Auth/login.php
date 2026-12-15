@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Masuk');
+?>
 <p class="tag">Panel panitia</p>
 <h1>Masuk</h1>
 <div class="card">

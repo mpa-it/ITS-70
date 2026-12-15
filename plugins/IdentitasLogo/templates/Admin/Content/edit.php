@@ -6,6 +6,7 @@
  * @var bool $winnerOn
  * @var bool $rulesOn
  */
+$this->assign('title', 'Identitas Logo');
 ?>
 <h1>Identitas Logo</h1>
 <p class="muted">Teks di bawah tampil di halaman publik /identitas-logo hanya bila diisi. Isi setelah disetujui panitia; sistem tidak membuat tafsir sendiri.</p>

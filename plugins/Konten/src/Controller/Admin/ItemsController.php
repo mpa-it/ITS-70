@@ -7,43 +7,87 @@ use App\Controller\Admin\AppController;
 use App\Service\AuditLogger;
 use App\Service\Clock;
 use Cake\Datasource\Exception\RecordNotFoundException;
+use Cake\Http\Exception\BadRequestException;
 use Cake\Http\Response;
+use Cake\I18n\Date;
+use Cake\ORM\Query\SelectQuery;
 use Konten\Model\Entity\ContentItem;
 use Konten\Model\Table\ContentItemsTable;
+use Konten\Model\Table\ContentPicsTable;
+use Konten\Model\Table\ContentPillarsTable;
+use Konten\Service\ContentImporter;
 use LogicException;
+use RuntimeException;
 
 /**
- * Super Admin + Admin: lihat/tambah/ubah/sembunyikan. Medkom: lihat dan UBAH saja (RequestPolicy);
- * Medkom tidak dapat menambah atau menghapus.
+ * Kalender Konten. Super Admin + Admin: semua aksi. Medkom: lihat, ubah, ubah status, ekspor (RequestPolicy);
+ * Medkom tidak dapat menambah, menghapus, mengimpor, atau mengelola pilar/PIC.
  */
 class ItemsController extends AppController
 {
+    private const PER_PAGE = 50;
+    private const IMPORT_MAX = 2 * 1024 * 1024;
+
     public function index(): void
     {
-        $status = (string)$this->request->getQuery('status', '');
-        $q = $this->items()->find()->where(['deleted IS' => null])->orderBy(['scheduled_on' => 'ASC', 'id' => 'ASC']);
-        if (array_key_exists($status, ContentItem::STATUSES)) { // daftar putih: nilai lain diabaikan
-            $q->where(['status' => $status]);
+        $f = $this->filters();
+        $today = $this->today();
+        $view = $f['tampil'];
+        $base = $this->filtered($f);
+        $month = $f['bulan'];
+        $data = ['days' => [], 'items' => [], 'pages' => 1, 'page' => 1, 'count' => 0];
+        if ($view === 'kalender') {
+            $start = new Date($month . '-01');
+            $end = $start->addMonths(1);
+            foreach ((clone $base)->where(['scheduled_on >=' => $start, 'scheduled_on <' => $end])->all() as $i) {
+                if ($i instanceof ContentItem) {
+                    $data['days'][$i->scheduled_on->format('Y-m-d')][] = $i;
+                }
+            }
         } else {
-            $status = '';
+            if ($f['tanggal'] !== '') {
+                $base->where(['scheduled_on' => new Date($f['tanggal'])]);
+            }
+            $data['count'] = (clone $base)->count();
+            $data['pages'] = max(1, (int)ceil($data['count'] / self::PER_PAGE));
+            $data['page'] = min($f['hal'], $data['pages']);
+            $data['items'] = $base->limit(self::PER_PAGE)->offset(($data['page'] - 1) * self::PER_PAGE)->all()->toList();
         }
-        $this->set(['items' => $q->all(), 'filter' => $status, 'canManage' => $this->currentUser()->role !== 'medkom']);
+        $all = $this->items()->find()->where(['deleted IS' => null]);
+        $total = (clone $all)->count();
+        $published = (clone $all)->where(['status' => 'published'])->count();
+        $overdue = (clone $all)->where(['scheduled_on <' => $today, 'status NOT IN' => ['published', 'postponed']])->count();
+        $upcoming = (clone $all)->where(['scheduled_on >=' => $today, 'status NOT IN' => ['published', 'postponed']])->count();
+        $this->set($data + [
+            'f' => $f, 'today' => $today,
+            'stats' => compact('total', 'published', 'overdue', 'upcoming'),
+            'pillars' => $this->pillars()->options(), 'pics' => $this->pics()->options(),
+            'canManage' => $this->canManage(),
+        ]);
     }
 
     public function add(): ?Response
     {
         $t = $this->items();
         $item = $t->newEmptyEntity();
+        if (!$item instanceof ContentItem) {
+            throw new LogicException('Entitas ContentItem tidak terdaftar.');
+        }
+        $date = (string)$this->request->getQuery('tanggal', '');
+        if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) && strtotime($date) !== false) {
+            $item->set('scheduled_on', new Date($date));
+        }
         if ($this->request->is('post')) {
             $t->patchEntity($item, $this->request->getData());
             if ($t->save($item)) {
                 (new AuditLogger())->log('konten.created', $this->currentUser()->id, 'ContentItems', $item->get('id'), [], $this->request->clientIp());
                 $this->Flash->success('Konten ditambahkan.');
 
-                return $this->redirect('/admin/konten');
+                return $this->redirect($this->backUrl());
             }
+            $this->Flash->error('Konten belum tersimpan. Periksa isian yang ditandai.');
         }
-        $this->set('item', $item);
+        $this->set($this->formVars($item));
 
         return null;
     }
@@ -56,7 +100,7 @@ class ItemsController extends AppController
             $t->patchEntity($item, $this->request->getData());
             if ((int)$this->request->getData('version') !== $item->version) {
                 $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
-                $this->set('item', $item);
+                $this->set($this->formVars($item));
 
                 return null;
             }
@@ -65,15 +109,44 @@ class ItemsController extends AppController
                     (new AuditLogger())->log('konten.updated', $this->currentUser()->id, 'ContentItems', $item->id, ['status' => $item->status], $this->request->clientIp());
                     $this->Flash->success('Tersimpan.');
 
-                    return $this->redirect('/admin/konten');
+                    return $this->redirect($this->backUrl());
                 }
+                $this->Flash->error('Konten belum tersimpan. Periksa isian yang ditandai.');
             } catch (RecordNotFoundException) {
                 $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
             }
         }
-        $this->set('item', $item);
+        $this->set($this->formVars($item));
 
         return null;
+    }
+
+    /** Ubah status langsung dari daftar/kalender (dengan cek versi). */
+    public function status(string $id): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $t = $this->items();
+        $item = $t->getLive((int)$id);
+        $status = (string)$this->request->getData('status');
+        if (!isset(ContentItem::STATUSES[$status])) {
+            throw new BadRequestException('Status tidak valid.');
+        }
+        if ((int)$this->request->getData('version') !== $item->version) {
+            $this->Flash->error('Data telah diubah pengguna lain. Status tidak diubah; muat ulang halaman.');
+
+            return $this->redirect($this->backUrl());
+        }
+        $old = $item->status;
+        $t->patchEntity($item, ['status' => $status]);
+        try {
+            $t->saveOrFail($item);
+            (new AuditLogger())->log('konten.status', $this->currentUser()->id, 'ContentItems', $item->id, ['dari' => $old, 'ke' => $status], $this->request->clientIp());
+            $this->Flash->success('Status "' . $item->title . '" diubah menjadi ' . ContentItem::STATUSES[$status] . '.');
+        } catch (RecordNotFoundException) {
+            $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
+        }
+
+        return $this->redirect($this->backUrl());
     }
 
     public function delete(string $id): ?Response
@@ -87,7 +160,268 @@ class ItemsController extends AppController
         (new AuditLogger())->log('konten.deleted', $this->currentUser()->id, 'ContentItems', $item->id, [], $this->request->clientIp());
         $this->Flash->success('Konten disembunyikan (hapus-lunak).');
 
-        return $this->redirect('/admin/konten');
+        return $this->redirect($this->backUrl());
+    }
+
+    /** Ekspor CSV (UTF-8 + BOM agar terbaca Excel), mengikuti filter yang aktif. Sel berawalan rumus dinetralkan. */
+    public function export(): Response
+    {
+        $f = $this->filters();
+        $pillars = $this->pillars()->options();
+        $pics = $this->pics()->options();
+        $days = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+        $fh = fopen('php://temp', 'w+');
+        if ($fh === false) {
+            throw new LogicException('Tidak dapat membuat berkas sementara.');
+        }
+        fwrite($fh, "\xEF\xBB\xBF");
+        $cell = static fn(?string $v): string => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
+        fputcsv($fh, ['Tanggal', 'Hari', 'Judul / brief', 'Topik', 'Pilar', 'Sub-pilar', 'Kanal', 'Detail kanal / format', 'PIC', 'Status', 'CTA', 'Catatan / brief', 'Catatan revisi', 'Link draf', 'Link referensi', 'Link terbit', 'Agenda'], ',', '"', '');
+        foreach ($this->filtered($f)->all() as $i) {
+            if (!$i instanceof ContentItem) {
+                continue;
+            }
+            $picNames = array_values(array_filter(array_map(static fn(int $id): string => $pics[$id] ?? '', $i->picIdList())));
+            fputcsv($fh, array_map($cell, [
+                $i->scheduled_on->format('Y-m-d'), $days[(int)$i->scheduled_on->format('N')], $i->title, $i->topic,
+                $i->pillar_id !== null ? ($pillars[$i->pillar_id] ?? '') : '', $i->sub_pillar, implode(', ', $i->channelList()), $i->format_detail,
+                implode(', ', $picNames), ContentItem::STATUSES[$i->status] ?? $i->status, $i->cta, $i->notes, $i->revision_notes,
+                $i->link_draft, $i->link_ref, $i->link_published, $i->agenda_slug,
+            ]), ',', '"', '');
+        }
+        rewind($fh);
+        $csv = (string)stream_get_contents($fh);
+        fclose($fh);
+        (new AuditLogger())->log('konten.exported', $this->currentUser()->id, 'ContentItems', null, ['filter' => array_filter($f, static fn($v): bool => $v !== '' && $v !== 0 && $v !== false)], $this->request->clientIp());
+
+        return $this->response->withType('csv')->withCharset('UTF-8')
+            ->withHeader('Content-Disposition', 'attachment; filename="kalender-konten-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"')
+            ->withStringBody($csv);
+    }
+
+    /** Impor: unggah -> pratinjau (disimpan sementara, terikat pengguna) -> simpan. */
+    public function import(): ?Response
+    {
+        $preview = null;
+        $token = '';
+        if ($this->request->is('post')) {
+            $file = $this->request->getUploadedFile('berkas');
+            $ext = $file ? strtolower(pathinfo((string)$file->getClientFilename(), PATHINFO_EXTENSION)) : '';
+            if ($file === null || $file->getError() !== UPLOAD_ERR_OK) {
+                $this->Flash->error('Pilih berkas XLSX atau CSV terlebih dahulu.');
+            } elseif (!in_array($ext, ['xlsx', 'csv'], true)) {
+                $this->Flash->error('Format tidak didukung. Gunakan XLSX (ekspor kalender lama) atau CSV (ekspor panel ini).');
+            } elseif ((int)$file->getSize() > self::IMPORT_MAX) {
+                $this->Flash->error('Berkas terlalu besar (maksimal 2 MB).');
+            } else {
+                $tmp = $this->importDir() . bin2hex(random_bytes(8)) . '.' . $ext;
+                $file->moveTo($tmp);
+                try {
+                    $preview = (new ContentImporter())->parse($tmp, $ext);
+                    $token = bin2hex(random_bytes(16));
+                    file_put_contents($this->importDir() . $token . '.json', json_encode([
+                        'user' => $this->currentUser()->id, 'at' => time(), 'records' => $preview['records'],
+                        'file' => (string)$file->getClientFilename(),
+                    ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+                } catch (RuntimeException $e) {
+                    $this->Flash->error($e->getMessage());
+                } finally {
+                    if (is_file($tmp)) {
+                        unlink($tmp);
+                    }
+                }
+            }
+        }
+        $this->set(['preview' => $preview, 'token' => $token, 'pillarNames' => $this->pillars()->options()]);
+
+        return null;
+    }
+
+    public function importApply(): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $token = (string)$this->request->getData('token');
+        $path = $this->importDir() . $token . '.json';
+        if (!preg_match('/^[a-f0-9]{32}$/', $token) || !is_file($path)) {
+            $this->Flash->error('Pratinjau kedaluwarsa. Unggah ulang berkas.');
+
+            return $this->redirect('/admin/konten/impor');
+        }
+        $saved = json_decode((string)file_get_contents($path), true);
+        unlink($path);
+        if (!is_array($saved) || (int)($saved['user'] ?? 0) !== $this->currentUser()->id || time() - (int)($saved['at'] ?? 0) > 3600) {
+            $this->Flash->error('Pratinjau kedaluwarsa. Unggah ulang berkas.');
+
+            return $this->redirect('/admin/konten/impor');
+        }
+        /** @var list<array<string, mixed>> $records */
+        $records = is_array($saved['records'] ?? null) ? $saved['records'] : [];
+        $r = (new ContentImporter())->apply($records);
+        (new AuditLogger())->log('konten.imported', $this->currentUser()->id, 'ContentItems', null, $r + ['file' => (string)($saved['file'] ?? '')], $this->request->clientIp());
+        $this->Flash->success(sprintf('Impor selesai: %d konten baru, %d dilewati (sudah ada), %d pilar baru, %d PIC baru.', $r['created'], $r['skipped'], $r['pillars'], $r['pics']));
+
+        return $this->redirect('/admin/konten?tampil=daftar');
+    }
+
+    /** Kelola pilar & PIC: tambah, ganti nama, aktif/nonaktif (tidak dihapus agar konten lama tetap bermakna). */
+    public function master(): ?Response
+    {
+        if ($this->request->is('post')) {
+            $kind = (string)$this->request->getData('jenis');
+            $t = match ($kind) {
+                'pilar' => $this->pillars(),
+                'pic' => $this->pics(),
+                default => throw new BadRequestException('Jenis tidak dikenal.'),
+            };
+            $id = (int)$this->request->getData('id');
+            $e = $id > 0 ? $t->get($id) : $t->newEmptyEntity();
+            $data = [];
+            if ($this->request->getData('name') !== null) {
+                $data['name'] = trim((string)$this->request->getData('name'));
+            }
+            if ($this->request->getData('active') !== null) {
+                $data['active'] = (string)$this->request->getData('active') === '1';
+            }
+            if ($e->isNew()) {
+                $data['sort'] = $t->find()->count() + 1;
+            }
+            $t->patchEntity($e, $data);
+            if ($t->save($e)) {
+                (new AuditLogger())->log('konten.master', $this->currentUser()->id, $kind === 'pilar' ? 'ContentPillars' : 'ContentPics', $e->get('id'), $data, $this->request->clientIp());
+                $this->Flash->success(($kind === 'pilar' ? 'Pilar' : 'PIC') . ' tersimpan.');
+            } else {
+                $err = $e->getErrors();
+                $this->Flash->error('Belum tersimpan: ' . (string)(array_values($err['name'] ?? ['periksa isian'])[0] ?? 'periksa isian'));
+            }
+
+            return $this->redirect('/admin/konten/master');
+        }
+        $count = static function (SelectQuery $q, string $col, int $id): int {
+            return (clone $q)->where([$col . ' LIKE' => '%,' . $id . ',%'])->count();
+        };
+        $live = $this->items()->find()->where(['deleted IS' => null]);
+        $pillars = [];
+        foreach ($this->pillars()->find()->orderBy(['sort' => 'ASC', 'name' => 'ASC'])->all() as $p) {
+            $pillars[] = ['e' => $p, 'n' => (clone $live)->where(['pillar_id' => $p->get('id')])->count()];
+        }
+        $pics = [];
+        foreach ($this->pics()->find()->orderBy(['sort' => 'ASC', 'name' => 'ASC'])->all() as $p) {
+            $pics[] = ['e' => $p, 'n' => $count($live, 'pic_ids', (int)$p->get('id'))];
+        }
+        $this->set(compact('pillars', 'pics'));
+
+        return null;
+    }
+
+    /**
+     * Filter dari query string, semuanya di-whitelist.
+     *
+     * @return array{tampil:string, bulan:string, q:string, pilar:int, status:string, kanal:string, pic:int, tanggal:string, hal:int, lewat:bool}
+     */
+    private function filters(): array
+    {
+        $g = fn(string $k): string => trim((string)$this->request->getQuery($k, ''));
+        $month = $g('bulan');
+        if (!preg_match('/^(20\d{2})-(0[1-9]|1[0-2])$/', $month)) {
+            $month = $this->today()->format('Y-m');
+        }
+        $date = $g('tanggal');
+        if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) || strtotime($date) === false) {
+            $date = '';
+        }
+        $status = $g('status');
+        $kanal = $g('kanal');
+
+        return [
+            'tampil' => $g('tampil') === 'daftar' || $date !== '' || $g('lewat') === '1' ? 'daftar' : 'kalender',
+            'bulan' => $month,
+            'q' => mb_substr($g('q'), 0, 80),
+            'pilar' => max(0, (int)$g('pilar')),
+            'status' => isset(ContentItem::STATUSES[$status]) ? $status : '',
+            'kanal' => isset(ContentItem::CHANNELS[$kanal]) ? $kanal : '',
+            'pic' => max(0, (int)$g('pic')),
+            'tanggal' => $date,
+            'hal' => max(1, (int)$g('hal')),
+            'lewat' => $g('lewat') === '1',
+        ];
+    }
+
+    /**
+     * @param array{tampil:string, bulan:string, q:string, pilar:int, status:string, kanal:string, pic:int, tanggal:string, hal:int, lewat:bool} $f
+     * @return \Cake\ORM\Query\SelectQuery<\Cake\Datasource\EntityInterface>
+     */
+    private function filtered(array $f): SelectQuery
+    {
+        $q = $this->items()->find()->where(['deleted IS' => null])->orderBy(['scheduled_on' => 'ASC', 'id' => 'ASC']);
+        if ($f['q'] !== '') {
+            $like = '%' . str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $f['q']) . '%';
+            $q->where(['OR' => ['title LIKE' => $like, 'topic LIKE' => $like, 'notes LIKE' => $like, 'cta LIKE' => $like]]);
+        }
+        if ($f['pilar'] > 0) {
+            $q->where(['pillar_id' => $f['pilar']]);
+        }
+        if ($f['status'] !== '') {
+            $q->where(['status' => $f['status']]);
+        }
+        if ($f['kanal'] !== '') {
+            $q->where(['channels LIKE' => '%,' . $f['kanal'] . ',%']);
+        }
+        if ($f['pic'] > 0) {
+            $q->where(['pic_ids LIKE' => '%,' . $f['pic'] . ',%']);
+        }
+        if ($f['lewat']) {
+            $q->where(['scheduled_on <' => $this->today(), 'status NOT IN' => ['published', 'postponed']]);
+        }
+
+        return $q;
+    }
+
+    /** @return array<string, mixed> */
+    private function formVars(ContentItem $item): array
+    {
+        $agendas = [];
+        foreach ($this->fetchTable('Agenda.Agendas')->find('published')->all() as $a) {
+            $agendas[(string)$a->get('slug')] = (string)$a->get('title');
+        }
+
+        return [
+            'item' => $item, 'pillars' => $this->pillars()->options(true) + ($item->pillar_id ? $this->pillars()->options() : []),
+            'pics' => $this->pics()->options(true), 'allPics' => $this->pics()->options(), 'agendas' => $agendas,
+            'canManage' => $this->canManage(), 'back' => $this->backUrl(),
+        ];
+    }
+
+    /** Kembali ke tampilan asal (hanya jalur /admin/konten internal). */
+    private function backUrl(): string
+    {
+        $b = (string)($this->request->getData('back') ?? $this->request->getQuery('back') ?? '');
+
+        return preg_match('#^/admin/konten(\?[A-Za-z0-9_=&%.+\-]*)?$#', $b) ? $b : '/admin/konten';
+    }
+
+    private function canManage(): bool
+    {
+        return $this->currentUser()->role !== 'medkom';
+    }
+
+    private function today(): Date
+    {
+        return new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
+    }
+
+    private function importDir(): string
+    {
+        $d = TMP . 'import' . DS;
+        if (!is_dir($d)) {
+            mkdir($d, 0700, true);
+        }
+        foreach (glob($d . '*') ?: [] as $old) { // sisa pratinjau/unggahan > 1 jam dibersihkan
+            if (is_file($old) && filemtime($old) < time() - 3600) {
+                unlink($old);
+            }
+        }
+
+        return $d;
     }
 
     private function items(): ContentItemsTable
@@ -95,6 +429,26 @@ class ItemsController extends AppController
         $t = $this->fetchTable('Konten.ContentItems');
         if (!$t instanceof ContentItemsTable) {
             throw new LogicException('ContentItemsTable tidak terdaftar.');
+        }
+
+        return $t;
+    }
+
+    private function pillars(): ContentPillarsTable
+    {
+        $t = $this->fetchTable('Konten.ContentPillars');
+        if (!$t instanceof ContentPillarsTable) {
+            throw new LogicException('ContentPillarsTable tidak terdaftar.');
+        }
+
+        return $t;
+    }
+
+    private function pics(): ContentPicsTable
+    {
+        $t = $this->fetchTable('Konten.ContentPics');
+        if (!$t instanceof ContentPicsTable) {
+            throw new LogicException('ContentPicsTable tidak terdaftar.');
         }
 
         return $t;

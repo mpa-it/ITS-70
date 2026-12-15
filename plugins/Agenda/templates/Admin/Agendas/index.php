@@ -4,6 +4,7 @@
  * @var iterable<\Agenda\Model\Entity\Agenda> $agendas
  */
 use App\Service\IdDate;
+$this->assign('title', 'Agenda');
 ?>
 <h1>Agenda</h1>
 <p>Slug dan urutan tetap (URL publik &amp; tautan lama tidak berubah). Agenda dapat disembunyikan, bukan dihapus permanen.</p>

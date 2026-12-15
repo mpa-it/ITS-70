@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Verifikasi dua langkah');
+?>
 <p class="tag">Verifikasi dua langkah</p>
 <h1><?= $enroll ? 'Aktifkan 2FA' : 'Masukkan kode' ?></h1>
 <div class="card">

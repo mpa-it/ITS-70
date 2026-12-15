@@ -1,4 +1,5 @@
-<?php /** @var \Cake\View\View $this */ ?>
+<?php /** @var \Cake\View\View $this */ $this->assign('title', 'Tambah akun staf');
+?>
 <h1>Tambah pengguna</h1>
 <div class="card">
 <?= $this->Form->create($user, ['url' => '/admin/pengguna/baru']) ?>

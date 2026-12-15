@@ -4,6 +4,7 @@
  * @var array<int, \Panitia\Model\Entity\CommitteeRole> $roles
  * @var array<int, list<\Panitia\Model\Entity\CommitteeMember>> $byRole
  */
+$this->assign('title', 'Panitia');
 ?>
 <h1>Susunan panitia</h1>
 <p><a class="btn" href="/admin/panitia/baru">Tambah anggota</a></p>
