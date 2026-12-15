@@ -37,14 +37,21 @@ foreach ($agendas as $i => $a) {
 <path class="now" d="M<?= $kini ?> 150 l7 -9 l-7 -9 l-7 9 z"/><text class="now-lbl" x="<?= $kini ?>" y="122">KINI</text>
 <?php endif; ?>
 </svg>
-<ol class="rows" data-reveal="fade">
+<ol class="tl" data-reveal="fade">
 <?php $year = null; foreach ($agendas as $a) :
     $y = $a->starts_on->format('Y');
     if ($y !== $year) :
         $year = $y; ?>
-<li class="rows__year" aria-hidden="true"><?= h($y) ?></li>
+<li class="tl__year" aria-hidden="true"><?= h($y) ?></li>
     <?php endif;
-    $state = $states[$a->id]; ?>
-<li><a class="row" data-state="<?= h($state) ?>" href="/agenda/<?= h($a->slug) ?>"><span class="row__no">STA <?= sprintf('%02d', $a->seq) ?></span><span class="row__date"><?= h(IdDate::long($a->starts_on)) ?></span><span class="row__title"><?= h($a->title) ?><?= $a->note ? '<small>' . h($a->note) . '</small>' : '' ?></span><span class="row__venue"><?= h($a->venue) ?></span><span class="row__status"><?= h($labels[$state]) ?></span><span class="row__arrow" aria-hidden="true">→</span></a></li>
+    $state = $states[$a->id];
+    $time = trim((string)($a->time_text ?? '')); ?>
+<li class="tl__item" data-state="<?= h($state) ?>"><a class="tl__card" href="/agenda/<?= h($a->slug) ?>">
+<span class="tl__date"><b class="tl__day"><?= h($a->starts_on->format('j')) ?></b><span class="tl__mon"><?= h(IdDate::month($a->starts_on)) ?></span><span class="tl__wd"><?= h(IdDate::weekday($a->starts_on)) ?></span></span>
+<span class="tl__body"><span class="tl__top"><span class="tl__no">Agenda <?= sprintf('%02d', $a->seq) ?></span><span class="tl__chip"><?= h($labels[$state]) ?></span></span>
+<span class="tl__title"><?= h($a->title) ?></span>
+    <?= $a->note ? '<span class="tl__desc">' . h($a->note) . '</span>' : '' ?>
+<span class="tl__meta"><span><i class="ico ico--pin" aria-hidden="true"></i><span class="visually-hidden">Lokasi: </span><?= h($a->venue) ?></span><span><i class="ico ico--clock" aria-hidden="true"></i><span class="visually-hidden">Waktu: </span><?= $time !== '' ? h($time) : 'Waktu diumumkan panitia' ?></span></span></span>
+<span class="tl__arrow" aria-hidden="true">→</span></a></li>
 <?php endforeach; ?>
 </ol>

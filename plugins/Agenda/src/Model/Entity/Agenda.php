@@ -14,6 +14,7 @@ use Cake\ORM\Entity;
  * @property string $short_title
  * @property \Cake\I18n\Date $starts_on
  * @property string $venue
+ * @property string|null $time_text
  * @property string|null $note
  * @property string|null $body
  * @property bool $is_peak
@@ -27,7 +28,7 @@ class Agenda extends Entity
      */
     protected array $_accessible = [
         '*' => false,
-        'title' => true, 'short_title' => true, 'starts_on' => true, 'venue' => true,
+        'title' => true, 'short_title' => true, 'starts_on' => true, 'venue' => true, 'time_text' => true,
         'note' => true, 'body' => true, 'is_peak' => true, 'published' => true,
     ];
 

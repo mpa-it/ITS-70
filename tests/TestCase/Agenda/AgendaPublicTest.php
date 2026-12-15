@@ -77,6 +77,20 @@ class AgendaPublicTest extends AppTestCase
         $this->assertResponseNotContains('href="/agenda/bukber"');
     }
 
+    public function testTimelineShowsTimeWithHonestFallback(): void
+    {
+        $this->get('/');
+        $this->assertResponseContains('Waktu diumumkan panitia');
+        $t = $this->getTableLocator()->get('Agenda.Agendas');
+        $row = $t->find()->where(['slug' => 'golf'])->firstOrFail();
+        $row->patch(['time_text' => '08.00 - 12.00 WIB'], ['guard' => false]);
+        $t->saveOrFail($row);
+        $this->get('/');
+        $this->assertResponseContains('08.00 - 12.00 WIB');
+        $this->get('/agenda/golf');
+        $this->assertResponseContains('<dt>Waktu</dt><dd>08.00 - 12.00 WIB</dd>');
+    }
+
     public function testSoftLaunchingIsRetiredAndRedirected(): void
     {
         $this->assertSame(0, $this->getTableLocator()->get('Agenda.Agendas')->find()->where(['slug' => 'launching'])->count());

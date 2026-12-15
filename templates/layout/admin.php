@@ -14,19 +14,51 @@ $user = $this->request->getAttribute('identity')?->getOriginalData();
 <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
-<header class="adm-bar"><nav class="adm-bar__in" aria-label="Navigasi panel">
-<?php if ($user) : ?><a href="/admin">Ringkasan</a><a href="/admin/konten">Konten</a><a href="/admin/identitas-logo">Identitas Logo</a><?php endif; ?>
-<?php if ($user && in_array($user->role, ['super_admin', 'admin'], true)) : ?><a href="/admin/agenda">Agenda</a><a href="/admin/panitia">Panitia</a><a href="/admin/sponsor">Sponsor</a><a href="/admin/outbox">Outbox</a><a href="/admin/pengaturan">Pengaturan</a><?php endif; ?>
-<?php if ($user && $user->role === 'super_admin') : ?><a href="/admin/proposal">Proposal</a><a href="/admin/pengguna">Pengguna</a><a href="/admin/audit">Audit</a><?php endif; ?>
+<a class="skip-link" href="#isi">Lewati ke konten</a>
+<?php
+$path = $this->request->getPath();
+$cur = static fn(string $href): string => ($path === $href || ($href !== '/admin' && str_starts_with($path, $href . '/'))) ? ' aria-current="page"' : '';
+$groups = [];
+if ($user) {
+    $groups['Ringkasan'] = [['/admin', 'Dashboard']];
+    $groups['Konten'] = [['/admin/konten', 'Kalender Konten'], ['/admin/identitas-logo', 'Identitas Logo']];
+    if (in_array($user->role, ['super_admin', 'admin'], true)) {
+        $groups['Konten'] = array_merge([['/admin/agenda', 'Agenda']], $groups['Konten'], [['/admin/panitia', 'Panitia']]);
+        $groups['Sponsor'] = [['/admin/sponsor', 'Data Sponsor'], ['/admin/outbox', 'Outbox Email']];
+        $groups['Sistem'] = [['/admin/pengaturan', 'Pengaturan']];
+    }
+    if ($user->role === 'super_admin') {
+        $groups['Sponsor'][] = ['/admin/proposal', 'Proposal'];
+        $groups['Sistem'] = array_merge($groups['Sistem'] ?? [], [['/admin/pengguna', 'Pengguna'], ['/admin/audit', 'Audit Log']]);
+    }
+}
+?>
 <?php if ($user) : ?>
+<div class="adm">
+<aside class="adm-side">
+<a class="adm-brand" href="/admin"><img src="/logo/mark-white.svg" alt="" width="40" height="40"><span><b>Teknik Sipil ITS</b><small>Panel 70th</small></span></a>
+<nav class="adm-nav" aria-label="Navigasi panel">
+<?php foreach ($groups as $title => $links) : ?>
+<section><h2><?= h($title) ?></h2><ul>
+<?php foreach ($links as [$href, $label]) : ?><li><a href="<?= h($href) ?>"<?= $cur($href) ?>><?= h($label) ?></a></li>
+<?php endforeach; ?></ul></section>
+<?php endforeach; ?>
+</nav>
+<div class="adm-user"><div><b><?= h($user->name) ?></b><small><?= h(str_replace('_', ' ', $user->role)) ?></small></div>
 <?= $this->Form->create(null, ['url' => '/admin/keluar', 'class' => 'inline']) ?>
 <button class="btn btn--ghost" type="submit">Keluar</button>
-<?= $this->Form->end() ?>
-<?php endif; ?>
-</nav></header>
+<?= $this->Form->end() ?></div>
+</aside>
 <main class="adm-main" id="isi">
 <?= $this->Flash->render() ?>
 <?= $this->fetch('content') ?>
 </main>
+</div>
+<?php else : ?>
+<main class="adm-main" id="isi">
+<?= $this->Flash->render() ?>
+<?= $this->fetch('content') ?>
+</main>
+<?php endif; ?>
 </body>
 </html>

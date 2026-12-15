@@ -29,6 +29,7 @@ $photo = $photos[((int)$agenda->seq) % count($photos)];
       <p class="eyebrow phero__sub">Rangkaian <?= h(Site::NAME) ?> · <?= h(Site::TAGLINE) ?></p>
       <dl class="spec" data-stagger>
         <div data-reveal><dt>Tanggal</dt><dd><?= h(IdDate::long($agenda->starts_on)) ?></dd></div>
+        <div data-reveal><dt>Waktu</dt><dd><?= trim((string)($agenda->time_text ?? '')) !== '' ? h($agenda->time_text) : 'Diumumkan panitia' ?></dd></div>
         <div data-reveal><dt>Lokasi</dt><dd><?= h($agenda->venue) ?></dd></div>
         <div data-reveal><dt>Status</dt><dd>Informasi &amp; pendaftaran segera dibuka</dd></div>
       </dl>

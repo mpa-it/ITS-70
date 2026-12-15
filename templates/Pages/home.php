@@ -68,7 +68,7 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
   <div class="wrap">
     <div class="shead">
       <div><p class="eyebrow" data-reveal>Agenda</p><h2 class="display h-xl" id="judul-agenda" data-split>Delapan agenda, satu <em>lengkung</em> bersama</h2></div>
-      <p class="lead" data-reveal>Desember 2026 sampai November 2027. Setiap agenda adalah satu titik tumpu pada jembatan menuju Puncak Civil Reunion.</p>
+      <p class="lead" data-reveal>Februari sampai November 2027. Setiap agenda adalah satu titik tumpu pada jembatan menuju Puncak Civil Reunion.</p>
     </div>
     <?= $this->cell('Agenda.Timeline') ?>
   </div>

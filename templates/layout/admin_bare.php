@@ -10,8 +10,9 @@
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/admin.css">
 </head>
-<body>
+<body class="bare-body">
 <main class="bare" id="isi">
+<div class="bare__brand"><img src="/logo/mark-white.svg" alt="" width="52" height="52"><span><b>Teknik Sipil ITS · 70th</b><small>Panel panitia</small></span></div>
 <?= $this->Flash->render() ?>
 <?= $this->fetch('content') ?>
 </main>

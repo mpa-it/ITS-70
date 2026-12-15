@@ -30,6 +30,7 @@ class AgendasTable extends Table
             ->requirePresence('short_title', 'create')->notEmptyString('short_title')->maxLength('short_title', 80)
             ->requirePresence('starts_on', 'create')->date('starts_on', ['ymd'], 'Tanggal tidak valid.')
             ->requirePresence('venue', 'create')->notEmptyString('venue')->maxLength('venue', 160)
+            ->allowEmptyString('time_text')->maxLength('time_text', 80)
             ->allowEmptyString('note')->maxLength('note', 255)
             ->allowEmptyString('body')->maxLength('body', 20000)
             ->boolean('is_peak')->boolean('published');
