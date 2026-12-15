@@ -81,7 +81,7 @@ class Application extends BaseApplication implements AuthenticationServiceProvid
         // Kredensial diperiksa di AuthController (agar throttle jalan lebih dulu); di sini hanya sesi.
         $service->loadAuthenticator('Authentication.Session', [
             'sessionKey' => 'Auth.user',
-            'identifier' => ['Authentication.Password' => ['resolver' => ['className' => 'Authentication.Orm', 'userModel' => 'Users', 'finder' => 'active']]],
+            'identifier' => ['className' => 'Authentication.Password', 'resolver' => ['className' => 'Authentication.Orm', 'userModel' => 'Users', 'finder' => 'active']],
         ]);
 
         return $service;

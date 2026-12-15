@@ -9,7 +9,7 @@ use Cake\ORM\Locator\LocatorAwareTrait;
  * Seeder idempoten (hanya menambah kode yang belum ada; tidak menimpa suntingan admin).
  * Sumber: situs lama (halaman /sponsorship). Baris benefit lain di situs lama (mis. "Profil Alumni Berkarya"
  * dan baris offline) TIDAK ikut terbawa karena salinan yang tersedia terpotong - TODO: lengkapi dari proposal/handoff
- * (jangan menebak). Teks "10 agenda" disesuaikan menjadi "9 agenda" sesuai keputusan Gerbang 1 (tanpa Sayembara).
+ * (jangan menebak). Teks "10 agenda" disesuaikan menjadi "8 agenda" (tanpa Sayembara dan tanpa Soft Launching yang sudah lewat).
  */
 final class SponsorSeeder
 {
@@ -25,7 +25,7 @@ final class SponsorSeeder
     /** @var list<array{string,string,string,list<string>}> code, grup, label, sel per paket (urut PACKAGES) */
     public const BENEFITS = [
         ['logo_home', 'Digital', 'Logo di beranda portal Teknik Sipil ITS 70th', ['XL', 'L', 'M', 'M', 'S', 'S', 'Nama']],
-        ['logo_all_agenda', 'Digital', 'Logo di halaman seluruh 9 agenda', ['✓', '✓', '–', '–', '–', '–', '–']],
+        ['logo_all_agenda', 'Digital', 'Logo di halaman seluruh 8 agenda', ['✓', '✓', '–', '–', '–', '–', '–']],
         ['logo_pick_agenda', 'Digital', 'Logo di halaman agenda pilihan', ['✓', '✓', '3 agenda', '2 agenda', '1 agenda', '–', '–']],
         ['logo_email_footer', 'Digital', 'Logo di footer email resmi panitia', ['✓', '✓', '✓', '–', '–', '–', '–']],
     ];

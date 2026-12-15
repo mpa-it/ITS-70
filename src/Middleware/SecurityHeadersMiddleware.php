@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Middleware;
 
+use App\Site;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -45,6 +46,10 @@ final class SecurityHeadersMiddleware implements MiddlewareInterface
             ->withHeader('Cross-Origin-Opener-Policy', 'same-origin');
         if ($this->hsts && $request->getUri()->getScheme() === 'https') {
             $response = $response->withHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+        }
+
+        if (Site::isStaging()) {
+            $response = $response->withHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
         }
 
         return $response;

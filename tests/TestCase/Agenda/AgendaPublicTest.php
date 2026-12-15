@@ -20,12 +20,12 @@ class AgendaPublicTest extends AppTestCase
     public function testSeederIsIdempotentAndNeverOverwritesEdits(): void
     {
         $t = $this->getTableLocator()->get('Agenda.Agendas');
-        $this->assertSame(9, $t->find()->count());
+        $this->assertSame(8, $t->find()->count());
         $row = $t->find()->where(['slug' => 'golf'])->firstOrFail();
         $row->patch(['venue' => 'Lapangan Uji'], ['guard' => false]);
         $t->saveOrFail($row);
         $this->assertSame(0, (new AgendaSeeder())->run());
-        $this->assertSame(9, $t->find()->count());
+        $this->assertSame(8, $t->find()->count());
         $this->assertSame('Lapangan Uji', $t->find()->where(['slug' => 'golf'])->firstOrFail()->venue);
     }
 
@@ -33,7 +33,7 @@ class AgendaPublicTest extends AppTestCase
     {
         $this->get('/');
         $this->assertResponseOk();
-        $this->assertResponseContains('Sembilan agenda');
+        $this->assertResponseContains('Delapan agenda');
         $this->assertResponseContains('ITS Ultra Maraton x Civil Run');
         $this->assertResponseContains('/logo/logo-color.svg');
         $this->assertResponseContains('href="/agenda/civilrun"');
@@ -77,6 +77,16 @@ class AgendaPublicTest extends AppTestCase
         $this->assertResponseNotContains('href="/agenda/bukber"');
     }
 
+    public function testSoftLaunchingIsRetiredAndRedirected(): void
+    {
+        $this->assertSame(0, $this->getTableLocator()->get('Agenda.Agendas')->find()->where(['slug' => 'launching'])->count());
+        $this->get('/agenda/launching');
+        $this->assertRedirect('/');
+        $this->assertResponseCode(301);
+        $this->get('/');
+        $this->assertResponseNotContains('Soft Launching');
+    }
+
     public function testStatesAreDerivedFromTheDate(): void
     {
         $list = $this->getTableLocator()->get('Agenda.Agendas')->find('published')->all()->toList();
@@ -85,7 +95,6 @@ class AgendaPublicTest extends AppTestCase
         foreach ($list as $a) {
             $byslug[$a->slug] = $s[$a->id];
         }
-        $this->assertSame('done', $byslug['launching']);
         $this->assertSame('done', $byslug['bukber']);
         $this->assertSame('next', $byslug['halalbihalal']);
         $this->assertSame('soon', $byslug['golf']);

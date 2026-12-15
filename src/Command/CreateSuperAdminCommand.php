@@ -70,12 +70,16 @@ class CreateSuperAdminCommand extends Command
     private function readSecret(ConsoleIo $io, string $prompt): string
     {
         $io->out($prompt, 0);
-        $tty = function_exists('posix_isatty') && posix_isatty(STDIN);
-        if ($tty) {
+        // Sembunyikan ketikan hanya bila terminal & shell_exec tersedia (sebagian hosting menonaktifkannya).
+        $hide = function_exists('posix_isatty') && function_exists('shell_exec') && posix_isatty(STDIN)
+            && !in_array('shell_exec', array_map('trim', explode(',', (string)ini_get('disable_functions'))), true);
+        if ($hide) {
             shell_exec('stty -echo');
+        } else {
+            $io->out('(ketikan akan terlihat di layar; pastikan tidak ada yang melihat) ', 0);
         }
         $line = fgets(STDIN);
-        if ($tty) {
+        if ($hide) {
             shell_exec('stty echo');
         }
         $io->out('');

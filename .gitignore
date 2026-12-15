@@ -26,3 +26,7 @@
 /.idea/
 /.vscode/
 .DS_Store
+
+# Paket rilis hasil build (jangan dikomit)
+/dist/
+/release-*.zip

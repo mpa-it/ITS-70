@@ -66,13 +66,24 @@ require CAKE . 'functions.php';
  * security risks. See https://github.com/josegonzalez/php-dotenv#general-security-information
  * for more information for recommended practices.
 */
-// if (!env('APP_NAME') && file_exists(CONFIG . '.env')) {
-//     $dotenv = new \josegonzalez\Dotenv\Loader([CONFIG . '.env']);
-//     $dotenv->parse()
-//         ->putenv()
-//         ->toEnv()
-//         ->toServer();
-// }
+// Pemuat config/.env tanpa dependensi (hosting bersama tanpa variabel lingkungan). Berkas ini
+// berada di luar webroot, TIDAK dikomit, dan hanya dibaca bila variabel belum ada di lingkungan.
+if (file_exists(CONFIG . '.env')) {
+    foreach (file(CONFIG . '.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+        $line = trim($line);
+        if ($line === '' || $line[0] === '#' || !preg_match('/^(?:export\s+)?([A-Z][A-Z0-9_]*)\s*=\s*(.*)$/', $line, $m)) {
+            continue;
+        }
+        $value = trim($m[2]);
+        if (preg_match('/^(["\'])(.*)\1$/', $value, $q)) {
+            $value = $q[2];
+        }
+        if (getenv($m[1]) === false) {
+            putenv($m[1] . '=' . $value);
+            $_ENV[$m[1]] = $_SERVER[$m[1]] = $value;
+        }
+    }
+}
 
 /*
  * Initializes default Config store and loads the main configuration file (app.php)

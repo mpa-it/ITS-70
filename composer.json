@@ -11,6 +11,7 @@
         "cakephp/cakephp": "5.4.*",
         "cakephp/migrations": "^5.0",
         "cakephp/plugin-installer": "^2.0",
+        "laminas/laminas-diactoros": ">=3.0 <3.10",
         "mobiledetect/mobiledetectlib": "^4.8.03",
         "spomky-labs/otphp": "^11"
     },
@@ -19,7 +20,7 @@
         "cakephp/cakephp-codesniffer": "^5.3",
         "cakephp/debug_kit": "^5.2",
         "josegonzalez/dotenv": "^4.0",
-        "phpunit/phpunit": "*"
+        "phpunit/phpunit": "^12.5"
     },
     "suggest": {
         "cakephp/repl": "Console tools for a REPL interface for CakePHP applications.",
