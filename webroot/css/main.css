@@ -151,7 +151,7 @@ a:hover { color: var(--navy-900); }
 .hero__lead strong { color: var(--navy-900); font-weight: 600; }
 .hero__logo { position: relative; margin: 0; display: grid; place-items: center; perspective: 1100px; }
 .hero__logo-in { position: relative; width: min(100%, 540px); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s var(--e-out); transform-style: preserve-3d; }
-.hero__logo img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 38px 40px rgb(1 56 128 / .2)); }
+.hero__logo img { position: relative; width: 100%; height: auto; }
 .hero__ring { position: absolute; inset: -9%; border-radius: 50%; border: 1px solid var(--gold-500); opacity: .6; pointer-events: none; }
 .hero__ring--2 { inset: -18%; border-style: dashed; border-color: rgb(1 56 128 / .22); }
 .motion .hero__logo-in { animation: float 9s var(--e-io) infinite alternate; }
@@ -305,7 +305,7 @@ a:hover { color: var(--navy-900); }
 .identity::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgb(201 162 79 / .16) 1px, transparent 1px), linear-gradient(90deg, rgb(201 162 79 / .16) 1px, transparent 1px); background-size: 96px 96px; -webkit-mask-image: radial-gradient(60% 70% at 25% 50%, #000, transparent 75%); mask-image: radial-gradient(60% 70% at 25% 50%, #000, transparent 75%); }
 .identity__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
 .identity__logo { position: relative; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem); }
-.identity__logo img { position: relative; width: min(100%, 460px); filter: drop-shadow(0 30px 34px rgb(1 56 128 / .18)); }
+.identity__logo img { position: relative; width: min(100%, 460px); }
 .identity__logo::before, .identity__logo::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid var(--gold-500); pointer-events: none; }
 .identity__logo::before { inset: 4%; opacity: .5; } .identity__logo::after { inset: -4%; opacity: .22; border-style: dashed; }
 .cobrand { display: flex; align-items: center; gap: var(--sp-5); padding: var(--sp-5) 0; margin: var(--sp-6) 0; border-block: 1px solid var(--hair-gold); }
