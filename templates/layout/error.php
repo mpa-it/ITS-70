@@ -7,8 +7,8 @@
 <meta name="robots" content="noindex">
 <title><?= h($this->fetch('title')) ?> · 70th Teknik Sipil ITS</title>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/tokens.css') ?>">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/admin.css') ?>">
 </head>
 <body>
 <main class="bare" id="isi">

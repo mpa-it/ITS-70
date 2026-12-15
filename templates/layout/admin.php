@@ -10,9 +10,9 @@ $user = $this->request->getAttribute('identity')?->getOriginalData();
 <meta name="robots" content="noindex, nofollow">
 <title>Panel · 70th Teknik Sipil ITS</title>
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/components.css">
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/tokens.css') ?>">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/components.css') ?>">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/admin.css') ?>">
 </head>
 <body>
 <a class="skip-link" href="#isi">Lewati ke konten</a>

@@ -34,6 +34,7 @@ class AgendaPublicTest extends AppTestCase
         $this->get('/');
         $this->assertResponseOk();
         $this->assertResponseContains('Delapan agenda');
+        $this->assertResponseContains('<title>Goes to 70th Teknik Sipil ITS · Sambung Rasa Sambang Kampus · 1957–2027</title>');
         $this->assertResponseContains('ITS Ultra Maraton x Civil Run');
         $this->assertResponseContains('/logo/logo-color.svg');
         $this->assertResponseContains('href="/agenda/civilrun"');

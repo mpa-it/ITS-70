@@ -2,6 +2,7 @@
 /** @var \App\View\AppView $this */
 use App\Site;
 
+$this->assign('title', Site::NAME . ' · ' . Site::TAGLINE . ' · 1957–2027');
 $this->assign('bodyClass', 'home');
 $this->assign('nav', '');
 $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-poster.jpg" fetchpriority="low">');

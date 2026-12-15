@@ -7,7 +7,7 @@
  */
 use App\Site;
 
-$this->assign('title', 'Identitas Logo');
+$this->assign('title', 'Identitas Logo · ' . \App\Site::NAME);
 $this->assign('description', 'Logo 70 Tahun Teknik Sipil ITS "The Connecting Span": varian, unduhan SVG/PNG, dan panduan pemakaian.');
 $this->assign('nav', 'logo');
 $v = [

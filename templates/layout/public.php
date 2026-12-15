@@ -32,10 +32,10 @@ $items = [['/agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo',
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <?= $this->fetch('head') ?>
-<link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/components.css">
-<link rel="stylesheet" href="/css/main.css">
-<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/tokens.css') ?>">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/components.css') ?>">
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/main.css') ?>">
+<script src="<?= \App\Service\Asset::url('/js/site.js') ?>" defer></script>
 </head>
 <body class="<?= h($this->fetch('bodyClass')) ?>">
 <a class="skip-link" href="#isi">Lewati ke konten</a>
