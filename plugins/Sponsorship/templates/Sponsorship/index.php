@@ -105,6 +105,8 @@ $err = static function (string $k) use ($errors): string {
   </div>
 </section>
 
+<?= $this->cell('Sponsorship.Showcase', ['sponsorship']) ?>
+
 <section class="section" id="minat" aria-labelledby="judul-minat">
   <div class="wrap apply">
     <div class="apply__intro">

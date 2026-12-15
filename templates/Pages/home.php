@@ -128,6 +128,8 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
   </div></div>
 </section>
 
+<?= $this->cell('Sponsorship.Showcase', ['home']) ?>
+
 <section class="section" id="kontak" aria-labelledby="judul-kontak">
   <div class="wrap contact">
     <div>

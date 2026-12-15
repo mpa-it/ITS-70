@@ -103,6 +103,7 @@ endif; ?>
     </aside>
   </div>
 </section>
+<?= $this->cell('Sponsorship.Showcase', ['agenda', $agenda->slug]) ?>
 <section class="cta on-dark" aria-labelledby="judul-sponsor">
   <img class="cta__img" src="/photo/departemen.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.1">
   <div class="wrap"><div class="cta__inner">

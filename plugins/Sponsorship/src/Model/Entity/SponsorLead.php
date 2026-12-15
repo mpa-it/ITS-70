@@ -20,12 +20,16 @@ use Cake\ORM\Entity;
  * @property string $consent_text_ver
  * @property string $ip_hash
  * @property string $status
+ * @property string|null $admin_notes
  * @property int $version
  * @property \Cake\I18n\DateTime $created
  */
 class SponsorLead extends Entity
 {
-    public const STATUSES = ['new' => 'Baru', 'contacted' => 'Sudah dihubungi', 'closed' => 'Selesai'];
+    /** Alur tindak lanjut calon sponsor (kunci lama new/contacted/closed tetap sah). */
+    public const STATUSES = [
+        'new' => 'Baru', 'contacted' => 'Dihubungi', 'negotiation' => 'Negosiasi', 'deal' => 'Sepakat', 'paid' => 'Lunas', 'closed' => 'Ditutup',
+    ];
 
     /**
      * Hanya kolom isian formulir yang boleh diisi massal; status/token/consent/ip diset eksplisit di kode.
