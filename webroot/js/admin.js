@@ -79,6 +79,9 @@
     b.addEventListener("click", function () { var dl = b.closest("dialog"); if (dl) dl.close(); });
   });
 
+  /* Tombol cetak */
+  $("[data-print]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
+
   /* Pesan flash: dapat ditutup */
   $(".flash").forEach(function (f) {
     var x = document.createElement("button");
@@ -86,4 +89,29 @@
     x.addEventListener("click", function () { f.remove(); });
     f.appendChild(x);
   });
+})();
+
+/* Kode QR 2FA: dibuat di peramban dari URI otpauth (pustaka lokal qrcode-generator, MIT), tanpa layanan luar. */
+(function () {
+  "use strict";
+  var box = document.querySelector("[data-qr]");
+  if (!box || typeof window.qrcode !== "function") return;
+  var q = window.qrcode(0, "M");
+  q.addData(box.getAttribute("data-qr"));
+  q.make();
+  var n = q.getModuleCount(), m = 4, NS = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("viewBox", "0 0 " + (n + m * 2) + " " + (n + m * 2));
+  svg.setAttribute("width", "220"); svg.setAttribute("height", "220");
+  svg.setAttribute("role", "img"); svg.setAttribute("aria-label", "Kode QR untuk aplikasi autentikator");
+  var bg = document.createElementNS(NS, "rect");
+  bg.setAttribute("width", "100%"); bg.setAttribute("height", "100%"); bg.setAttribute("fill", "#fff");
+  svg.appendChild(bg);
+  var d = "";
+  for (var r = 0; r < n; r++) { for (var c = 0; c < n; c++) { if (q.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z"; } }
+  var path = document.createElementNS(NS, "path");
+  path.setAttribute("d", d); path.setAttribute("fill", "#012456");
+  svg.appendChild(path);
+  box.textContent = "";
+  box.appendChild(svg);
 })();

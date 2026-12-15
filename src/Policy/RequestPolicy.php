@@ -45,9 +45,10 @@ final class RequestPolicy implements RequestPolicyInterface
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::AUTH],
         'Admin/TwoFactor' => ['index' => self::AUTH],
+        'Admin/Account' => ['index' => self::AUTH, 'codes' => self::AUTH, 'regenerate' => self::AUTH],
         'Admin/Dashboard' => ['index' => self::AUTH],
-        'Admin/Users' => ['index' => [self::SA], 'add' => [self::SA], 'edit' => [self::SA], 'deactivate' => [self::SA]],
-        'Admin/Settings' => ['index' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD]],
+        'Admin/Users' => ['index' => [self::SA], 'add' => [self::SA], 'edit' => [self::SA], 'deactivate' => [self::SA], 'activate' => [self::SA], 'reset2fa' => [self::SA]],
+        'Admin/Settings' => ['index' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD], 'values' => [self::SA]],
         'Admin/AuditLogs' => ['index' => [self::SA]],
     ];
 

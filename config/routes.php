@@ -36,5 +36,11 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/pengaturan', ['controller' => 'Settings', 'action' => 'index']);
         $builder->connect('/pengaturan/fitur', ['controller' => 'Settings', 'action' => 'toggle']);
         $builder->connect('/audit', ['controller' => 'AuditLogs', 'action' => 'index']);
+        $builder->connect('/akun', ['controller' => 'Account', 'action' => 'index']);
+        $builder->connect('/akun/kode-cadangan', ['controller' => 'Account', 'action' => 'codes']);
+        $builder->connect('/akun/kode-cadangan/baru', ['controller' => 'Account', 'action' => 'regenerate']);
+        $builder->connect('/pengaturan/nilai', ['controller' => 'Settings', 'action' => 'values']);
+        $builder->connect('/pengguna/{id}/reset-2fa', ['controller' => 'Users', 'action' => 'reset2fa'], ['id' => '\d+', 'pass' => ['id']]);
+        $builder->connect('/pengguna/{id}/aktifkan', ['controller' => 'Users', 'action' => 'activate'], ['id' => '\d+', 'pass' => ['id']]);
     });
 };

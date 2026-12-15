@@ -58,7 +58,7 @@ class SponsorsTable extends Table
     {
         if (array_key_exists('agenda_slugs', (array)$data)) {
             $v = $data['agenda_slugs'];
-            $list = is_array($v) ? $v : ((string)$v === '' ? [] : explode(',', trim((string)$v, ',')));
+            $list = is_array($v) ? $v : explode(',', trim((string)$v, ','));
             $list = array_values(array_unique(array_filter(array_map('strval', $list), static fn(string $s): bool => (bool)preg_match('/^[a-z0-9-]{1,60}$/', $s))));
             $data['agenda_slugs'] = $list === [] ? null : ',' . implode(',', $list) . ',';
         }

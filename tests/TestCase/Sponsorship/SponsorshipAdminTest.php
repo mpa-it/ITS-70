@@ -127,7 +127,7 @@ class SponsorshipAdminTest extends AppTestCase
         (new Outbox())->enqueue('x', 'lead_ack', 'a@example.test', 'S', 'B');
         $this->get('/admin/outbox');
         $this->assertResponseOk();
-        $this->assertResponseContains('PENDING');
-        $this->assertResponseContains('SMTP belum dikonfigurasi');
+        $this->assertResponseContains('Menunggu');
+        $this->assertResponseContains('SMTP belum diatur');
     }
 }

@@ -27,7 +27,7 @@ $n = count($recipients);
   <?= $this->Form->create(null, ['url' => '/admin/outbox/kirim']) ?>
     <div class="field"><label for="f-seg">Segmen penerima <span class="req">*</span></label><select id="f-seg" name="segmen"><?php foreach ($segments as $k => $label) :
         ?><option value="<?= h($k) ?>"<?= $data['segmen'] === $k ? ' selected' : '' ?>><?= h($label) ?></option><?php
-                                                                                          endforeach; ?></select><span class="hint">Segmen terpilih: <strong><?= $n ?> penerima</strong> (email ganda dihitung satu). Maksimal <?= (int)$max ?>.</span></div>
+                                                                                                                             endforeach; ?></select><span class="hint">Segmen terpilih: <strong><?= $n ?> penerima</strong> (email ganda dihitung satu). Maksimal <?= (int)$max ?>.</span></div>
     <div class="field"><label for="f-subj">Subjek <span class="req">*</span></label><input id="f-subj" name="subjek" type="text" maxlength="150" required value="<?= h($data['subjek']) ?>" placeholder="Mis. Proposal Sponsorship 70th Teknik Sipil ITS"></div>
     <div class="field"><label for="f-body">Isi email <span class="req">*</span></label><textarea id="f-body" name="isi" rows="12" maxlength="8000" required><?= h($data['isi']) ?></textarea><span class="hint">Teks biasa. Paragraf dipisah baris kosong. Tanda tangan panitia dan keterangan berhenti berlangganan ditambahkan otomatis.</span></div>
     <p class="ph__actions">
@@ -57,8 +57,8 @@ $n = count($recipients);
             ?><p class="muted">Tidak ada penerima pada segmen ini.</p><?php
       else :
             ?><ul class="mlist"><?php foreach (array_slice($recipients, 0, 12) as $r) :
-                ?><li><span><strong><?= h($r->company) ?></strong><span class="cell-sub"><?= h($r->name) ?> · <?= h($r->email) ?></span></span></li><?php
-                                endforeach; ?></ul><?= $n > 12 ? '<p class="muted">+' . ($n - 12) . ' lainnya</p>' : '' ?><?php
+    ?><li><span><strong><?= h($r->company) ?></strong><span class="cell-sub"><?= h($r->name) ?> · <?= h($r->email) ?></span></span></li><?php
+            endforeach; ?></ul><?= $n > 12 ? '<p class="muted">+' . ($n - 12) . ' lainnya</p>' : '' ?><?php
       endif; ?>
     </div>
   </div>

@@ -26,7 +26,7 @@ $clk = array_sum(array_map(static fn(array $x): int => $x['clicks'], $stats));
 <?php if ($list === []) : ?>
   <div class="empty"><?= $this->Icon->i('sparkle') ?><p><strong>Belum ada sponsor di etalase.</strong><br>Tambahkan setelah kerja sama disepakati. Bagian "Sponsor" di situs publik baru muncul bila ada sponsor yang tayang.</p></div>
 <?php else : ?>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table>
     <thead><tr><th>Logo</th><th>Sponsor</th><th>Paket</th><th>Tampil di</th><th>Tayangan</th><th>Klik</th><th>Status</th><th><span class="visually-hidden">Aksi</span></th></tr></thead>
     <tbody>
     <?php foreach ($list as $s) :

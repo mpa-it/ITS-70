@@ -4,11 +4,14 @@ declare(strict_types=1);
 namespace Agenda\Controller\Admin;
 
 use Agenda\Model\AgendaTablesTrait;
+use Agenda\Model\Entity\Agenda;
+use Agenda\Service\AgendaTimeline;
 use App\Controller\Admin\AppController;
 use App\Service\AuditLogger;
 use App\Service\Clock;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Response;
+use Cake\I18n\Date;
 
 /** Super Admin + Admin. Slug dan urutan tidak dapat diubah dari form (menjaga URL & tautan lama). */
 class AgendasController extends AppController
@@ -17,7 +20,14 @@ class AgendasController extends AppController
 
     public function index(): void
     {
-        $this->set('agendas', $this->agendas()->find()->where(['deleted IS' => null])->orderBy(['starts_on' => 'ASC', 'seq' => 'ASC'])->all());
+        $list = [];
+        foreach ($this->agendas()->find()->where(['deleted IS' => null])->orderBy(['starts_on' => 'ASC', 'seq' => 'ASC'])->all() as $a) {
+            if ($a instanceof Agenda) {
+                $list[] = $a;
+            }
+        }
+        $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
+        $this->set(['agendas' => $list, 'states' => AgendaTimeline::states(array_values(array_filter($list, static fn($a): bool => (bool)$a->published)), $today), 'labels' => AgendaTimeline::LABEL]);
     }
 
     public function edit(string $id): ?Response

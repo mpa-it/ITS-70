@@ -257,3 +257,43 @@ idempoten) · PHPStan 8 bersih · PHPCS 0 · E2E publik 146/0 · axe halaman adm
 tanpa scroll horizontal · alur nyata di peramban: dialog tambah cepat, ubah status otomatis, konfirmasi sembunyikan,
 unggah impor XLSX, unduh ekspor — semua berhasil.
 Belum: halaman admin Fase D (agenda, panitia, sponsor, outbox, pengguna, pengaturan, audit) masih tampilan lama di kerangka baru.
+
+## 11. Hasil Fase D (16 Desember 2026)
+
+**Sponsorship**
+- **Calon Sponsor**: kartu angka (baru, masuk 30 hari, sepakat/lunas, sponsor tayang), tab status dengan jumlah, pencarian,
+  filter paket, paginasi, ekspor CSV (dicatat di audit). Status baru: Baru → Dihubungi → Negosiasi → Sepakat → Lunas, plus
+  Ditutup (kunci lama tetap sah). Detail: tahapan visual, data kontak (email/WhatsApp satu klik), pesan, **catatan internal**,
+  rekening penerimaan (bila diisi), tombol "Tambahkan ke etalase" saat Sepakat/Lunas.
+- **Etalase Sponsor** (baru): nama, situs, paket, agenda pilihan, logo, urutan, tayang/tidak. Aturan paket dari tabel benefit
+  ditegakkan server: Diamond/Platinum semua agenda; Gold ≤3, Silver ≤2, Bronze ≤1 agenda pilihan; Sahabat/Kawan beranda saja
+  (Kawan = nama). Logo hanya PNG/JPG/WebP ≤2 MB, **digambar ulang** dengan GD menjadi PNG (SVG ditolak), disimpan di
+  `uploads/sponsor/` folder publik dengan `.htaccess` penolak skrip.
+- **Tampil publik otomatis**: "Didukung oleh" (beranda), "Mitra agenda ini" (detail agenda), "Sponsor yang telah bergabung"
+  (Sponsorship) — **tidak tampil sama sekali bila belum ada sponsor**. Tayangan & klik dihitung agregat per hari tanpa data
+  pengunjung, bot diabaikan; klik lewat `/mitra/{id}` (302 ke situs sponsor, `rel="sponsored"`).
+- **Email & Outbox**: tab status + filter jenis + paginasi; peringatan SMTP dengan langkah perbaikan. **Tulis email** ke segmen
+  calon sponsor: `{nama}`, pratinjau, kirim uji ke email sendiri, kirim hanya setelah **mengetik jumlah penerima**, maks. 300,
+  satu email per penerima per isi (dedupe), tanda tangan + keterangan berhenti otomatis, tercatat di audit.
+- **Proposal**: kartu berkas aktif + unggah/ganti dengan konfirmasi.
+
+**Sistem**
+- **2FA**: kode QR dibuat di peramban (pustaka lokal `qrcode-generator`, MIT; tanpa layanan luar), kunci manual sebagai
+  cadangan; **10 kode cadangan** sekali pakai (hanya HMAC tersimpan) ditampilkan sekali setelah aktivasi; masuk dengan kode
+  cadangan; **Akun saya** (status 2FA, sisa kode, buat ulang dengan kode autentikator); Super Admin dapat **reset 2FA** staf
+  lain; perintah pemulihan `bin/cake reset_2fa <email>`.
+- **Akun Staf**: semua akun (aktif/nonaktif), 2FA, masuk terakhir, aktifkan kembali, form tambah dengan penjelasan peran.
+- **Pengaturan**: sakelar dengan nama & penjelasan manusiawi; **rekening penerimaan** (Super Admin, kosong sampai diisi).
+- **Audit Log**: label manusiawi, filter aksi/pengguna/tanggal, paginasi, rincian konteks, status rantai hash.
+- **Agenda / Panitia / Identitas Logo**: tabel kelengkapan data, formulir per bagian, tautan "lihat di situs", penanda gelar
+  belum diisi. Menu Identitas Logo kini hanya untuk Super Admin/Admin (sesuai RBAC; sebelumnya Medkom melihat menu yang 403).
+
+Migrasi aditif: `20261219000001_AdminSuite` (catatan calon sponsor, `sponsors`, `sponsor_stats`, `user_backup_codes`).
+
+Uji: PHPUnit 115 tes/641 asersi OK (baru: kode cadangan sekali tampil & sekali pakai, reset 2FA, aturan paket, tampil publik,
+klik & bot, konfirmasi email + dedupe, RBAC Medkom) · PHPStan 8 bersih · PHPCS 0 · E2E publik 146/0 · **axe 19 halaman admin
+× 2 lebar (1440/390): 0 pelanggaran, tanpa scroll horizontal** · alur nyata di peramban: tambah sponsor + logo, aturan paket,
+tampil & klik publik, tindak lanjut calon sponsor, email uji/kirim/kirim-ulang, aktivasi 2FA dengan QR, kode cadangan, masuk
+dengan kode cadangan.
+Catatan kejujuran: satu putaran uji axe admin sempat tidak sah (skrip gagal masuk setelah format kunci 2FA berubah dan menguji
+halaman 2FA); skrip diperbaiki dan seluruh pemeriksaan diulang dengan verifikasi URL akhir.

@@ -20,6 +20,21 @@ final class Settings
         'feature.verifikasi' => false, // /verifikasi hanya-baca; MATI sampai kunci publik & format token tersedia
     ];
 
+    /** Label & penjelasan bendera untuk layar Pengaturan. */
+    public const FLAG_INFO = [
+        'feature.logo_winner' => ['Kredit pencipta logo', 'Menampilkan nama pemenang/pencipta logo di halaman Identitas Logo. Nyalakan bila kredit resmi sudah disetujui.'],
+        'feature.logo_rules' => ['Aturan ruang bebas & ukuran minimum logo', 'Menampilkan pedoman teknis pemakaian logo. Nyalakan setelah pedoman resmi ditetapkan.'],
+        'feature.chatbot' => ['Asisten tanya-jawab (belum tersedia)', 'Disiapkan untuk tahap berikutnya; menyalakannya belum menampilkan apa pun.'],
+        'feature.verifikasi' => ['Halaman verifikasi sertifikat', 'Halaman /verifikasi untuk memeriksa keaslian sertifikat. Tetap mati sampai kunci publik dan format kode resmi tersedia.'],
+    ];
+
+    /** Nilai teks yang dapat diatur Super Admin (tanpa nilai bawaan; tidak pernah ditebak). */
+    public const VALUES = [
+        'bank.name' => ['Nama bank', 'Mis. nama bank penerima dana sponsorship.'],
+        'bank.account' => ['Nomor rekening', 'Rekening resmi panitia/departemen untuk penerimaan sponsorship.'],
+        'bank.holder' => ['Atas nama', 'Nama pemilik rekening sesuai buku tabungan.'],
+    ];
+
     public function get(string $name, ?string $default = null): ?string
     {
         $row = $this->fetchTable('Settings')->find()->where(['name' => $name])->first();

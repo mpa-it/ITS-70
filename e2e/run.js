@@ -40,7 +40,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
     }
     // tautan internal tidak rusak
     const bad = [];
-    for (const u of queue) { if (u.startsWith('/admin')) continue; const r = await ctx.request.get(BASE + u, { maxRedirects: 0 }); if (![200, 301].includes(r.status())) bad.push(u + ' ' + r.status()); }
+    for (const u of queue) { if (u.startsWith('/admin')) continue; const r = await ctx.request.get(BASE + u, { maxRedirects: 0 }); if (![200, 301].includes(r.status()) && !(u.startsWith('/mitra/') && r.status() === 302)) bad.push(u + ' ' + r.status()); }
     check(`[${dev}] ${queue.length} tautan internal tidak rusak`, bad.length === 0, bad.join(', '));
     await ctx.close();
   }

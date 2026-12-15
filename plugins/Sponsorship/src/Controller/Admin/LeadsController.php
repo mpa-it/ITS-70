@@ -6,6 +6,7 @@ namespace Sponsorship\Controller\Admin;
 use App\Controller\Admin\AppController;
 use App\Service\AuditLogger;
 use App\Service\Clock;
+use App\Service\Settings;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Response;
 use LogicException;
@@ -65,7 +66,9 @@ class LeadsController extends AppController
         $lead = $this->leads()->getLive((int)$id);
         (new AuditLogger())->log('sponsor.viewed', $this->currentUser()->id, 'SponsorLeads', $lead->id, [], $this->request->clientIp());
         $sponsor = $this->fetchTable('Sponsorship.Sponsors')->find()->where(['lead_id' => $lead->id, 'deleted IS' => null])->first();
-        $this->set(['lead' => $lead, 'statuses' => SponsorLead::STATUSES, 'packages' => $this->packages(), 'sponsor' => $sponsor]);
+        $st = new Settings();
+        $bank = array_filter(['Bank' => (string)$st->get('bank.name', ''), 'Rekening' => (string)$st->get('bank.account', ''), 'Atas nama' => (string)$st->get('bank.holder', '')]);
+        $this->set(['lead' => $lead, 'statuses' => SponsorLead::STATUSES, 'packages' => $this->packages(), 'sponsor' => $sponsor, 'bank' => $bank]);
     }
 
     /** Ubah status dan/atau catatan internal (cek versi). */

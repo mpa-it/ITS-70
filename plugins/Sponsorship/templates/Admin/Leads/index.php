@@ -56,7 +56,7 @@ $deal = ($counts['deal'] ?? 0) + ($counts['paid'] ?? 0);
   <label class="toolbar__search"><span class="visually-hidden">Cari</span><?= $this->Icon->i('search') ?><input type="search" name="q" value="<?= h($q) ?>" placeholder="Cari perusahaan, nama, atau email…" maxlength="80"></label>
   <label><span class="visually-hidden">Paket</span><select name="paket"><option value="">Semua paket</option><?php foreach ($pkgName as $slug => $n) :
         ?><option value="<?= h($slug) ?>"<?= $paket === $slug ? ' selected' : '' ?>><?= h($n) ?></option><?php
-                                                                                                         endforeach; ?></select></label>
+                                                                                                             endforeach; ?></select></label>
   <button class="btn" type="submit"><?= $this->Icon->i('filter') ?>Terapkan</button>
   <?php if ($q !== '' || $paket !== '') :
         ?><a class="toolbar__reset" href="<?= h($url(['q' => null, 'paket' => null])) ?>">Hapus filter</a><?php
@@ -67,7 +67,7 @@ $deal = ($counts['deal'] ?? 0) + ($counts['paid'] ?? 0);
 <?php if ($leads === []) : ?>
   <div class="empty"><?= $this->Icon->i('handshake') ?><p><strong>Belum ada calon sponsor<?= $status !== '' || $q !== '' || $paket !== '' ? ' yang cocok' : '' ?>.</strong><br>Bagikan tautan halaman Sponsorship ke jaringan alumni.</p></div>
 <?php else : ?>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table>
     <thead><tr><th>Masuk</th><th>Perusahaan &amp; narahubung</th><th>Paket diminati</th><th>Kontak</th><th>Proposal</th><th>Status</th><th><span class="visually-hidden">Aksi</span></th></tr></thead>
     <tbody>
     <?php foreach ($leads as $l) : ?>
@@ -83,11 +83,11 @@ $deal = ($counts['deal'] ?? 0) + ($counts['paid'] ?? 0);
     <?php endforeach; ?>
     </tbody>
   </table></div>
-  <?php if ($pages > 1) : ?>
+    <?php if ($pages > 1) : ?>
   <div class="pager"><span><?= (int)$total ?> calon sponsor · halaman <?= (int)$page ?> dari <?= (int)$pages ?></span><nav aria-label="Halaman">
-    <?php for ($p = 1; $p <= $pages; $p++) :
-        ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($url(['hal' => $p])) . '">' . $p . '</a>' ?><?php
-    endfor; ?></nav></div>
-  <?php endif; ?>
+        <?php for ($p = 1; $p <= $pages; $p++) :
+            ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($url(['hal' => $p])) . '">' . $p . '</a>' ?><?php
+        endfor; ?></nav></div>
+    <?php endif; ?>
 <?php endif; ?>
 </div>

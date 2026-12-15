@@ -37,7 +37,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
   <a class="stat<?= $kpi['overdue'] > 0 ? ' stat--warn' : '' ?>" href="/admin/konten?tampil=daftar&amp;lewat=1"><span class="stat__top">Konten lewat tanggal<span class="stat__ico"><?= $this->Icon->i('alert') ?></span></span><span class="stat__num"><?= (int)$kpi['overdue'] ?></span><span class="stat__note">belum terbit / ditunda</span></a>
   <a class="stat stat--ok" href="/admin/konten?tampil=daftar&amp;status=published"><span class="stat__top">Konten terbit<span class="stat__ico"><?= $this->Icon->i('check') ?></span></span><span class="stat__num"><?= (int)$kpi['published'] ?></span><span class="stat__note">dari <?= (int)$kpi['total'] ?> konten (<?= $kpi['total'] > 0 ? (int)round($kpi['published'] * 100 / $kpi['total']) : 0 ?>%)</span></a>
 <?php if (!$mgr) : ?>
-  <a class="stat" href="/admin/identitas-logo"><span class="stat__top">Identitas logo<span class="stat__ico"><?= $this->Icon->i('sparkle') ?></span></span><span class="stat__num">4</span><span class="stat__note">varian resmi</span></a>
+  <a class="stat" href="/identitas-logo" rel="noopener"><span class="stat__top">Identitas logo<span class="stat__ico"><?= $this->Icon->i('sparkle') ?></span></span><span class="stat__num">4</span><span class="stat__note">varian resmi di situs</span></a>
 <?php endif; ?>
 </div>
 
@@ -105,7 +105,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
         <li><a href="/admin/konten/ekspor"><?= $this->Icon->i('download') ?>Ekspor konten</a></li>
 <?php endif; ?>
         <li><a href="/" rel="noopener"><?= $this->Icon->i('external') ?>Lihat situs</a></li>
-        <li><a href="/admin/identitas-logo"><?= $this->Icon->i('sparkle') ?>Identitas logo</a></li>
+        <li><a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya &amp; 2FA</a></li>
       </ul>
     </div>
 

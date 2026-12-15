@@ -199,7 +199,7 @@ td.nowrap, th.nowrap { white-space: nowrap; }
 .cell-title a { color: inherit; text-decoration: none; }
 .cell-title a:hover { text-decoration: underline; }
 .cell-sub { display: block; margin-top: .15rem; font-size: .78rem; font-weight: 400; color: var(--ink-500); }
-.rowact { display: flex; align-items: center; gap: .6rem; justify-content: flex-end; white-space: nowrap; }
+.rowact { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; justify-content: flex-end; min-width: 96px; }
 .rowact form { margin: 0; }
 .stform { display: flex; gap: .35rem; align-items: center; margin: 0; }
 .stform select { padding: .3rem .4rem; border: 1px solid #C3CEDD; border-radius: 6px; font: inherit; font-size: .8rem; background: #fff; }
@@ -364,3 +364,33 @@ fieldset.field legend { padding: 0; margin-bottom: .4rem; }
 .mail-body { margin: 0; max-height: 420px; overflow: auto; padding: 1rem; border-radius: 8px; background: #F7F9FC; border: 1px solid var(--line); font: 400 .84rem/1.6 var(--font-body); white-space: pre-wrap; overflow-wrap: anywhere; }
 .filebox { display: flex; align-items: center; gap: .8rem; padding: .9rem; margin-bottom: 1rem; border: 1px solid var(--line); border-radius: 10px; background: #F7F9FC; }
 .filebox__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #B3261E; background: #FBE7E5; }
+.enroll { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .8rem; font-size: .9rem; }
+.qr { display: grid; place-items: center; width: 236px; min-height: 120px; margin: .7rem 0; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.qr svg { display: block; width: 220px; height: 220px; }
+.manual summary { cursor: pointer; font-weight: 600; color: var(--blue-600); }
+.secret { display: inline-block; font-size: .95rem; letter-spacing: .06em; padding: .4rem .6rem; }
+.codes { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; max-width: 520px; counter-reset: cd; }
+.codes li { counter-increment: cd; display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; border: 1px dashed #B8C4D6; border-radius: 8px; background: #F7F9FC; }
+.codes li::before { content: counter(cd) "."; font-size: .75rem; color: var(--ink-500); min-width: 1.4rem; }
+.codes code { font-size: 1.05rem; letter-spacing: .08em; background: none; padding: 0; }
+@media print { .adm-side, .adm-top, .ph__actions, .flash { display: none !important; } .adm { display: block; } }
+.row-off td { opacity: .65; }
+.radio { display: flex; gap: .6rem; align-items: flex-start; padding: .55rem .6rem; border: 1px solid var(--line); border-radius: 8px; margin-bottom: .4rem; cursor: pointer; }
+.radio input { margin-top: .2rem; width: 16px; height: 16px; accent-color: var(--blue-600); flex: none; }
+.radio span { display: grid; gap: .1rem; font-size: .85rem; } .radio small { color: var(--ink-500); font-size: .76rem; }
+.radio:has(input:checked) { border-color: var(--blue-600); background: var(--sky-50); }
+.switches { list-style: none; margin: 0; padding: 0; }
+.switches li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+.switches li:last-child { border-bottom: 0; }
+.switches form { margin: 0; }
+.switches__txt { display: grid; gap: .2rem; } .switches__txt strong { color: var(--navy-900); font-size: .9rem; } .switches__txt small { color: var(--ink-500); font-size: .8rem; }
+.switch { position: relative; flex: none; width: 46px; height: 26px; border: 0; border-radius: 999px; background: #C3CEDD; cursor: pointer; transition: background .2s; }
+.switch::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .25); transition: transform .2s; }
+.switch.is-on { background: #0F7B4A; } .switch.is-on::after { transform: translateX(20px); }
+.rolegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; align-items: start; }
+.rolegrid .card { margin: 0; }
+.pad { padding: .4rem 1.2rem 1rem; }
+@media (max-width: 960px) { .rolegrid { grid-template-columns: 1fr; } }
+.radio-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.fgrid .radio { margin: 0; }
+.tablewrap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }

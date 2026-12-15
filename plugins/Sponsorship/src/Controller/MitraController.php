@@ -20,6 +20,6 @@ class MitraController extends AppController
         }
         (new SponsorShowcase())->recordClick($s->id, (string)$this->request->getHeaderLine('User-Agent'));
 
-        return $this->redirect($s->website, 302)->withHeader('Cache-Control', 'no-store')->withHeader('Referrer-Policy', 'origin');
+        return $this->response->withStatus(302)->withLocation($s->website)->withHeader('Cache-Control', 'no-store')->withHeader('Referrer-Policy', 'origin');
     }
 }

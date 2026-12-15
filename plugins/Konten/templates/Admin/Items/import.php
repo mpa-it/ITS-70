@@ -56,7 +56,7 @@ $this->assign('title', 'Impor Kalender Konten');
     <?php if ($n > 0) : ?>
 <div class="card card--flush">
   <div class="card__head"><h2>Pratinjau</h2><p><?= $n ?> konten baru<?= $n > 15 ? ', 15 pertama ditampilkan' : '' ?></p></div>
-  <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Judul</th><th>Pilar</th><th>Kanal</th><th>PIC</th><th>Status</th></tr></thead><tbody>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table><thead><tr><th>Tanggal</th><th>Judul</th><th>Pilar</th><th>Kanal</th><th>PIC</th><th>Status</th></tr></thead><tbody>
         <?php foreach (array_slice($preview['records'], 0, 15) as $r) : ?>
     <tr><td class="nowrap"><?= h((string)$r['scheduled_on']) ?></td><td class="cell-title"><?= h((string)$r['title']) ?></td><td><?= h((string)$r['pillar']) ?></td>
       <td><?php foreach ((array)$r['channels'] as $c) :

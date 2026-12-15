@@ -38,14 +38,14 @@ $stCls = ['PENDING' => 'review', 'SENT' => 'published', 'LOGGED' => 'todo', 'FAI
   <input type="hidden" name="status" value="<?= h($status) ?>">
   <label>Jenis <select name="jenis" data-autosubmit><option value="">Semua jenis</option><?php foreach (OutboxController::KINDS as $k => $label) :
         ?><option value="<?= h($k) ?>"<?= $kind === $k ? ' selected' : '' ?>><?= h($label) ?></option><?php
-                                                                                                   endforeach; ?></select></label>
+                                                                                         endforeach; ?></select></label>
   <noscript><button class="btn btn--sm" type="submit">Terapkan</button></noscript>
 </form>
 <div class="card card--flush">
 <?php if ($rows === []) : ?>
   <div class="empty"><?= $this->Icon->i('mail') ?><p><strong>Belum ada email pada pilihan ini.</strong></p></div>
 <?php else : ?>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table>
     <thead><tr><th>Dibuat</th><th>Jenis</th><th>Penerima &amp; subjek</th><th>Status</th><th>Percobaan</th><th>Terkirim</th></tr></thead>
     <tbody>
     <?php foreach ($rows as $r) :
@@ -61,11 +61,11 @@ $stCls = ['PENDING' => 'review', 'SENT' => 'published', 'LOGGED' => 'todo', 'FAI
     <?php endforeach; ?>
     </tbody>
   </table></div>
-  <?php if ($pages > 1) : ?>
+    <?php if ($pages > 1) : ?>
   <div class="pager"><span><?= (int)$total ?> email · halaman <?= (int)$page ?> dari <?= (int)$pages ?></span><nav aria-label="Halaman">
-    <?php for ($p = 1; $p <= $pages; $p++) :
-        ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($url(['hal' => $p])) . '">' . $p . '</a>' ?><?php
-    endfor; ?></nav></div>
-  <?php endif; ?>
+        <?php for ($p = 1; $p <= $pages; $p++) :
+            ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($url(['hal' => $p])) . '">' . $p . '</a>' ?><?php
+        endfor; ?></nav></div>
+    <?php endif; ?>
 <?php endif; ?>
 </div>

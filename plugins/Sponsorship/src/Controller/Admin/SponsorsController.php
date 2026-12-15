@@ -29,7 +29,7 @@ class SponsorsController extends AppController
                 $list[] = $s;
             }
         }
-        usort($list, static fn(Sponsor $a, Sponsor $b): int => (array_search($a->package_slug, SponsorShowcase::ORDER, true) <=> array_search($b->package_slug, SponsorShowcase::ORDER, true)) ?: strcmp($a->name, $b->name));
+        usort($list, static fn(Sponsor $a, Sponsor $b): int => array_search($a->package_slug, SponsorShowcase::ORDER, true) <=> array_search($b->package_slug, SponsorShowcase::ORDER, true) ?: strcmp($a->name, $b->name));
         $stats = (new SponsorShowcase())->stats(30);
         $this->set(['list' => $list, 'stats' => $stats, 'packages' => $this->packageNames(), 'agendas' => $this->agendaNames()]);
     }
@@ -38,11 +38,14 @@ class SponsorsController extends AppController
     {
         $t = $this->sponsors();
         $s = $t->newEmptyEntity();
+        if (!$s instanceof Sponsor) {
+            throw new LogicException('Entitas Sponsor tidak terdaftar.');
+        }
         $leadId = (int)$this->request->getQuery('calon', 0);
         if ($leadId > 0 && !$this->request->is('post')) {
             try {
                 $lead = $this->leads()->getLive($leadId);
-                $s->set(['name' => $lead->company, 'package_slug' => $lead->package_pref ?? '', 'lead_id' => $lead->id]);
+                $s->patch(['name' => $lead->company, 'package_slug' => $lead->package_pref ?? '', 'lead_id' => $lead->id], ['guard' => false]);
             } catch (RecordNotFoundException) {
             }
         }
@@ -55,7 +58,7 @@ class SponsorsController extends AppController
         return $this->save($this->sponsors()->getLive((int)$id), false);
     }
 
-    public function delete(string $id): Response
+    public function delete(string $id): ?Response
     {
         $this->request->allowMethod(['post']);
         $t = $this->sponsors();

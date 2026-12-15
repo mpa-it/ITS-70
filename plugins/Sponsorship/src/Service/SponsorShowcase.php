@@ -29,7 +29,7 @@ final class SponsorShowcase
                 $out[] = $s;
             }
         }
-        usort($out, static fn(Sponsor $a, Sponsor $b): int => (array_search($a->package_slug, self::ORDER, true) <=> array_search($b->package_slug, self::ORDER, true)) ?: $a->sort <=> $b->sort);
+        usort($out, static fn(Sponsor $a, Sponsor $b): int => array_search($a->package_slug, self::ORDER, true) <=> array_search($b->package_slug, self::ORDER, true) ?: $a->sort <=> $b->sort);
 
         return $out;
     }
@@ -109,7 +109,7 @@ final class SponsorShowcase
             $n = $t->updateAll([new QueryExpression($col . ' = ' . $col . ' + 1')], ['sponsor_id' => $sponsorId, 'day' => $day]);
             if ($n === 0) {
                 $e = $t->newEmptyEntity();
-                $e->set(['sponsor_id' => $sponsorId, 'day' => $day, 'impressions' => $col === 'impressions' ? 1 : 0, 'clicks' => $col === 'clicks' ? 1 : 0], ['guard' => false]);
+                $e->patch(['sponsor_id' => $sponsorId, 'day' => $day, 'impressions' => $col === 'impressions' ? 1 : 0, 'clicks' => $col === 'clicks' ? 1 : 0], ['guard' => false]);
                 $t->save($e);
             }
         } catch (Throwable) {

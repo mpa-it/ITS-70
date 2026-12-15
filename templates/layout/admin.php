@@ -25,9 +25,12 @@ if ($user) {
     if ($acara) {
         $groups['Acara'] = $acara;
     }
-    $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers'], ['/admin/identitas-logo', 'Identitas Logo', 'sparkle']];
+    $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers']];
     if ($mgr) {
-        $sp = [['/admin/sponsor', 'Calon Sponsor', 'handshake']];
+        $groups['Media & Konten'][] = ['/admin/identitas-logo', 'Identitas Logo', 'sparkle'];
+    }
+    if ($mgr) {
+        $sp = [['/admin/sponsor', 'Calon Sponsor', 'handshake'], ['/admin/etalase', 'Etalase Sponsor', 'sparkle']];
         if ($sa) {
             $sp[] = ['/admin/proposal', 'Proposal', 'file'];
         }
@@ -92,6 +95,7 @@ if ($user) {
       <summary><span class="visually-hidden">Menu akun</span><span class="adm-user__av" aria-hidden="true"><?= h($initials) ?></span><span class="adm-user__id"><b><?= h($user->name) ?></b><small><?= h($roleLabel[$user->role] ?? $user->role) ?></small></span><?= $this->Icon->i('chev-down') ?></summary>
       <div class="adm-user__menu">
         <p class="adm-user__mail"><?= h($user->email) ?></p>
+        <a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya &amp; 2FA</a>
         <a href="/" rel="noopener"><?= $this->Icon->i('external') ?>Lihat situs publik</a>
         <?= $this->Form->create(null, ['url' => '/admin/keluar', 'class' => 'adm-user__out']) ?>
         <button type="submit"><?= $this->Icon->i('logout') ?>Keluar</button>

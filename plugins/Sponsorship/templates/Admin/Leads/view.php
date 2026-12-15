@@ -5,6 +5,7 @@
  * @var array<string, string> $statuses
  * @var list<\Sponsorship\Model\Entity\SponsorPackage> $packages
  * @var \Cake\Datasource\EntityInterface|null $sponsor
+ * @var array<string, string> $bank
  */
 $this->assign('title', 'Detail calon sponsor');
 $pkg = null;
@@ -15,7 +16,7 @@ foreach ($packages as $p) {
 }
 $keys = array_keys($statuses);
 $curIdx = (int)array_search($lead->status, $keys, true);
-$wa = $lead->phone ? preg_replace('/\D+/', '', (string)$lead->phone) : '';
+$wa = $lead->phone ? (string)preg_replace('/\D+/', '', (string)$lead->phone) : '';
 if ($wa !== '' && str_starts_with($wa, '0')) {
     $wa = '62' . substr($wa, 1);
 }
@@ -69,10 +70,19 @@ if ($wa !== '' && str_starts_with($wa, '0')) {
         <input type="hidden" name="version" value="<?= (int)$lead->version ?>">
         <div class="field"><label for="f-status">Status</label><select id="f-status" name="status"><?php foreach ($statuses as $k => $label) :
             ?><option value="<?= h($k) ?>"<?= $k === $lead->status ? ' selected' : '' ?>><?= h($label) ?></option><?php
-                                                                         endforeach; ?></select></div>
+                                                                                                   endforeach; ?></select></div>
         <div class="field"><label for="f-notes">Catatan internal</label><textarea id="f-notes" name="admin_notes" rows="6" maxlength="5000" placeholder="Mis. sudah ditelepon 12/1, minta proposal versi bahasa Inggris."><?= h($lead->admin_notes ?? '') ?></textarea><span class="hint">Hanya terlihat panitia. Jangan menyimpan data sensitif (KTP, rekening pribadi).</span></div>
         <button class="btn" type="submit"><?= $this->Icon->i('check') ?>Simpan</button>
       <?= $this->Form->end() ?>
+    </div>
+    <div class="card"><div class="card__head"><h2>Rekening penerimaan</h2></div>
+      <?php if ($bank) :
+            ?><dl class="kv"><?php foreach ($bank as $k => $v) :
+    ?><dt><?= h($k) ?></dt><dd><?= h($v) ?></dd><?php
+            endforeach; ?></dl><?php
+      else :
+            ?><p class="muted">Belum diisi. Super Admin dapat mengisinya di <a href="/admin/pengaturan">Pengaturan</a>.</p><?php
+      endif; ?>
     </div>
     <div class="card"><div class="card__head"><h2>Pengingat</h2></div>
       <ul class="muted">

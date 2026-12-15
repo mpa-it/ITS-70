@@ -134,7 +134,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <?php if ($items === []) : ?>
   <div class="empty"><?= $this->Icon->i('layers') ?><p><strong>Belum ada konten<?= $hasFilter ? ' yang cocok dengan filter' : '' ?>.</strong><br><?= $canManage ? 'Tambahkan konten atau impor dari berkas ekspor.' : 'Hubungi admin untuk menambahkan konten.' ?></p></div>
     <?php else : ?>
-  <div class="tablewrap"><table>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table>
     <thead><tr><th>Tanggal</th><th>Judul &amp; topik</th><th>Pilar</th><th>Kanal</th><th>PIC</th><th>Status</th><th><span class="visually-hidden">Aksi</span></th></tr></thead>
     <tbody>
         <?php foreach ($items as $i) : ?>
