@@ -1,5 +1,6 @@
 <?php
 /** @var \App\View\AppView $this */
+use App\Service\Publikasi;
 use App\Site;
 
 $this->assign('title', Site::NAME . ' · ' . Site::TAGLINE . ' · 1957–2027');
@@ -128,6 +129,28 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
   </div></div>
 </section>
 
+<?php
+$pub = new Publikasi();
+$news = $pub->latestNews(3);
+$albums = $pub->albums(3);
+if ($news !== [] || $albums !== []) : ?>
+<section class="section" aria-labelledby="judul-kabar">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>Kabar &amp; dokumentasi</p><h2 class="display h-xl" id="judul-kabar" data-split>Kabar <em>terbaru</em></h2></div>
+      <p class="btn-row" data-reveal><?= $news ? '<a class="btn btn--outline" href="/berita">Semua berita</a>' : '' ?><?= $albums ? '<a class="btn btn--outline" href="/galeri">Galeri foto</a>' : '' ?></p></div>
+    <?php if ($news) :
+        ?><ul class="newsgrid"><?php foreach ($news as $p) :
+            ?><li><?= $this->element('news_card', ['p' => $p]) ?></li><?php
+                               endforeach; ?></ul><?php
+    endif; ?>
+    <?php if ($albums) :
+        ?><ul class="albumgrid albumgrid--home"><?php foreach ($albums as $x) :
+            ?><li><?= $this->element('album_card', $x) ?></li><?php
+                                                endforeach; ?></ul><?php
+    endif; ?>
+  </div>
+</section>
+<?php endif; ?>
 <?= $this->cell('Sponsorship.Showcase', ['home']) ?>
 
 <section class="section" id="kontak" aria-labelledby="judul-kontak">

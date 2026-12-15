@@ -3,12 +3,21 @@
  * Tata letak publik. Tanpa style/script inline (CSP ketat).
  * @var \App\View\AppView $this
  */
+use App\Service\Publikasi;
 use App\Site;
 
 $title = $this->fetch('title') ?: Site::NAME . ' · ' . Site::TAGLINE;
 $desc = $this->fetch('description') ?: 'Rangkaian peringatan 70 tahun Teknik Sipil ITS (1957 - 2027) menuju Puncak Civil Reunion, 20 November 2027 di Graha ITS, Surabaya.';
 $nav = (string)$this->fetch('nav');
-$items = [['/agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo', 'identitas'], ['/sponsorship', 'Sponsorship', 'sponsorship'], ['/panitia', 'Panitia', 'panitia'], ['/#kontak', 'Kontak', 'kontak']];
+$pub = new Publikasi();
+$items = [['/agenda', 'Agenda', 'agenda']];
+if ($pub->hasNews()) {
+    $items[] = ['/berita', 'Berita', 'berita'];
+}
+if ($pub->hasGallery()) {
+    $items[] = ['/galeri', 'Galeri', 'galeri'];
+}
+$items = array_merge($items, [['/identitas-logo', 'Identitas Logo', 'identitas'], ['/sponsorship', 'Sponsorship', 'sponsorship'], ['/panitia', 'Panitia', 'panitia'], ['/#kontak', 'Kontak', 'kontak']]);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -26,7 +35,7 @@ $items = [['/agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo',
 <meta property="og:title" content="<?= h($title) ?>">
 <meta property="og:description" content="<?= h($desc) ?>">
 <meta property="og:url" content="<?= h(Site::url() . $this->request->getPath()) ?>">
-<meta property="og:image" content="<?= h(Site::url()) ?>/media/hero-home-poster.jpg">
+<meta property="og:image" content="<?= h($this->fetch('ogImage') ?: Site::url() . '/media/hero-home-poster.jpg') ?>">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +88,7 @@ $items = [['/agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo',
         </div>
         <div><h2>Rangkaian 70th</h2><?= $this->cell('Agenda.FooterAgendas') ?></div>
         <div><h2>Tautan penting</h2><ul>
-          <li><a href="/agenda">Semua Agenda</a></li><li><a href="/identitas-logo">Identitas Logo</a></li><li><a href="/sponsorship">Sponsorship</a></li>
+          <li><a href="/agenda">Semua Agenda</a></li><?= $pub->hasNews() ? '<li><a href="/berita">Berita</a></li>' : '' ?><?= $pub->hasGallery() ? '<li><a href="/galeri">Galeri</a></li>' : '' ?><li><a href="/identitas-logo">Identitas Logo</a></li><li><a href="/sponsorship">Sponsorship</a></li>
           <li><a href="/panitia">Susunan Panitia</a></li><li><a href="/privasi">Kebijakan Privasi</a></li>
           <?php if ((new \App\Service\Settings())->flag('feature.verifikasi')) : ?><li><a href="/verifikasi">Verifikasi Sertifikat</a></li><?php endif; ?></ul></div>
         <div><h2>Narahubung</h2><ul>

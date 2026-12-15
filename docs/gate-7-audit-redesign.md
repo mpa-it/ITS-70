@@ -297,3 +297,28 @@ tampil & klik publik, tindak lanjut calon sponsor, email uji/kirim/kirim-ulang, 
 dengan kode cadangan.
 Catatan kejujuran: satu putaran uji axe admin sempat tidak sah (skrip gagal masuk setelah format kunci 2FA berubah dan menguji
 halaman 2FA); skrip diperbaiki dan seluruh pemeriksaan diulang dengan verifikasi URL akhir.
+
+## 12. Hasil Fase E (16 Desember 2026)
+
+- **Berita** (`/berita`, `/berita/{slug}`): berita utama besar + kartu, paginasi 9, artikel dengan sampul, waktu baca, agenda
+  terkait, bagikan via WhatsApp, kabar lainnya; `og:image` memakai sampul berita. Isi teks biasa (paragraf), selalu di-escape.
+- **Galeri** (`/galeri`, `/galeri/{slug}`): kartu album (sampul, jumlah foto, tanggal), grid foto bergaya masonry,
+  **lightbox** (`<dialog>`: tombol, panah keyboard, geser di layar sentuh, fokus kembali ke foto asal; tanpa JS membuka foto besar).
+- **Tersembunyi saat kosong**: menu, tautan footer, seksi beranda, seksi agenda, dan sitemap hanya muncul bila ada berita terbit /
+  album tayang berfoto; halaman `/berita` & `/galeri` mengembalikan 404 selama kosong.
+- **Beranda & agenda**: seksi "Kabar terbaru" (3 berita + album) dan "Kabar & foto {agenda}" bila ada isi terkait.
+- **Admin Berita**: tab status (Draf, Siap ditinjau, Terbit), pencarian, formulir per bagian, sampul, waktu terbit (bisa
+  dijadwalkan), agenda terkait, slug unik otomatis. **Medkom dapat menulis tetapi tidak menerbitkan** (otomatis "Siap ditinjau")
+  dan tidak dapat menyembunyikan.
+- **Admin Galeri**: kartu album, album baru, unggah hingga 20 foto sekaligus (maks. 300/album), keterangan & urutan per foto,
+  jadikan sampul, sembunyikan foto/album; album hanya dapat ditayangkan bila berisi foto (Super Admin/Admin).
+- **Foto aman**: isi berkas diperiksa (JPG/PNG/WebP), ≤ 8 MB, orientasi EXIF diterapkan lalu **digambar ulang** (maks. 1920 px +
+  gambar kecil 640 px) sehingga **metadata termasuk lokasi GPS terbuang**; folder `uploads/` diberi `.htaccess` penolak skrip.
+- Ditempatkan di namespace aplikasi (`App\`) agar tidak perlu mengubah `vendor/` (autoload Composer) di server.
+
+Migrasi aditif: `20261220000001_NewsAndGallery` (`news_posts`, `gallery_albums`, `gallery_photos`).
+
+Uji: PHPUnit 119 tes/684 asersi OK (baru: tersembunyi saat kosong, draf/terjadwal tidak tampil, escape isi, slug unik, Medkom
+tidak dapat menerbitkan/menyembunyikan, unggah palsu ditolak, album tanpa foto tidak tayang) · PHPStan 8 bersih · PHPCS 0 ·
+E2E publik 146/0 (39 tautan internal termasuk berita & galeri) · axe 0 pelanggaran: 6 halaman publik + 6 halaman admin baru ×
+2 lebar · alur nyata: 4 berita (3 bersampul), album 5 foto, tayang, menu muncul, lightbox & panah keyboard, sitemap.

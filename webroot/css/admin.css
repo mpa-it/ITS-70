@@ -394,3 +394,20 @@ fieldset.field legend { padding: 0; margin-bottom: .4rem; }
 .radio-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
 .fgrid .radio { margin: 0; }
 .tablewrap:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.admalbums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
+.admalbums a { display: grid; height: 100%; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; transition: box-shadow .2s, border-color .2s; }
+.admalbums a:hover { border-color: var(--blue-400); box-shadow: var(--shadow-1); }
+.admalbums__img { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--sky-50); color: var(--blue-400); overflow: hidden; }
+.admalbums__img img { width: 100%; height: 100%; object-fit: cover; }
+.admalbums__img .ico-svg { width: 36px; height: 36px; }
+.admalbums__body { display: grid; gap: .3rem; justify-items: start; padding: .8rem .9rem 1rem; }
+.admalbums__body strong { color: var(--navy-900); font: 700 .92rem/1.3 var(--font-brand); }
+.admalbums__body small { color: var(--ink-500); font-size: .78rem; }
+.admphotos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.admphotos li { position: relative; display: grid; gap: .5rem; padding: .5rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.admphotos img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.admphotos__cover { position: absolute; left: .9rem; top: .9rem; }
+.admphotos__form { display: grid; grid-template-columns: minmax(0, 1fr) 64px auto; gap: .35rem; margin: 0; }
+.admphotos__form input { min-width: 0; padding: .35rem .5rem; border: 1px solid #C3CEDD; border-radius: 6px; font: inherit; font-size: .8rem; }
+.admphotos__act { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin: 0; font-size: .8rem; }
+.admphotos__act form { margin: 0; }

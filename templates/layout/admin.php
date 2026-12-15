@@ -25,7 +25,7 @@ if ($user) {
     if ($acara) {
         $groups['Acara'] = $acara;
     }
-    $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers']];
+    $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers'], ['/admin/berita', 'Berita', 'file'], ['/admin/galeri', 'Galeri', 'eye']];
     if ($mgr) {
         $groups['Media & Konten'][] = ['/admin/identitas-logo', 'Identitas Logo', 'sparkle'];
     }

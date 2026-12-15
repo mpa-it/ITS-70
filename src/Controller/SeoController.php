@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Service\Publikasi;
 use App\Site;
 use Cake\Http\Response;
 
@@ -27,6 +28,19 @@ class SeoController extends AppController
         foreach ($agendas->find('published')->all() as $a) {
             /** @var \Agenda\Model\Entity\Agenda $a */
             $paths[] = '/agenda/' . $a->slug;
+        }
+        foreach ($this->fetchTable('NewsPosts')->find('public')->select(['slug'])->all() as $n) {
+            $paths[] = '/berita/' . (string)$n->get('slug');
+        }
+        $pub = new Publikasi();
+        if ($pub->hasNews()) {
+            $paths[] = '/berita';
+        }
+        foreach ($pub->albums() as $x) {
+            $paths[] = '/galeri/' . $x['album']->slug;
+        }
+        if ($pub->hasGallery()) {
+            $paths[] = '/galeri';
         }
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($paths as $p) {

@@ -10,6 +10,7 @@
  * @var \Agenda\Model\Entity\Agenda|null $next
  */
 use App\Service\IdDate;
+use App\Service\Publikasi;
 use App\Site;
 
 $this->assign('title', $agenda->title . ' · Agenda ' . sprintf('%02d', $agenda->seq) . ' · ' . Site::NAME);
@@ -103,6 +104,27 @@ endif; ?>
     </aside>
   </div>
 </section>
+<?php
+$pub = new Publikasi();
+$news = $pub->latestNews(3, $agenda->slug);
+$albums = $pub->albums(3, $agenda->slug);
+if ($news !== [] || $albums !== []) : ?>
+<section class="section section--ivory" aria-labelledby="judul-kabar-agenda">
+  <div class="wrap">
+    <h2 class="display h-lg" id="judul-kabar-agenda">Kabar &amp; foto <?= h(explode(' · ', $agenda->title)[0]) ?></h2>
+    <?php if ($news) :
+        ?><ul class="newsgrid"><?php foreach ($news as $p) :
+    ?><li><?= $this->element('news_card', ['p' => $p]) ?></li><?php
+        endforeach; ?></ul><?php
+    endif; ?>
+    <?php if ($albums) :
+        ?><ul class="albumgrid albumgrid--home"><?php foreach ($albums as $x) :
+    ?><li><?= $this->element('album_card', $x) ?></li><?php
+        endforeach; ?></ul><?php
+    endif; ?>
+  </div>
+</section>
+<?php endif; ?>
 <?= $this->cell('Sponsorship.Showcase', ['agenda', $agenda->slug]) ?>
 <section class="cta on-dark" aria-labelledby="judul-sponsor">
   <img class="cta__img" src="/photo/departemen.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.1">
