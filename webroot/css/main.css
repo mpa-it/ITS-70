@@ -790,3 +790,5 @@ html:not(.js) .site-header { background: #fff; }
 @media (max-width: 560px) { .pkg tbody th, .pkg thead th:first-child { min-width: 140px; font-size: .84rem; } .pkg th, .pkg td { padding: .7rem .6rem; } }
 .orgcard img { display: block; }
 .person__mono .ico-svg { width: 22px; height: 22px; }
+/* Revisi: tanpa cahaya biru di belakang logo 70 (permintaan panitia) */
+.hero__aurora { display: none; }
