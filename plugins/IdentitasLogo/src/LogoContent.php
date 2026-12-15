@@ -11,7 +11,19 @@ final class LogoContent
     public const MEANING = 'logo.meaning';
     public const WINNER_NAME = 'logo.winner_name';
     public const WINNER_CREDIT = 'logo.winner_credit';
-    public const MAX = [self::MEANING => 4000, self::WINNER_NAME => 120, self::WINNER_CREDIT => 300];
+    /** Makna per elemen visual (diisi panitia; kosong = hanya uraian bentuk yang tampil). */
+    public const ELEMENTS = [
+        'logo.el_seven' => 'Angka "7"',
+        'logo.el_zero' => 'Angka "0"',
+        'logo.el_span' => 'Lengkung "span"',
+        'logo.el_name' => 'Tulisan "TEKNIK SIPIL ITS"',
+        'logo.el_years' => 'Angka tahun "1957 - 2027"',
+        'logo.el_tagline' => 'Tema "SAMBUNG RASA SAMBANG KAMPUS"',
+    ];
+    public const MAX = [
+        self::MEANING => 4000, self::WINNER_NAME => 120, self::WINNER_CREDIT => 300,
+        'logo.el_seven' => 600, 'logo.el_zero' => 600, 'logo.el_span' => 600, 'logo.el_name' => 600, 'logo.el_years' => 600, 'logo.el_tagline' => 600,
+    ];
 
     public function __construct(private readonly Settings $settings = new Settings())
     {
@@ -22,6 +34,18 @@ final class LogoContent
         $v = trim((string)$this->settings->get(self::MEANING, ''));
 
         return $v === '' ? null : $v;
+    }
+
+    /** @return array<string, string|null> kunci elemen => makna (null bila belum diisi) */
+    public function elements(): array
+    {
+        $out = [];
+        foreach (array_keys(self::ELEMENTS) as $k) {
+            $v = trim((string)$this->settings->get($k, ''));
+            $out[$k] = $v === '' ? null : $v;
+        }
+
+        return $out;
     }
 
     /** @return array{name:string, credit:string}|null hanya bila bendera menyala DAN nama terisi */

@@ -18,7 +18,7 @@ final class AuditLabels
         'sponsor.viewed' => 'Membuka data calon sponsor', 'sponsor.status' => 'Mengubah status calon sponsor', 'sponsor.rejected' => 'Formulir sponsor ditolak (anti-spam)',
         'flag.changed' => 'Mengubah pengaturan fitur', 'setting.changed' => 'Mengubah data rekening/pengaturan',
         'user.activated' => 'Mengaktifkan kembali akun staf', 'user.2fa_reset' => 'Mereset 2FA akun staf', '2fa.backup_used' => 'Masuk dengan kode cadangan', '2fa.codes_regenerated' => 'Membuat kode cadangan baru',
-        'sponsor.exported' => 'Mengekspor data calon sponsor', 'etalase.created' => 'Menambah sponsor ke etalase', 'etalase.updated' => 'Mengubah sponsor di etalase', 'etalase.deleted' => 'Menyembunyikan sponsor dari etalase',
+        'sponsor.exported' => 'Mengekspor data calon sponsor', 'etalase.created' => 'Menambah sponsor ke etalase', 'etalase.updated' => 'Mengubah sponsor di etalase', 'etalase.deleted' => 'Menyembunyikan sponsor dari etalase', 'etalase.purged' => 'Menghapus permanen sponsor dari etalase', 'etalase.toggled' => 'Menayangkan/menyembunyikan sponsor',
         'email.test' => 'Mengirim email uji', 'email.campaign' => 'Mengirim email ke calon sponsor', 'user.created' => 'Menambah akun staf', 'user.updated' => 'Mengubah akun staf', 'user.deactivated' => 'Menonaktifkan akun staf',
     ];
 

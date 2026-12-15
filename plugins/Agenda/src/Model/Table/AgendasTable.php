@@ -29,6 +29,21 @@ class AgendasTable extends Table
             ->requirePresence('title', 'create')->notEmptyString('title')->maxLength('title', 160)
             ->requirePresence('short_title', 'create')->notEmptyString('short_title')->maxLength('short_title', 80)
             ->requirePresence('starts_on', 'create')->date('starts_on', ['ymd'], 'Tanggal tidak valid.')
+            ->allowEmptyDate('ends_on')->date('ends_on', ['ymd'], 'Tanggal selesai tidak valid.')
+            ->add('ends_on', 'afterStart', [
+                'rule' => static function ($value, array $context): bool {
+                    $start = $context['data']['starts_on'] ?? null;
+                    if ($start === null || $start === '') {
+                        return true;
+                    }
+
+                    return (string)(is_object($value) && method_exists($value, 'format') ? $value->format('Y-m-d') : $value)
+                        >= (string)(is_object($start) && method_exists($start, 'format') ? $start->format('Y-m-d') : $start);
+                },
+                'message' => 'Tanggal selesai tidak boleh sebelum tanggal mulai.',
+            ])
+            ->allowEmptyString('banner_alt')->maxLength('banner_alt', 200)
+            ->allowEmptyString('banner_focus')->inList('banner_focus', ['top', 'center', 'bottom'], 'Pilihan fokus tidak valid.')
             ->requirePresence('venue', 'create')->notEmptyString('venue')->maxLength('venue', 160)
             ->allowEmptyString('time_text')->maxLength('time_text', 80)
             ->allowEmptyString('note')->maxLength('note', 255)

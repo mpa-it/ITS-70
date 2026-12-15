@@ -9,38 +9,15 @@ $this->assign('nav', '');
 $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-poster.jpg" fetchpriority="low">');
 ?>
 <main id="isi">
-<section class="hero" aria-label="Pembuka">
-  <div class="hero__aurora" aria-hidden="true" data-parallax="-0.06"></div>
-  <div class="hero__grid-bg" aria-hidden="true"></div>
-  <p class="hero__year hero__year--a" aria-hidden="true" data-parallax="0.16">1957</p>
-  <p class="hero__year hero__year--b" aria-hidden="true" data-parallax="-0.12">2027</p>
-  <svg class="hero__span" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M-20 390C300 380 520 20 760 14S1240 330 1460 300"/></svg>
-  <div class="wrap hero__body">
-    <div class="hero__text">
-      <p class="eyebrow">Goes to 70th · Teknik Sipil ITS</p>
-      <h1 class="display" id="judul-hero" data-split><span>Sambung Rasa</span> <span><em>Sambang Kampus</em></span></h1>
-      <p class="lead hero__lead">Rangkaian <strong>Goes to 70th Teknik Sipil ITS</strong> menuju Puncak 70 Th Civil Reunion, <strong>20 November 2027</strong> di Graha ITS, Surabaya.</p>
-      <div class="btn-row"><a class="btn btn--primary" href="/agenda">Lihat Agenda 70th</a><a class="btn btn--outline" href="/sponsorship">Jadi Sponsor</a></div>
-      <div class="hero__cd">
-        <p class="hero__cd-label">Menuju Puncak 70th · Civil Reunion</p>
-        <div class="countdown countdown--hero" data-countdown="2027-11-20T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju Civil Reunion, 20 November 2027">
-          <div class="countdown__item"><span class="countdown__num" data-d><?= \App\Service\IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></span><span class="countdown__unit">Hari</span></div>
-          <div class="countdown__item"><span class="countdown__num" data-h>00</span><span class="countdown__unit">Jam</span></div>
-          <div class="countdown__item"><span class="countdown__num" data-m>00</span><span class="countdown__unit">Menit</span></div>
-          <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
-        </div>
-      </div>
-    </div>
+<section class="hero hero--calm" aria-labelledby="judul-hero">
+  <div class="wrap hero__stage">
+    <h1 class="hero__kicker" id="judul-hero">Goes to 70th <span>Teknik Sipil ITS</span><span class="visually-hidden"> · Sambung Rasa Sambang Kampus · 1957–2027</span></h1>
     <p class="hero__logo">
-      <span class="hero__logo-in">
-        <span class="hero__ring" aria-hidden="true"></span><span class="hero__ring hero__ring--2" aria-hidden="true"></span>
-        <img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="540" height="508" fetchpriority="high">
-      </span>
+      <span class="hero__logo-in"><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="540" height="508" fetchpriority="high"></span>
     </p>
+    <p class="hero__meta"><span>Puncak Civil Reunion</span><span><b>20 November 2027</b></span><span>Graha ITS, Surabaya</span></p>
+    <div class="btn-row hero__cta"><a class="btn btn--primary" href="/agenda">Lihat Agenda 70th</a><a class="btn btn--outline" href="/sponsorship">Jadi Sponsor</a></div>
   </div>
-  <div class="hero__foot"><div class="wrap">
-    <span>1957 — 2027</span><span>Tujuh puluh tahun</span><span class="scrollcue">Gulir ke bawah</span>
-  </div></div>
 </section>
 
 <section class="summit" aria-labelledby="judul-puncak">
@@ -51,6 +28,12 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
     <p class="eyebrow eyebrow--light">Puncak 70th · Civil Reunion</p>
     <h2 class="display summit__date" id="judul-puncak" data-split>20 November 2027</h2>
     <p class="summit__place">Graha ITS · Surabaya</p>
+    <div class="countdown countdown--summit" data-countdown="2027-11-20T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju Civil Reunion, 20 November 2027" data-reveal>
+      <div class="countdown__item"><span class="countdown__num" data-d><?= \App\Service\IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></span><span class="countdown__unit">Hari</span></div>
+      <div class="countdown__item"><span class="countdown__num" data-h>00</span><span class="countdown__unit">Jam</span></div>
+      <div class="countdown__item"><span class="countdown__num" data-m>00</span><span class="countdown__unit">Menit</span></div>
+      <div class="countdown__item"><span class="countdown__num" data-s>00</span><span class="countdown__unit">Detik</span></div>
+    </div>
     <p class="summit__text" data-reveal>Main event puncak peringatan 70 tahun Teknik Sipil ITS yang menutup seluruh rangkaian Goes to 70th.</p>
     <p class="btn-row" data-reveal><a class="btn btn--light" href="/agenda/reunion">Rincian Civil Reunion</a><a class="btn btn--ghost" href="/agenda/reunion/kalender.ics" download>Simpan ke kalender</a></p>
   </div>

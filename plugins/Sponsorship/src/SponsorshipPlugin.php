@@ -31,6 +31,7 @@ class SponsorshipPlugin extends BasePlugin
             $b->connect('/etalase/baru', $e + ['action' => 'add']);
             $b->connect('/etalase/{id}/ubah', $e + ['action' => 'edit'], ['id' => '\d+', 'pass' => ['id']]);
             $b->connect('/etalase/{id}/hapus', $e + ['action' => 'delete'], ['id' => '\d+', 'pass' => ['id']]);
+            $b->connect('/etalase/{id}/tayang', $e + ['action' => 'toggle'], ['id' => '\d+', 'pass' => ['id']]);
             $p = ['plugin' => 'Sponsorship', 'controller' => 'Proposal'];
             $b->connect('/proposal', $p + ['action' => 'index']);
             $b->connect('/proposal/unggah', $p + ['action' => 'upload']);

@@ -29,7 +29,7 @@ final class RequestPolicy implements RequestPolicyInterface
         'Agendas' => ['index' => self::PUBLIC, 'view' => self::PUBLIC, 'ics' => self::PUBLIC],
         'Sponsorship' => ['index' => self::PUBLIC, 'thanks' => self::PUBLIC, 'proposal' => self::PUBLIC],
         'Admin/Leads' => ['index' => [self::SA, self::AD], 'view' => [self::SA, self::AD], 'status' => [self::SA, self::AD], 'export' => [self::SA, self::AD]],
-        'Admin/Sponsors' => ['index' => [self::SA, self::AD], 'add' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
+        'Admin/Sponsors' => ['index' => [self::SA, self::AD], 'add' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD]],
         'Mitra' => ['go' => self::PUBLIC],
         'Admin/Proposal' => ['index' => [self::SA], 'upload' => [self::SA], 'download' => [self::SA]],
         'Admin/Outbox' => ['index' => [self::SA, self::AD], 'compose' => [self::SA, self::AD]],

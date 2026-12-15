@@ -322,3 +322,29 @@ Uji: PHPUnit 119 tes/684 asersi OK (baru: tersembunyi saat kosong, draf/terjadwa
 tidak dapat menerbitkan/menyembunyikan, unggah palsu ditolak, album tanpa foto tidak tayang) · PHPStan 8 bersih · PHPCS 0 ·
 E2E publik 146/0 (39 tautan internal termasuk berita & galeri) · axe 0 pelanggaran: 6 halaman publik + 6 halaman admin baru ×
 2 lebar · alur nyata: 4 berita (3 bersampul), album 5 foto, tayang, menu muncul, lightbox & panah keyboard, sitemap.
+
+## 13. Penyempurnaan pra-Fase F (15 Desember 2026)
+
+1. **Hero beranda** dibuat minimalis: logo 70 sebagai fokus tunggal di tengah, judul kecil "Goes to 70th Teknik Sipil ITS",
+   satu baris info puncak (Civil Reunion · 20 November 2027 · Graha ITS), dua tombol. Ornamen dihapus (angka 1957/2027 bergaris,
+   garis emas, kisi, cincin, baris kaki). Hitung mundur dipindah ke seksi "Puncak" tepat di bawahnya (fungsi tetap).
+2. **Etalase sponsor**: "Sembunyikan/Tayangkan" (tidak menghapus, `POST /admin/etalase/{id}/tayang`) dan **Hapus permanen**
+   (`/admin/etalase/{id}/hapus`: halaman konfirmasi, nama sponsor wajib diketik ulang, cek versi; menghapus baris sponsor,
+   statistik tayang/klik, dan berkas logo bila tidak dipakai sponsor lain; ringkasan tercatat di audit `etalase.purged`).
+   Hanya Super Admin/Admin. Halaman publik membaca DB langsung (tanpa cache), jadi langsung berubah.
+3. **Identitas Logo** didesain ulang: Filosofi · Anatomi (6 elemen bernomor pada logo) · Warna (proporsi diukur dari berkas
+   logo: Navy 61,5%, Biru 27,9%, Biru lengkung 10,3%, Biru muda 0,3%) · Tipografi · Panduan Boleh/Jangan visual · Co-brand ·
+   Unduhan. Makna resmi (umum & per elemen) hanya dari isian admin (6 kolom baru di `/admin/identitas-logo`); tanpa isian,
+   halaman hanya menampilkan uraian bentuk, bukan tafsir.
+4. **Banner agenda**: 8 gambar dari panitia menjadi banner bawaan (`webroot/photo/agenda/<slug>.webp`), dengan gradasi navy
+   agar teks terbaca, versi ponsel menampilkan foto di atas. Admin dapat mengunggah pengganti (JPG/PNG/WebP ≤ 8 MB, lebar
+   ≥ 1200 px, metadata dibuang), mengatur keterangan & fokus potongan, atau kembali ke bawaan. og:image ikut banner.
+5. **Riwayat & kemajuan agenda**: status tiga fase Akan Datang / Sedang Berlangsung / Selesai (+ penanda Berikutnya/Puncak),
+   kolom baru `ends_on` untuk agenda lebih dari sehari, filter "Sedang Berlangsung", bar kemajuan (ruas per agenda + batang
+   waktu menuju puncak) di beranda, /agenda, dan halaman rincian; ringkasan angka di admin. Semua dihitung dari tanggal WIB.
+
+Migrasi: `20261221000001_AgendaBannerAndRange` (aditif, idempoten). Wajib `schema_cache clear` setelahnya.
+
+Uji: PHPUnit 126 tes/780 asersi OK (7 tes baru) · PHPStan 8 bersih · PHPCS 0 · E2E 146/0 · axe 0 pelanggaran pada 9 halaman
+publik + 7 halaman admin × 2 lebar, tanpa luapan horizontal. Catatan: gambar Civil Run yang diterima hanya 642 px (tampak
+kurang tajam di layar lebar); sebaiknya unggah versi ≥ 1600 px lewat admin.

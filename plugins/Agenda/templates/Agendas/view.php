@@ -8,7 +8,10 @@
  * @var string $state
  * @var \Agenda\Model\Entity\Agenda|null $prev
  * @var \Agenda\Model\Entity\Agenda|null $next
+ * @var array{total:int, done:int, live:int, upcoming:int, percent:int, peak:?\Agenda\Model\Entity\Agenda, daysToPeak:?int, first:?\Cake\I18n\Date, timePercent:int} $progress
+ * @var int $position
  */
+use Agenda\Service\AgendaTimeline;
 use App\Service\IdDate;
 use App\Service\Publikasi;
 use App\Site;
@@ -20,28 +23,36 @@ $this->assign('bodyClass', 'head-dark');
 $wa = 'https://wa.me/' . Site::WA_NUMBER . '?text=' . rawurlencode('Halo Admin 70th Teknik Sipil ITS, saya ingin bertanya tentang ' . $agenda->title . '.');
 $time = trim((string)($agenda->time_text ?? ''));
 $done = $state === 'done';
+$live = $state === 'live';
+$bn = $agenda->banner();
+$this->assign('ogImage', Site::url() . $bn['og']);
+$dateText = IdDate::weekday($agenda->starts_on) . ', ' . IdDate::long($agenda->starts_on) . ($agenda->isMultiDay() ? ' – ' . IdDate::weekday($agenda->lastDay()) . ', ' . IdDate::long($agenda->lastDay()) : '');
+$badge = AgendaTimeline::BADGE[$state] ?? null;
 ?>
 <main id="isi">
-<section class="evhead" data-state="<?= h($state) ?>">
-  <div class="evhead__aurora" aria-hidden="true"></div>
+<section class="evhead evhead--banner" data-state="<?= h($state) ?>">
+  <img class="evhead__media evhead__media--<?= h($agenda->focus()) ?>" src="<?= h($bn['src']) ?>" srcset="<?= h($bn['small']) ?> 800w, <?= h($bn['src']) ?> 1920w" sizes="100vw" alt="<?= h($agenda->banner_alt ?: '') ?>" width="1920" height="1080" fetchpriority="high" decoding="async">
+  <div class="evhead__shade" aria-hidden="true"></div>
   <p class="evhead__seq" aria-hidden="true"><?= sprintf('%02d', $agenda->seq) ?></p>
   <div class="wrap evhead__grid">
     <div>
       <nav class="crumbs crumbs--light" aria-label="Jejak halaman"><a href="/">Beranda</a> / <a href="/agenda">Agenda</a> / <?= sprintf('%02d', $agenda->seq) ?></nav>
-      <p class="evhead__badge"><span class="evhead__ico"><?= $this->Icon->agenda($agenda->slug) ?></span>Agenda <?= sprintf('%02d', $agenda->seq) ?> dari <?= count($all) ?><span class="chip chip--<?= h($state) ?>"><?= h($labels[$state] ?? '') ?></span></p>
+      <p class="evhead__badge"><span class="evhead__ico"><?= $this->Icon->agenda($agenda->slug) ?></span>Agenda <?= sprintf('%02d', $agenda->seq) ?> dari <?= count($all) ?><span class="chip chip--<?= h($state) ?>"><?= $live ? '<span class="pulse" aria-hidden="true"></span>' : '' ?><?= h($labels[$state] ?? '') ?></span><?= $badge ? '<span class="chip chip--badge">' . h($badge) . '</span>' : '' ?></p>
       <h1 class="display evhead__title"><?= h($agenda->title) ?></h1>
 <?php if ($agenda->note) :
     ?>      <p class="evhead__lead"><?= h($agenda->note) ?></p>
 <?php endif; ?>
       <p class="btn-row">
-<?php if (!$done) :
+<?php if (!$done && !$live) :
     ?><a class="btn btn--light" href="/agenda/<?= h($agenda->slug) ?>/kalender.ics" download>Simpan ke kalender</a><?php
 endif; ?>
         <a class="btn btn--ghost" href="<?= h($wa) ?>" rel="noopener">Tanya panitia via WhatsApp</a></p>
     </div>
     <div class="evcard">
 <?php if ($done) : ?>
-      <p class="evcard__done"><?= $this->Icon->i('check') ?>Agenda ini telah terlaksana.</p>
+      <p class="evcard__done"><?= $this->Icon->i('check') ?>Agenda ini telah terlaksana. Kabar &amp; foto ada di bagian bawah halaman bila sudah diterbitkan panitia.</p>
+<?php elseif ($live) : ?>
+      <p class="evcard__live"><span class="pulse" aria-hidden="true"></span>Agenda ini sedang berlangsung<?= $agenda->isMultiDay() ? ' hingga ' . h(IdDate::long($agenda->lastDay())) : ' hari ini' ?>.</p>
 <?php else : ?>
       <p class="evcard__label">Menuju <?= h(explode(' · ', $agenda->title)[0]) ?></p>
       <div class="countdown countdown--card" data-countdown="<?= h($agenda->starts_on->format('Y-m-d')) ?>T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju <?= h($agenda->title) ?>">
@@ -52,15 +63,20 @@ endif; ?>
       </div>
 <?php endif; ?>
       <dl class="facts">
-        <div><dt><?= $this->Icon->i('calendar') ?>Tanggal</dt><dd><?= h(IdDate::weekday($agenda->starts_on)) ?>, <?= h(IdDate::long($agenda->starts_on)) ?></dd></div>
+        <div><dt><?= $this->Icon->i('calendar') ?>Tanggal</dt><dd><?= h($dateText) ?></dd></div>
         <div><dt><?= $this->Icon->i('clock') ?>Waktu</dt><dd><?= $time !== '' ? h($time) : 'Diumumkan panitia' ?></dd></div>
         <div><dt><?= $this->Icon->i('pin') ?>Lokasi</dt><dd><?= h($agenda->venue) ?></dd></div>
-        <div><dt><?= $this->Icon->i('ticket') ?>Pendaftaran</dt><dd><?= $done ? 'Ditutup' : 'Informasi &amp; pendaftaran segera dibuka' ?></dd></div>
+        <div><dt><?= $this->Icon->i('ticket') ?>Pendaftaran</dt><dd><?= $done || $live ? 'Ditutup' : 'Informasi &amp; pendaftaran segera dibuka' ?></dd></div>
       </dl>
     </div>
   </div>
 </section>
 
+<section class="section section--tight section--progress" aria-label="Posisi agenda dalam rangkaian">
+  <div class="wrap">
+    <?= $this->element('Agenda.progress', ['agendas' => $all, 'states' => $states, 'progress' => $progress, 'current' => (string)$agenda->id, 'uid' => 'rincian']) ?>
+  </div>
+</section>
 <section class="section section--tight">
   <div class="wrap layout">
     <article class="prose">

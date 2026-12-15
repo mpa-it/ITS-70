@@ -9,6 +9,8 @@
  * @var array<string, string> $filters
  * @var array<string, int> $counts
  * @var \Agenda\Model\Entity\Agenda|null $nextAgenda
+ * @var list<\Agenda\Model\Entity\Agenda> $all
+ * @var array{total:int, done:int, live:int, upcoming:int, percent:int, peak:?\Agenda\Model\Entity\Agenda, daysToPeak:?int, first:?\Cake\I18n\Date, timePercent:int} $progress
  */
 use App\Service\IdDate;
 use App\Site;
@@ -31,20 +33,26 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
       <p class="lead">Delapan agenda sepanjang Februari–November 2027, satu perjalanan menuju Puncak Civil Reunion di Graha ITS. Pilih agenda untuk melihat rincian dan menyimpannya ke kalender.</p>
       <dl class="figures">
         <div><dt>Agenda</dt><dd class="num"><?= (int)$counts['semua'] ?></dd></div>
-        <div><dt>Mendatang</dt><dd class="num"><?= (int)$counts['mendatang'] ?></dd></div>
+        <div><dt>Akan Datang</dt><dd class="num"><?= (int)$counts['mendatang'] ?></dd></div>
+        <div><dt>Berlangsung</dt><dd class="num"><?= (int)$counts['berlangsung'] ?></dd></div>
         <div><dt>Selesai</dt><dd class="num"><?= (int)$counts['selesai'] ?></dd></div>
       </dl>
     </div>
-<?php if ($nextAgenda) : ?>
+<?php if ($nextAgenda) :
+    $isLive = $states[$nextAgenda->id] === 'live';
+    $nb = $nextAgenda->banner(); ?>
     <aside class="nextcard" aria-labelledby="judul-berikutnya">
-      <p class="nextcard__eyebrow"><?= $this->Icon->agenda($nextAgenda->slug) ?><span id="judul-berikutnya">Agenda berikutnya</span></p>
+      <img class="nextcard__img nextcard__img--<?= h($nextAgenda->focus()) ?>" src="<?= h($nb['small']) ?>" alt="" width="800" height="450" decoding="async">
+      <p class="nextcard__eyebrow"><?= $this->Icon->agenda($nextAgenda->slug) ?><span id="judul-berikutnya"><?= $isLive ? 'Sedang berlangsung' : 'Agenda berikutnya' ?></span></p>
       <p class="nextcard__title"><?= h($nextAgenda->title) ?></p>
       <p class="nextcard__meta"><?= $this->Icon->i('calendar') ?><?= h(IdDate::weekday($nextAgenda->starts_on)) ?>, <?= h(IdDate::long($nextAgenda->starts_on)) ?></p>
       <p class="nextcard__meta"><?= $this->Icon->i('pin') ?><?= h($nextAgenda->venue) ?></p>
+    <?php if (!$isLive) : ?>
       <div class="cdmini" data-countdown="<?= h($nextAgenda->starts_on->format('Y-m-d')) ?>T00:00:00+07:00" role="timer" aria-label="Hitung mundur menuju <?= h($nextAgenda->title) ?>">
         <span><b data-d><?= IdDate::daysUntil($nextAgenda->starts_on) ?></b>hari</span><span><b data-h>00</b>jam</span><span><b data-m>00</b>menit</span><span><b data-s>00</b>detik</span>
       </div>
-      <p class="btn-row"><a class="btn btn--light" href="/agenda/<?= h($nextAgenda->slug) ?>">Lihat rincian</a><a class="btn btn--ghost" href="/agenda/<?= h($nextAgenda->slug) ?>/kalender.ics" download>Simpan ke kalender</a></p>
+    <?php endif; ?>
+      <p class="btn-row"><a class="btn btn--light" href="/agenda/<?= h($nextAgenda->slug) ?>">Lihat rincian</a><?= $isLive ? '' : '<a class="btn btn--ghost" href="/agenda/' . h($nextAgenda->slug) . '/kalender.ics" download>Simpan ke kalender</a>' ?></p>
     </aside>
 <?php endif; ?>
   </div>
@@ -52,8 +60,9 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
 
 <section class="section section--ivory section--flush" aria-labelledby="judul-daftar">
   <div class="wrap">
+    <?= $this->element('Agenda.progress', ['agendas' => $all, 'states' => $states, 'progress' => $progress, 'uid' => 'agenda']) ?>
     <div class="listhead">
-      <h2 class="display h-lg" id="judul-daftar">Jadwal agenda</h2>
+      <h2 class="display h-lg" id="judul-daftar"><?= $filter === 'selesai' ? 'Riwayat agenda' : 'Jadwal &amp; riwayat agenda' ?></h2>
       <nav class="tabs" aria-label="Saring agenda">
 <?php foreach ($filters as $key => $text) :
     $href = $key !== 'semua' ? '/agenda?tampil=' . $key : '/agenda';
@@ -63,7 +72,7 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
       </nav>
     </div>
 <?php if ($agendas === []) : ?>
-    <div class="empty"><?= $this->Icon->i('calendar') ?><p><strong>Belum ada agenda pada pilihan ini.</strong><br>Lihat <a href="/agenda">seluruh agenda</a>.</p></div>
+    <div class="empty"><?= $this->Icon->i('calendar') ?><p><strong><?= $filter === 'selesai' ? 'Belum ada agenda yang selesai.' : ($filter === 'berlangsung' ? 'Tidak ada agenda yang sedang berlangsung hari ini.' : 'Belum ada agenda pada pilihan ini.') ?></strong><br>Riwayat terisi otomatis setelah tanggal agenda lewat. Lihat <a href="/agenda">seluruh agenda</a>.</p></div>
 <?php else : ?>
     <div class="tl-months">
     <?php foreach ($groups as $ym => $items) :
@@ -72,7 +81,7 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
         <h3 class="tl-month__head" id="bln-<?= h((string)$ym) ?>"><span><?= h($months[(int)$mm]) ?></span> <?= h($yy) ?></h3>
         <ol class="tl tl--page">
         <?php foreach ($items as $a) : ?>
-            <?= $this->element('Agenda.agenda_item', ['a' => $a, 'state' => $states[$a->id], 'label' => $labels[$states[$a->id]], 'ics' => true, 'hl' => 'h4']) ?>
+            <?= $this->element('Agenda.agenda_item', ['a' => $a, 'state' => $states[$a->id], 'label' => $labels[$states[$a->id]], 'ics' => true, 'hl' => 'h4', 'thumb' => true]) ?>
         <?php endforeach; ?>
         </ol>
       </section>

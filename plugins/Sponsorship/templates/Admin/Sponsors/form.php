@@ -15,6 +15,7 @@ $logoErr = $s->getError('logo');
 <header class="ph">
   <div><p class="ph__crumb"><a href="/admin/etalase">Etalase Sponsor</a></p><h1><?= $isNew ? 'Tambah sponsor' : h($s->name) ?></h1>
   <p class="ph__sub">Penempatan otomatis mengikuti paket. Logo diproses ulang menjadi PNG (maks. 800×400) agar aman dan ringan.</p></div>
+  <?= !$isNew ? '<div class="ph__actions"><a class="btn btn--ghost" href="/admin/etalase/' . (int)$s->id . '/hapus">' . $this->Icon->i('trash') . 'Hapus permanen</a></div>' : '' ?>
 </header>
 <div class="card">
 <?= $this->Form->create($s, ['url' => $isNew ? '/admin/etalase/baru' : '/admin/etalase/' . (int)$s->id . '/ubah', 'type' => 'file']) ?>

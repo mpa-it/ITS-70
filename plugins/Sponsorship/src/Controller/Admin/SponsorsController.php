@@ -5,7 +5,6 @@ namespace Sponsorship\Controller\Admin;
 
 use App\Controller\Admin\AppController;
 use App\Service\AuditLogger;
-use App\Service\Clock;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Response;
 use LogicException;
@@ -58,16 +57,76 @@ class SponsorsController extends AppController
         return $this->save($this->sponsors()->getLive((int)$id), false);
     }
 
+    /**
+     * Hapus permanen. GET = halaman konfirmasi (ringkasan + ketik nama sponsor); POST = eksekusi.
+     * Baris sponsor, statistik tayang/klik, dan berkas logonya dihapus; jejak tetap ada di log audit.
+     * Bagian sponsor di halaman publik dibaca langsung dari basis data, jadi langsung hilang tanpa cache.
+     */
     public function delete(string $id): ?Response
+    {
+        $t = $this->sponsors();
+        $s = $t->getLive((int)$id);
+        $stats = (new SponsorShowcase())->stats(3650)[$s->id] ?? ['impressions' => 0, 'clicks' => 0];
+        if ($this->request->is('post')) {
+            $typed = trim((string)$this->request->getData('konfirmasi'));
+            if (mb_strtolower($typed) !== mb_strtolower(trim($s->name))) {
+                $this->Flash->error('Nama yang diketik tidak sama dengan nama sponsor. Sponsor tidak dihapus.');
+
+                return $this->redirect('/admin/etalase/' . $s->id . '/hapus');
+            }
+            if ((int)$this->request->getData('version') !== $s->version) {
+                $this->Flash->error('Data sponsor baru saja diubah pengguna lain. Periksa lagi sebelum menghapus.');
+
+                return $this->redirect('/admin/etalase/' . $s->id . '/hapus');
+            }
+            $logo = $s->logo_file;
+            $snapshot = ['nama' => $s->name, 'paket' => $s->package_slug, 'tayang' => (bool)$s->published, 'tayangan' => $stats['impressions'], 'klik' => $stats['clicks']];
+            $t->getConnection()->transactional(function () use ($t, $s): void {
+                $this->fetchTable('Sponsorship.SponsorStats')->deleteAll(['sponsor_id' => $s->id]);
+                $t->deleteOrFail($s);
+            });
+            if ($logo && $t->find()->where(['logo_file' => $logo])->count() === 0 && preg_match('/^[A-Za-z0-9_-]+\.png$/', $logo)) {
+                @unlink(LogoProcessor::dir() . DIRECTORY_SEPARATOR . $logo);
+            }
+            (new AuditLogger())->log('etalase.purged', $this->currentUser()->id, 'Sponsors', $s->id, $snapshot, $this->request->clientIp());
+            $this->Flash->success('Sponsor "' . $s->name . '" dihapus permanen dan tidak lagi tampil di situs.');
+
+            return $this->redirect('/admin/etalase');
+        }
+        $this->set(['s' => $s, 'stat' => $stats, 'packages' => $this->packageNames(), 'agendas' => $this->agendaNames()]);
+
+        return null;
+    }
+
+    /** Tayangkan / sembunyikan dari situs tanpa menghapus (POST). */
+    public function toggle(string $id): ?Response
     {
         $this->request->allowMethod(['post']);
         $t = $this->sponsors();
         $s = $t->getLive((int)$id);
-        $s->set('deleted', Clock::now());
-        $s->set('published', false);
-        $t->saveOrFail($s);
-        (new AuditLogger())->log('etalase.deleted', $this->currentUser()->id, 'Sponsors', $s->id, [], $this->request->clientIp());
-        $this->Flash->success('Sponsor "' . $s->name . '" disembunyikan dari situs.');
+        if ((int)$this->request->getData('version') !== $s->version) {
+            $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
+
+            return $this->redirect('/admin/etalase');
+        }
+        $on = !$s->published;
+        if ($on && empty($s->logo_file) && $s->package_slug !== 'kawan') {
+            $this->Flash->error('Unggah logo "' . $s->name . '" sebelum menayangkannya.');
+
+            return $this->redirect('/admin/etalase/' . $s->id . '/ubah');
+        }
+        $s->set('published', $on);
+        try {
+            if ($t->save($s)) {
+                (new AuditLogger())->log('etalase.toggled', $this->currentUser()->id, 'Sponsors', $s->id, ['tayang' => $on], $this->request->clientIp());
+                $this->Flash->success('Sponsor "' . $s->name . '" ' . ($on ? 'kini tayang di situs.' : 'disembunyikan dari situs (tetap tersimpan di etalase).'));
+
+                return $this->redirect('/admin/etalase');
+            }
+        } catch (RecordNotFoundException) {
+            // versi berubah di antara pemeriksaan dan penyimpanan (beforeSave)
+        }
+        $this->Flash->error('Sponsor tidak dapat diubah. Muat ulang halaman lalu coba lagi.');
 
         return $this->redirect('/admin/etalase');
     }

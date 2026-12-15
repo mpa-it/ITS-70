@@ -17,7 +17,7 @@ class AgendasController extends AppController
     use AgendaTablesTrait;
 
     /** Filter tampilan daftar agenda (nilai query ?tampil=). */
-    public const FILTERS = ['semua' => 'Semua', 'mendatang' => 'Mendatang', 'selesai' => 'Selesai'];
+    public const FILTERS = ['semua' => 'Semua', 'mendatang' => 'Akan Datang', 'berlangsung' => 'Sedang Berlangsung', 'selesai' => 'Selesai'];
 
     public function index(): void
     {
@@ -27,19 +27,18 @@ class AgendasController extends AppController
         if (!isset(self::FILTERS[$filter])) {
             $filter = 'semua';
         }
-        $done = array_values(array_filter($all, fn($a) => $states[$a->id] === 'done'));
-        $upcoming = array_values(array_filter($all, fn($a) => $states[$a->id] !== 'done'));
-        $list = match ($filter) {
-            'mendatang' => $upcoming,
-            'selesai' => $done,
-            default => $all,
-        };
+        $byPhase = ['mendatang' => [], 'berlangsung' => [], 'selesai' => []];
+        foreach ($all as $a) {
+            $byPhase[AgendaTimeline::PHASE[$states[$a->id]]][] = $a;
+        }
+        $list = $filter === 'semua' ? $all : $byPhase[$filter];
         $this->viewBuilder()->setLayout('public');
         $this->set([
-            'agendas' => $list, 'states' => $states, 'labels' => AgendaTimeline::LABEL,
+            'agendas' => $list, 'all' => $all, 'states' => $states, 'labels' => AgendaTimeline::LABEL,
             'filter' => $filter, 'filters' => self::FILTERS,
-            'counts' => ['semua' => count($all), 'mendatang' => count($upcoming), 'selesai' => count($done)],
-            'nextAgenda' => $upcoming[0] ?? null,
+            'counts' => ['semua' => count($all)] + array_map('count', $byPhase),
+            'nextAgenda' => $byPhase['berlangsung'][0] ?? $byPhase['mendatang'][0] ?? null,
+            'progress' => AgendaTimeline::progress($all, $states, $this->today()),
         ]);
     }
 
@@ -63,6 +62,7 @@ class AgendasController extends AppController
         $this->set([
             'agenda' => $agenda, 'all' => $all, 'states' => $states, 'labels' => AgendaTimeline::LABEL,
             'state' => $states[$agenda->id] ?? 'soon',
+            'progress' => AgendaTimeline::progress($all, $states, $this->today()), 'position' => $idx + 1,
             'prev' => $all[$idx - 1] ?? null, 'next' => $all[$idx + 1] ?? null,
         ]);
     }

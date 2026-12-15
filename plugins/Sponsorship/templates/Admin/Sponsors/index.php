@@ -13,7 +13,7 @@ $clk = array_sum(array_map(static fn(array $x): int => $x['clicks'], $stats));
 ?>
 <header class="ph">
   <div><p class="ph__crumb"><a href="/admin/sponsor">Sponsorship</a></p><h1>Etalase Sponsor</h1>
-  <p class="ph__sub">Sponsor yang sudah sepakat. Diamond &amp; Platinum tampil di beranda dan semua halaman agenda; paket lain di beranda dan agenda yang dipilih, sesuai tabel benefit. Tayangan &amp; klik = 30 hari terakhir, dihitung tanpa data pengunjung.</p></div>
+  <p class="ph__sub">Sponsor yang sudah sepakat. Diamond &amp; Platinum tampil di beranda dan semua halaman agenda; paket lain di beranda dan agenda yang dipilih, sesuai tabel benefit. Tayangan &amp; klik = 30 hari terakhir, dihitung tanpa data pengunjung. <strong>Sembunyikan</strong> = turun dari situs tetapi tetap tersimpan; <strong>Hapus</strong> = dihapus permanen setelah konfirmasi.</p></div>
   <div class="ph__actions"><a class="btn btn--gold" href="/admin/etalase/baru"><?= $this->Icon->i('plus') ?>Tambah sponsor</a></div>
 </header>
 <div class="stats">
@@ -40,8 +40,9 @@ $clk = array_sum(array_map(static fn(array $x): int => $x['clicks'], $stats));
         <td class="num-cell"><?= number_format($st['impressions'], 0, ',', '.') ?></td>
         <td class="num-cell"><?= number_format($st['clicks'], 0, ',', '.') ?></td>
         <td><?= $s->published ? '<span class="st st--published">Tayang</span>' : '<span class="st st--todo">Belum tayang</span>' ?></td>
-        <td class="rowact"><a href="/admin/etalase/<?= (int)$s->id ?>/ubah">Ubah</a>
-          <?= $this->Form->create(null, ['url' => '/admin/etalase/' . (int)$s->id . '/hapus', 'data-confirm' => 'Sembunyikan "' . $s->name . '" dari situs dan etalase?']) ?><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?></td>
+        <td class="rowact"><a class="btn btn--ghost btn--sm" href="/admin/etalase/<?= (int)$s->id ?>/ubah">Ubah</a>
+          <?= $this->Form->create(null, ['url' => '/admin/etalase/' . (int)$s->id . '/tayang']) ?><input type="hidden" name="version" value="<?= (int)$s->version ?>"><button class="linkbtn" type="submit"><?= $s->published ? 'Sembunyikan' : 'Tayangkan' ?><span class="visually-hidden"> <?= h($s->name) ?></span></button><?= $this->Form->end() ?>
+          <a class="linkbtn linkbtn--danger" href="/admin/etalase/<?= (int)$s->id ?>/hapus"><?= $this->Icon->i('trash') ?>Hapus<span class="visually-hidden"> <?= h($s->name) ?></span></a></td>
       </tr>
     <?php endforeach; ?>
     </tbody>
