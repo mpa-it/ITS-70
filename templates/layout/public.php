@@ -1,7 +1,7 @@
 <?php
 /**
  * Tata letak publik. Tanpa style/script inline (CSP ketat).
- * @var \Cake\View\View $this
+ * @var \App\View\AppView $this
  */
 use App\Site;
 
@@ -93,5 +93,6 @@ $items = [['/agenda', 'Agenda', 'agenda'], ['/identitas-logo', 'Identitas Logo',
     </div>
   </div>
 </footer>
+<aside class="wafab-wrap" aria-label="Bantuan cepat"><a class="wafab" href="https://wa.me/<?= h(Site::WA_NUMBER) ?>?text=<?= rawurlencode('Halo Admin 70th Teknik Sipil ITS, saya ingin bertanya.') ?>" rel="noopener"><?= $this->Icon->i('chat') ?><span>Tanya panitia</span><span class="visually-hidden"> via WhatsApp <?= h(Site::WA_DISPLAY) ?></span></a></aside>
 </body>
 </html>

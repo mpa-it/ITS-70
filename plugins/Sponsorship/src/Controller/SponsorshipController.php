@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Sponsorship\Controller;
 
+use Agenda\Model\Entity\Agenda;
 use App\Controller\AppController;
 use App\Service\AuditLogger;
 use App\Service\IdempotencyGuard;
@@ -38,7 +39,7 @@ class SponsorshipController extends AppController
                 $old = $data;
             } else {
                 $res = (new LeadService())->submit(
-                    array_intersect_key($data, array_flip(['name', 'company', 'email', 'phone', 'package_pref', 'message'])),
+                    array_intersect_key($data, array_flip(['name', 'company', 'job_title', 'email', 'phone', 'package_pref', 'message'])),
                     (string)($data['idem'] ?? ''),
                     $ip,
                     (string)($data['consent'] ?? '') === '1',
@@ -52,12 +53,25 @@ class SponsorshipController extends AppController
             }
         }
         $this->set([
-            'packages' => $this->packages(), 'rows' => $this->benefitRows(),
+            'packages' => $this->packages(), 'rows' => $this->benefitRows(), 'agendas' => $this->agendaList(),
             'idem' => (new IdempotencyGuard())->issue(), 'timeToken' => $guard->issueTimeToken(),
             'errors' => $errors, 'old' => $old,
         ]);
 
         return null;
+    }
+
+    /** @return list<\Agenda\Model\Entity\Agenda> */
+    private function agendaList(): array
+    {
+        $out = [];
+        foreach ($this->fetchTable('Agenda.Agendas')->find('published')->all() as $a) {
+            if ($a instanceof Agenda) {
+                $out[] = $a;
+            }
+        }
+
+        return $out;
     }
 
     public function thanks(): void

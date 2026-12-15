@@ -1,13 +1,13 @@
 <?php
 /**
- * @var \Cake\View\View $this
+ * @var \App\View\AppView $this
  * @var string|null $meaning
  * @var array{name:string, credit:string}|null $winner
  * @var bool $rules
  */
 use App\Site;
 
-$this->assign('title', 'Identitas Logo · ' . \App\Site::NAME);
+$this->assign('title', 'Identitas Logo · ' . Site::NAME);
 $this->assign('description', 'Logo 70 Tahun Teknik Sipil ITS "The Connecting Span": varian, unduhan SVG/PNG, dan panduan pemakaian.');
 $this->assign('nav', 'logo');
 $v = [
@@ -59,7 +59,25 @@ $v = [
     </div>
   </div>
 </section>
-<section class="section">
+<section class="section" aria-labelledby="judul-palet">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>Warna &amp; huruf</p><h2 class="display h-xl" id="judul-palet" data-split>Palet dari logo</h2></div><p class="lead" data-reveal>Warna diukur langsung dari berkas logo "The Connecting Span"; emas dipakai sebagai aksen tipis di materi acara.</p></div>
+    <ul class="palette">
+      <li><span class="swatch swatch--navy" aria-hidden="true"></span><b>Navy</b><code>#013880</code><small>Angka "7", teks logo</small></li>
+      <li><span class="swatch swatch--blue" aria-hidden="true"></span><b>Biru</b><code>#0458A9</code><small>Cincin "0"</small></li>
+      <li><span class="swatch swatch--span" aria-hidden="true"></span><b>Biru lengkung</b><code>#3496E4</code><small>Garis "span"</small></li>
+      <li><span class="swatch swatch--sky" aria-hidden="true"></span><b>Biru muda</b><code>#49AFF7</code><small>Sorot gradasi</small></li>
+      <li><span class="swatch swatch--gold" aria-hidden="true"></span><b>Emas</b><code>#C9A24F</code><small>Aksen situs &amp; materi acara</small></li>
+      <li><span class="swatch swatch--ivory" aria-hidden="true"></span><b>Gading</b><code>#FAF6EC</code><small>Latar terang</small></li>
+    </ul>
+    <div class="typeset">
+      <div><p class="typeset__sample typeset__sample--brand">Aa</p><b>Montserrat</b><small>Judul &amp; teks logo · padanan huruf logo 70th</small></div>
+      <div><p class="typeset__sample typeset__sample--body">Aa</p><b>Inter</b><small>Teks isi &amp; antarmuka</small></div>
+      <div><p class="typeset__sample typeset__sample--accent">1957</p><b>Cinzel</b><small>Aksen angka (minimal)</small></div>
+    </div>
+  </div>
+</section>
+<section class="section section--ivory">
   <div class="wrap">
     <div class="shead"><div><p class="eyebrow" data-reveal>Aturan pemakaian</p><h2 class="display h-xl" data-split>Batasan pemakaian</h2></div></div>
     <div class="rules">

@@ -35,7 +35,7 @@ class PanitiaTest extends AppTestCase
     {
         $this->get('/panitia');
         $this->assertResponseOk();
-        foreach (['Penanggung Jawab', 'Bendahara', 'Prof. Data Iranata, S.T., M.T., Ph.D.', 'Dr.Eng. Aniendhita Rizki Amalia, S.T., M.T.', '(S-39)'] as $s) {
+        foreach (['Penanggung Jawab', 'Bendahara', 'Prof. Data Iranata, S.T., M.T., Ph.D.', 'Dr.Eng. Aniendhita Rizki Amalia, S.T., M.T.', 'Angkatan S-39'] as $s) {
             $this->assertResponseContains($s);
         }
         $this->assertResponseContains('Hanif Setyo Nugroho');

@@ -5,6 +5,7 @@ const fs = require('fs');
 const BASE = process.env.BASE || 'http://127.0.0.1:8081';
 const AXE = process.env.AXE && fs.existsSync(process.env.AXE) ? fs.readFileSync(process.env.AXE, 'utf8') : null;
 const PAGES = ['/', '/agenda', '/agenda?tampil=selesai', '/agenda/civilrun', '/agenda/reunion', '/sponsorship', '/panitia', '/identitas-logo', '/privasi', '/admin/masuk'];
+const NOT_FOUND = '/halaman-tidak-ada';
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log((ok ? 'PASS' : 'FAIL') + '  ' + name + (detail && !ok ? '  -> ' + detail : '')); };
 
@@ -62,6 +63,12 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   check('sitemap.xml valid', /<urlset/.test(await (await api.get(BASE + '/sitemap.xml')).text()));
   await ctx.close();
 
+  // Halaman 404 bergaya situs: status 404, satu h1, tautan pulang, axe bersih
+  const nf = await (await browser.newContext({ bypassCSP: !!AXE })).newPage();
+  const nfr = await nf.goto(BASE + NOT_FOUND);
+  check('404 berstatus 404 dan bergaya situs', nfr.status() === 404 && (await nf.locator('h1').count()) === 1 && (await nf.locator('a[href="/"]').count()) > 0);
+  if (AXE) { await nf.addScriptTag({ content: AXE }); const v = (await nf.evaluate(() => axe.run())).violations; check('404 axe tanpa pelanggaran', v.length === 0, v.map((x) => x.id).join(', ')); }
+
   // Login staf: kredensial salah -> pesan generik
   const pg = await (await browser.newContext()).newPage();
   await pg.goto(BASE + '/admin/masuk'); await pg.fill('input[name=email]', 'tidak-ada@example.test'); await pg.fill('input[name=password]', 'salah-salah-salah');
@@ -72,7 +79,7 @@ const check = (name, ok, detail = '') => { results.push({ name, ok }); console.l
   // Formulir sponsor, kirim dua kali (idempoten)
   const sp = await (await browser.newContext()).newPage();
   await sp.goto(BASE + '/sponsorship');
-  await sp.fill('#f-name', 'Budi E2E'); await sp.fill('#f-company', 'PT E2E'); await sp.fill('#f-email', 'e2e@example.test');
+  await sp.fill('#f-name', 'Budi E2E'); await sp.fill('#f-company', 'PT E2E'); await sp.fill('#f-job', 'Manajer E2E'); await sp.fill('#f-email', 'e2e@example.test');
   await sp.selectOption('#f-pkg', 'gold'); await sp.check('#f-prop'); await sp.check('#f-consent'); await sp.waitForTimeout(3500);
   await Promise.all([sp.waitForURL('**/sponsorship/terima-kasih'), sp.click('button[type=submit].btn--primary')]);
   check('formulir sponsor -> terima kasih', /terima-kasih/.test(sp.url()));

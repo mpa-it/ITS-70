@@ -207,3 +207,24 @@ Dikerjakan:
 Uji: PHPUnit 102 tes/538 asersi OK · PHPStan level 8 bersih · PHPCS 0 pelanggaran · composer audit bersih ·
 E2E 144 pemeriksaan 0 gagal (desktop 1440 & mobile 390, axe, tanpa error konsol/CSP, tanpa scroll horizontal).
 Belum diuji: lebar tablet 834 px secara otomatis, Safari/Firefox, Lighthouse.
+
+## 9. Hasil Fase B (16 Desember 2026)
+
+- **Sponsorship**: kepala navy dengan angka ringkas; 4 alasan berikon; deretan 8 agenda yang dapat disponsori; **tingkatan
+  paket bertingkat** (Diamond Rp 300 jt → Kawan 70th Rp 5 jt); **tabel benefit lengkap 18 baris / 3 kelompok disalin persis
+  dari DOM situs lama** (satu penyesuaian: "seluruh 10 agenda" → "seluruh 8 agenda"), kolom benefit lengket saat digeser,
+  tanda ✓/– terbaca pembaca layar; komitmen UU PDP; alur 3 langkah; formulir 2 kolom dengan **kolom Jabatan** (ada di formulir
+  lama; migrasi aditif `20261217000003_AddLeadJobTitle`, juga tampil di admin & e-mail notifikasi).
+  "Sponsor yang telah bergabung" ditunda ke Fase D (butuh modul etalase sponsor di admin agar tidak tampil kosong).
+- **Panitia**: bagan bertingkat Pelindung → Penanggung Jawab → Ketua → Wakil → Sekretaris | Bendahara, monogram, kode angkatan.
+- **Identitas Logo**: seksi palet warna (nilai dari token yang diukur dari logo) dan tipografi.
+- **Privasi**: ringkasan 3 poin + daftar isi lengket.
+- **404/500**: tata letak mandiri bergaya situs (tanpa akses DB), tautan pemulihan.
+- **Tombol "Tanya panitia" (WhatsApp) mengambang** di semua halaman publik.
+- Cache-busting aset (`?v=` sidik isi) agar CDN Hostinger tidak menyajikan CSS lama.
+
+Catatan pemasangan: setelah migrasi **wajib** `bin/cake.php schema_cache clear`; tanpa itu kolom baru diabaikan diam-diam
+(ditemukan saat uji lokal).
+
+Uji: PHPUnit 106 tes/560 asersi OK · PHPStan 8 bersih · PHPCS 0 · E2E 146 pemeriksaan 0 gagal (termasuk 404 + axe,
+formulir sponsor dengan Jabatan). Belum: tablet 834 px otomatis, Safari/Firefox, Lighthouse.

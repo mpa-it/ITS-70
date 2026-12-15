@@ -98,7 +98,7 @@ final class LeadService
             'lead_notify',
             Site::EMAIL,
             'Minat sponsorship baru: ' . $lead->company,
-            "Minat sponsorship baru.\n\nNama: {$lead->name}\nPerusahaan: {$lead->company}\nE-mail: {$lead->email}\nTelepon: "
+            "Minat sponsorship baru.\n\nNama: {$lead->name}\nPerusahaan: {$lead->company}\nJabatan: " . ($lead->job_title ?? '-') . "\nE-mail: {$lead->email}\nTelepon: "
             . ($lead->phone ?? '-') . "\nPaket: " . ($lead->package_pref ?? '-') . "\nMinta proposal: " . ($lead->want_proposal ? 'ya' : 'tidak')
             . "\n\nPesan:\n" . ($lead->message ?? '-') . "\n\nKelola di panel: /admin/sponsor/{$lead->id}\n",
         );

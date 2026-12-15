@@ -12,6 +12,7 @@ use Cake\ORM\Entity;
  * @property string $company
  * @property string $email
  * @property string|null $phone
+ * @property string|null $job_title
  * @property string|null $package_pref
  * @property string|null $message
  * @property bool $want_proposal
@@ -31,6 +32,6 @@ class SponsorLead extends Entity
      */
     protected array $_accessible = [
         '*' => false,
-        'name' => true, 'company' => true, 'email' => true, 'phone' => true, 'package_pref' => true, 'message' => true,
+        'name' => true, 'company' => true, 'job_title' => true, 'email' => true, 'phone' => true, 'package_pref' => true, 'message' => true,
     ];
 }

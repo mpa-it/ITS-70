@@ -9,6 +9,7 @@
 <div class="card"><dl>
 <dt>Nama</dt><dd><?= h($lead->name) ?></dd>
 <dt>Perusahaan</dt><dd><?= h($lead->company) ?></dd>
+<dt>Jabatan</dt><dd><?= h($lead->job_title ?? '-') ?></dd>
 <dt>E-mail</dt><dd><?= h($lead->email) ?></dd>
 <dt>Telepon</dt><dd><?= h($lead->phone ?? '-') ?></dd>
 <dt>Paket</dt><dd><?= h($lead->package_pref ?? '-') ?></dd>

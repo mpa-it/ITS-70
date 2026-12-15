@@ -7,9 +7,8 @@ use Cake\ORM\Locator\LocatorAwareTrait;
 
 /**
  * Seeder idempoten (hanya menambah kode yang belum ada; tidak menimpa suntingan admin).
- * Sumber: situs lama (halaman /sponsorship). Baris benefit lain di situs lama (mis. "Profil Alumni Berkarya"
- * dan baris offline) TIDAK ikut terbawa karena salinan yang tersedia terpotong - TODO: lengkapi dari proposal/handoff
- * (jangan menebak). Teks "10 agenda" disesuaikan menjadi "8 agenda" (tanpa Sayembara dan tanpa Soft Launching yang sudah lewat).
+ * Sumber: tabel benefit situs lama (/sponsorship), disalin persis dari DOM pada 16 Desember 2026 (18 baris, 3 kelompok).
+ * Satu-satunya penyesuaian: "seluruh 10 agenda" menjadi "seluruh 8 agenda" (Sayembara & Soft Launching sudah lewat).
  */
 final class SponsorSeeder
 {
@@ -28,6 +27,20 @@ final class SponsorSeeder
         ['logo_all_agenda', 'Digital', 'Logo di halaman seluruh 8 agenda', ['✓', '✓', '–', '–', '–', '–', '–']],
         ['logo_pick_agenda', 'Digital', 'Logo di halaman agenda pilihan', ['✓', '✓', '3 agenda', '2 agenda', '1 agenda', '–', '–']],
         ['logo_email_footer', 'Digital', 'Logo di footer email resmi panitia', ['✓', '✓', '✓', '–', '–', '–', '–']],
+        ['alumni_berkarya', 'Digital', 'Profil “Alumni Berkarya” di portal', ['✓', '✓', '–', '–', '–', '–', '–']],
+        ['social_posts', 'Digital', 'Unggahan media sosial panitia', ['6×', '4×', '2×', '1×', 'Kolektif', 'Kolektif', 'Kolektif']],
+        ['screen_slide', 'Digital', 'Slide di layar pengumuman & acara', ['✓', '✓', '✓', '✓', '✓', '–', '–']],
+        ['logo_report', 'Digital', 'Laporan tayangan & klik logo (bulanan)', ['✓', '✓', '✓', '✓', '✓', '–', '–']],
+        ['naming_rights', 'Acara & Cetak', 'Hak nama agenda (“… presented by”)', ['1 agenda', '–', '–', '–', '–', '–', '–']],
+        ['city_billboard', 'Acara & Cetak', 'Baliho kota / Bundaran ITS', ['✓', '✓', '–', '–', '–', '–', '–']],
+        ['venue_backdrop', 'Acara & Cetak', 'Logo di backdrop & baliho lokasi acara', ['✓', '✓', '✓', '✓', '✓', '–', '–']],
+        ['shirt_idcard', 'Acara & Cetak', 'Logo di kaos & ID card panitia/peserta', ['✓', '✓', '✓', '✓', '–', '–', '–']],
+        ['booth', 'Acara & Cetak', 'Booth/stand di Puncak Civil Reunion', ['6×3 m', '3×3 m', '3×3 m', 'Meja 2 m', '–', '–', '–']],
+        ['mc_mention', 'Acara & Cetak', 'Penyebutan nama oleh MC', ['Tiap agenda', 'Tiap agenda', 'Agenda pilihan', 'Agenda pilihan', 'Kolektif', 'Kolektif', '–']],
+        ['speech', 'Acara & Cetak', 'Sambutan / sesi khusus di Puncak 70th', ['Sambutan', 'Sesi 5 menit', '–', '–', '–', '–', '–']],
+        ['vip_invite', 'Apresiasi', 'Undangan VIP Civil Reunion', ['10', '8', '6', '4', '2', '1', '–']],
+        ['wall_name', 'Apresiasi', 'Nama di Dinding Apresiasi 70th (digital)', ['✓', '✓', '✓', '✓', '✓', '✓', '✓']],
+        ['award', 'Apresiasi', 'Penghargaan', ['Plakat', 'Plakat', 'Plakat', 'Plakat', 'Plakat', 'Sertifikat', 'E-sertifikat']],
     ];
 
     /** @return int jumlah baris baru */
