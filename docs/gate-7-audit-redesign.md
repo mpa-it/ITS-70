@@ -4,7 +4,7 @@ Tanggal audit: 15 Desember 2026. Sumber: situs lama https://www.tekniksipilits70
 Chromium, 12 halaman publik; halaman admin lama hanya dari tangkapan layar Bapak karena memerlukan login),
 situs baru di branch `claude/stoic-allen-fowytd` (semua template publik & admin dibaca, halaman dirender desktop & mobile).
 
-Status: **rencana, belum diimplementasikan.** Menunggu persetujuan dan jawaban atas keputusan di bagian 6.
+Status: **rencana revisi 2 (keputusan Bapak sudah masuk di bagian 6), belum diimplementasikan.** Menunggu persetujuan untuk Fase A.
 
 ---
 
@@ -126,32 +126,62 @@ Sistem           Pengguna · Pengaturan · Audit Log · Akun saya (2FA)
 - **Pengaturan**: sakelar dengan nama & penjelasan manusiawi.
 - **2FA**: kode QR (dibuat di server, tanpa layanan luar) + 10 kode cadangan sekali pakai + perintah pemulihan resmi.
 
-## 6. Keputusan yang dibutuhkan dari Bapak
+## 6. Keputusan Bapak (15 Desember 2026)
 
-1. **Berita & Galeri.** Tidak ada di situs lama. Saya sarankan dibangun sebagai modul baru (admin CRUD, unggah gambar
-   ber-whitelist & dikompres, halaman publik daftar/detail), **disembunyikan otomatis selama belum ada isi** agar tidak
-   ada halaman kosong. Setuju dibangun?
-2. **Tipografi.** Situs lama memakai serif bergaya klasik; atas permintaan Bapak sebelumnya, situs baru memakai
-   Montserrat (font logo 70). Usul: tetap Montserrat untuk judul & UI, ditambah **serif klasik hanya untuk aksen**
-   (angka besar, kutipan, eyebrow) agar nuansa "heritage" muncul tanpa mengorbankan keterbacaan. Setuju, atau tetap Montserrat saja?
-3. **Tabel benefit sponsorship.** Situs lama menampilkan ±20 baris benefit dan 7 paket (Rp 5 jt–300 jt). Data ini
-   publik milik panitia; saya akan menyalinnya **persis** dari situs lama. Apakah masih berlaku?
-4. **Kalender Konten.** Nilai pilihan **Pilar** dan daftar **PIC** yang dipakai tim Medkom? Apakah data konten lama
-   perlu dipindahkan? Jika ya, mohon ekspor CSV dari menu "Ekspor Data" di admin lama (data konten bukan data pribadi).
-5. **Bahasa Inggris (ID/EN).** Situs lama punya tombol ID/EN. Saran saya: tunda; fokus Bahasa Indonesia dulu.
-6. **Tangkapan layar admin lama** lainnya (Ringkasan, Email & Outbox, pengelolaan sponsor) bila ada, agar tidak ada
-   fungsi lama yang terlewat. Mohon **jangan** mengirim kata sandi; tangkapan layar cukup.
+| # | Keputusan | Implikasi |
+|---|---|---|
+| 1 | Berita & Galeri **dibangun**, disembunyikan otomatis selama kosong | Modul baru (fase E) |
+| 2 | Tipografi: Montserrat + **aksen serif minimal** | Serif hanya untuk angka besar, kutipan, nomor agenda; tidak untuk teks isi, menu, atau admin |
+| 3 | Tabel benefit sponsorship **disalin persis** dari situs lama | 7 paket + seluruh baris benefit; diambil dari DOM situs lama, bukan diketik ulang |
+| 4 | Data Kalender Konten lama **dipindahkan** (file ekspor XLSX diterima) | Lihat 6.1 |
+| 5 | ID/EN **ditunda** | Hanya Bahasa Indonesia |
+| 6 | **Tidak ada fitur Sayembara Logo** (termasuk Mode Uji Coba, juri, peserta, sertifikat sayembara) | Tidak dibangun |
+
+### 6.1 Temuan dari file ekspor Kalender Konten (121 konten, 21 Okt 2026 – 30 Nov 2027)
+16 kolom: Tanggal, Hari, Judul/brief, Topik, Pilar, Sub-pilar, Kanal, Detail kanal/format, PIC, Status, CTA,
+Catatan/brief, Catatan revisi, Link draf, Link referensi, Link terbit.
+
+- **Pilar**: 4 pilar utama (Event Hype 59, #SambungRasa 20, Campus Pulse 16, #MoreThanStructures 13) + penanda
+  khusus (Setup Internal, EVENT 01–10, Jembatan Fase 3, Penutup). Disimpan sebagai daftar pilar yang dapat dikelola
+  admin, bukan teks bebas, agar filter & statistik akurat.
+- **Kanal**: satu konten bisa **banyak kanal** (FEED, STORY, REELS, TIKTOK, YT, WA, EMAIL, ALL IN) → relasi banyak.
+- **PIC**: bisa **lebih dari satu** per konten (mis. "Kemal (Video), Medkom ITS") → relasi banyak; daftar PIC dikelola
+  admin (Adhiguna (Lead), Krajan.bisri (Desain), Kemal (Video), Tim Dok, Medkom ITS).
+- **Status lama**: Belum Mulai 89, Terbit 23, Ditunda 9. Status baru: Ide → Belum Mulai → Dikerjakan → Ditinjau →
+  Terjadwal → Terbit, plus Ditunda. Pemetaan data lama apa adanya (tidak ada status yang ditebak).
+- Catatan revisi bisa sampai ±900 karakter → kolom teks panjang.
+- **Impor**: perintah impor dan menu "Impor Data" menerima XLSX ekspor lama dan CSV; **idempotent** (kunci: tanggal +
+  judul), menampilkan pratinjau dan jumlah baris baru/diperbarui/dilewati sebelum disimpan. Berkas ekspor
+  **tidak** disimpan di repositori (berisi nama tim internal).
+
+### 6.2 Fungsi admin lama dari tangkapan layar (dipertahankan, tanpa sayembara)
+- **Header**: jam WIB langsung, tanggal, avatar + nama + peran, tombol Keluar; sidebar berikon yang dapat diciutkan.
+- **Ringkasan**: kartu KPI berikon dengan keterangan, grafik tren harian, bar per kategori, "data per [waktu] WIB".
+- **Sponsorship**: KPI (calon sponsor baru, sepakat/lunas, sponsor tayang, tayangan & klik logo 30 hari); tabel calon
+  sponsor dengan status & catatan; **etalase sponsor** (logo, nama, tier, agenda tempat tampil, statistik, aksi);
+  form tambah sponsor; tautan ke halaman publik; unduh proposal. Tier Diamond & Platinum tampil di semua agenda,
+  tier lain di agenda yang dicentang (sesuai tabel benefit). Statistik tayangan/klik dihitung **agregat tanpa data pribadi**.
+  "Rekening penerimaan" hanya diisi oleh admin di Pengaturan; tidak ada nilai contoh atau tebakan.
+- **Akun Staf**: nama, email, peran, login terakhir, status, jumlah sesi aktif, nonaktifkan/aktifkan, form tambah di samping.
+  (Login Google/OTP situs lama **tidak** ditiru: tetap kata sandi + 2FA sesuai standar keamanan yang disepakati.)
+- **Email & Outbox**: email ke segmen penerima dengan sapaan {nama}, pratinjau, **kirim uji ke email sendiri**, pratinjau
+  template resmi, log seluruh notifikasi. Segmen di sistem baru hanya **calon sponsor** (tidak ada data peserta).
+  Pengaman: konfirmasi ulang yang menampilkan jumlah penerima, pengiriman lewat antrean bertahap, tercatat di audit log
+  (email tidak dapat ditarik kembali).
+- **Ekspor**: ekspor CSV untuk konten dan calon sponsor.
+- Tidak dibangun: Karya & Seleksi, Peserta, Juri, Nilai, Rekap & Pemenang, Pengumuman & Sertifikat sayembara, Mode Uji Coba,
+  "Kalender Konten ITS" (mohon konfirmasi bila modul terakhir ini ternyata masih dipakai tim Medkom ITS).
 
 ## 7. Urutan implementasi (setiap fase diakhiri demo & persetujuan)
 
 | Fase | Isi | Hasil yang bisa dicek |
 |---|---|---|
-| A | Sistem desain v3 (token, ikon, komponen bersama) + shell publik + Beranda + `/agenda` + detail agenda + perbaikan kontras | Paket pembaruan staging |
-| B | Sponsorship lengkap, Panitia, Identitas Logo, Privasi, 404/500, tombol WhatsApp | Paket pembaruan staging |
-| C | Shell admin + Dashboard + Kalender Konten (kalender, filter, modal, CSV) | Paket + migrasi |
-| D | Agenda, Panitia, Calon Sponsor, Proposal, Outbox, Pengguna, Pengaturan, Audit, 2FA QR & kode cadangan | Paket + migrasi |
-| E | Berita & Galeri (bila disetujui) | Paket + migrasi |
-| F | Gerbang mutu: PHPUnit, PHPStan 8, PHPCS, E2E + axe **termasuk halaman admin dan setelah animasi selesai**, uji 3 lebar layar (390/834/1440), Lighthouse | Laporan uji |
+| A | Sistem desain v3 (token, ikon SVG lokal, aksen serif minimal, komponen bersama publik+admin) · shell publik · Beranda (hero + countdown, kontak, lokasi) · halaman `/agenda` baru · detail agenda · perbaikan kontras | Paket pembaruan staging |
+| B | Sponsorship (piramida paket, tabel benefit lengkap, etalase sponsor publik) · Panitia (bagan bertingkat) · Identitas Logo · Privasi · 404/500 · tombol WhatsApp mengambang | Paket pembaruan staging |
+| C | Shell admin (sidebar berikon & dapat diciutkan, jam WIB, menu pengguna, laci mobile) · Ringkasan (KPI, perlu tindakan, grafik SVG tanpa pustaka luar) · **Kalender Konten** (kalender bulanan ↔ daftar, statistik, pencarian, filter pilar/status/kanal/PIC, tambah cepat via modal, ubah status langsung, pilar & PIC terkelola, ekspor CSV, **impor XLSX/CSV + migrasi 121 konten lama**) | Paket + migrasi + impor |
+| D | Sponsorship admin (KPI, pipeline calon sponsor, etalase sponsor + logo + tier + agenda, statistik agregat) · Proposal · Email & Outbox (segmen calon sponsor, pratinjau, kirim uji, pengaman) · Agenda · Panitia · Akun Staf (login terakhir, sesi) · Pengaturan (sakelar manusiawi, rekening penerimaan) · Audit (filter, paginasi) · 2FA (QR lokal + kode cadangan + pemulihan) | Paket + migrasi |
+| E | Berita & Galeri (admin CRUD, unggah gambar ber-whitelist & dikompres, publik daftar/detail, tersembunyi bila kosong) | Paket + migrasi |
+| F | Gerbang mutu: PHPUnit, PHPStan 8, PHPCS, composer audit, E2E + axe **termasuk admin dan setelah animasi selesai**, 3 lebar layar (390/834/1440), Lighthouse | Laporan uji |
 
 Prinsip yang tidak berubah: rute & URL publik tetap; data tidak dihapus; migrasi hanya aditif dan dapat diulang;
-CSP tanpa inline; RBAC deny-by-default; tidak ada rahasia di repo.
+CSP tanpa inline; RBAC deny-by-default; tidak ada rahasia maupun berkas data di repo.
