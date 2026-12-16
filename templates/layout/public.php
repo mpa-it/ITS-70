@@ -45,6 +45,10 @@ $items = array_merge($items, [['/identitas-logo', 'Identitas Logo', 'identitas']
 <link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/components.css') ?>">
 <link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/main.css') ?>">
 <script src="<?= \App\Service\Asset::url('/js/site.js') ?>" defer></script>
+<?php if ((new \App\Service\Settings())->flag('feature.depth')) : ?>
+<link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/depth.css') ?>">
+<script src="<?= \App\Service\Asset::url('/js/depth.js') ?>" defer></script>
+<?php endif; ?>
 </head>
 <body class="<?= h($this->fetch('bodyClass')) ?>">
 <a class="skip-link" href="#isi">Lewati ke konten</a>

@@ -7,6 +7,7 @@ use Agenda\Model\Entity\Agenda;
 use Agenda\Service\AgendaSeeder;
 use Agenda\Service\AgendaTimeline;
 use App\Service\Clock;
+use App\Service\Settings;
 use App\Test\TestCase\AppTestCase;
 use Cake\Core\Configure;
 use Cake\I18n\Date;
@@ -254,5 +255,16 @@ class PreFaseFTest extends AppTestCase
         $this->assertRedirectContains('/admin/identitas-logo');
         $this->get('/identitas-logo');
         $this->assertResponseContains('Makna:</b> Uji makna &lt;b&gt;lengkung&lt;/b&gt;');
+    }
+
+    public function testDepthEffectsCanBeSwitchedOffFromSettings(): void
+    {
+        $this->get('/');
+        $this->assertResponseContains('/css/depth.css', 'aktif secara bawaan');
+        $this->assertResponseContains('/js/depth.js');
+        (new Settings())->setFlag('feature.depth', false);
+        $this->get('/');
+        $this->assertResponseNotContains('/css/depth.css', 'dimatikan = tampilan sebelumnya');
+        $this->assertResponseNotContains('/js/depth.js');
     }
 }
