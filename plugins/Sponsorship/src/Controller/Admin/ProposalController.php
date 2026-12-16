@@ -36,12 +36,21 @@ class ProposalController extends AppController
             $file->moveTo($tmp);
             (new ProposalStorage())->storeFromPath($tmp, (int)$file->getSize());
             $info = (new ProposalStorage())->info();
-            (new AuditLogger())->log('proposal.uploaded', $this->currentUser()->id, 'Proposal', null, ['sha256' => $info['sha256'] ?? null, 'size' => $info['size'] ?? null], $this->request->clientIp());
+            (new AuditLogger())->log(
+                'proposal.uploaded',
+                $this->currentUser()->id,
+                'Proposal',
+                null,
+                ['sha256' => $info['sha256'] ?? null, 'size' => $info['size'] ?? null],
+                $this->request->clientIp(),
+            );
             $this->Flash->success('Proposal tersimpan (di luar folder publik).');
         } catch (RuntimeException $e) {
             $this->Flash->error($e->getMessage());
         } finally {
-            @unlink($tmp);
+            if (is_file($tmp)) {
+                unlink($tmp);
+            }
         }
 
         return $this->redirect('/admin/proposal');

@@ -89,7 +89,7 @@ class AuthFlowTest extends AppTestCase
         $this->post('/admin/2fa', ['code' => '000000']);
         $this->assertResponseContains('Kode tidak valid');
         $this->post('/admin/2fa', ['code' => $code]);
-        $this->assertRedirect('/admin');
+        $this->assertRedirect('/admin/akun/kode-cadangan'); // kode cadangan ditampilkan sekali setelah 2FA aktif
         $fresh = $this->getTableLocator()->get('Users')->get($u->id);
         $this->assertTrue($fresh->hasTwoFactor());
         $this->assertStringNotContainsString($secret, (string)$fresh->totp_secret_enc, 'secret terenkripsi');

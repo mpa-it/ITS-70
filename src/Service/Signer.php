@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Cake\Core\Configure;
-
 /**
  * Tanda tangan HMAC-SHA256 untuk tautan/token (proposal, waktu formulir). Kunci diturunkan per-tujuan
  * dari Security.salt sehingga token satu tujuan tidak berlaku untuk tujuan lain. Perbandingan konstan-waktu.
@@ -36,7 +34,7 @@ final class Signer
 
     private static function key(string $purpose): string
     {
-        return hash_hmac('sha256', 'signer:' . $purpose, (string)Configure::read('Security.salt'), true);
+        return hash_hmac('sha256', 'signer:' . $purpose, AppSecret::salt(), true);
     }
 
     private static function b64(string $raw): string

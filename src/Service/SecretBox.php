@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Cake\Core\Configure;
 use RuntimeException;
 
 /**
@@ -16,7 +15,7 @@ final class SecretBox
 
     public function __construct(?string $material = null)
     {
-        $material ??= (string)(env('APP_ENC_KEY') ?: Configure::read('Security.salt'));
+        $material ??= (string)(env('APP_ENC_KEY') ?: AppSecret::salt());
         if (strlen($material) < 32) {
             throw new RuntimeException('Kunci enkripsi terlalu pendek (minimal 32 karakter).');
         }

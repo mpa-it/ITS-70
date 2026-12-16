@@ -13,3 +13,6 @@
 - **Bendera fitur** (`/admin/pengaturan`): `feature.logo_winner` (default MATI), `feature.logo_rules` (MATI sampai pedoman resmi), `feature.verifikasi` (MATI, belum dibangun), `feature.chatbot` (MATI, fase 2).
 - **Cache aset:** berkas statis tidak berversi di-cache 1 jam (`must-revalidate`); video/font 1 hari. Jangan kembalikan `immutable` tanpa penamaan berversi.
 - **Uji E2E:** `BASE=https://... node e2e/run.js` (butuh `playwright`; opsional `AXE=path/axe.min.js`). Tidak mengirim e-mail nyata.
+
+Pegangan operasional terbaru (Fase F, Des 2026): **docs/SERAH-TERIMA.md** — pembaruan dengan `unzip -o`, cron `outbox_send`,
+cadangan, SOP check-in Civil Bukber, runbook pindah ke www.tekniksipilits70th.com, dan daftar hal terbuka.

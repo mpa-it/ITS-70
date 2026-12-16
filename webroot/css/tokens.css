@@ -30,6 +30,11 @@
   font-weight: 100 900; font-style: italic; font-display: swap;
 }
 @font-face {
+  font-family: "Cinzel";
+  src: url("../fonts/cinzel-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
   font-family: "Inter";
   src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
   font-weight: 100 900; font-style: normal; font-display: swap;
@@ -93,6 +98,7 @@
 
   /* --- Tipografi --- */
   --font-brand: "Montserrat", "Archivo", "Helvetica Neue", Arial, sans-serif; /* sepadan dengan huruf pada logo 70th */
+  --font-accent: "Cinzel", "Times New Roman", Georgia, serif; /* aksen heritage minimal: angka besar, nomor agenda, kutipan */
   --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;

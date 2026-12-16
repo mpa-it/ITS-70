@@ -43,20 +43,21 @@
   }
 
   /* ---------- Hitung mundur ke 20 Nov 2027 00.00 WIB (jam acara belum ditetapkan) ---------- */
-  var cd = document.querySelector("[data-countdown]");
   var cdReady = false;
-  if (cd) {
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  $("[data-countdown]").forEach(function (cd) {
     var target = Date.parse(cd.getAttribute("data-countdown"));
+    if (isNaN(target)) return;
     var els = { d: cd.querySelector("[data-d]"), h: cd.querySelector("[data-h]"), m: cd.querySelector("[data-m]"), s: cd.querySelector("[data-s]") };
-    var pad = function (n) { return String(n).padStart(2, "0"); };
-    var set = function (el, v) { if (el.textContent !== v) { el.textContent = v; if (cdReady && motion) { el.classList.remove("roll"); void el.offsetWidth; el.classList.add("roll"); } } };
+    var set = function (el, v) { if (!el) return; if (el.textContent !== v) { el.textContent = v; if (cdReady && motion && el.classList.contains("countdown__num")) { el.classList.remove("roll"); void el.offsetWidth; el.classList.add("roll"); } } };
     var tick = function () {
       var t = Math.max(0, target - Date.now());
       set(els.d, String(Math.floor(t / 864e5))); set(els.h, pad(Math.floor(t / 36e5) % 24));
       set(els.m, pad(Math.floor(t / 6e4) % 60)); set(els.s, pad(Math.floor(t / 1e3) % 60));
     };
-    tick(); cdReady = true; setInterval(tick, 1000);
-  }
+    tick(); setInterval(tick, 1000);
+  });
+  cdReady = true;
 
   /* ---------- Angka naik (count-up) ---------- */
   var countUp = function (el) {
@@ -182,4 +183,34 @@
     root.classList.add("reveal-all");
   }
   update();
+})();
+
+/* Galeri: penampil foto (lightbox) progresif; tanpa JS tautan membuka berkas foto besar. */
+(function () {
+  "use strict";
+  var grid = document.querySelector("[data-lightbox]"), dlg = document.getElementById("lightbox");
+  if (!grid || !dlg || typeof dlg.showModal !== "function") return;
+  var links = Array.prototype.slice.call(grid.querySelectorAll("a[data-index]"));
+  var img = dlg.querySelector("[data-lb-img]"), cap = dlg.querySelector("[data-lb-cap]"), cnt = dlg.querySelector("[data-lb-count]");
+  var cur = 0, opener = null;
+  var show = function (i) {
+    cur = (i + links.length) % links.length;
+    var a = links[cur], thumb = a.querySelector("img");
+    img.src = a.getAttribute("href");
+    img.alt = thumb ? thumb.alt : "";
+    cap.textContent = a.getAttribute("data-caption") || "";
+    cnt.textContent = (cur + 1) + " / " + links.length;
+  };
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function (e) { e.preventDefault(); opener = a; show(i); dlg.showModal(); });
+  });
+  dlg.querySelector("[data-lb-close]").addEventListener("click", function () { dlg.close(); });
+  dlg.querySelector("[data-lb-prev]").addEventListener("click", function () { show(cur - 1); });
+  dlg.querySelector("[data-lb-next]").addEventListener("click", function () { show(cur + 1); });
+  dlg.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", function () { img.removeAttribute("src"); if (opener) opener.focus(); });
+  var x0 = null;
+  dlg.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  dlg.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
 })();

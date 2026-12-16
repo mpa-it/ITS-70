@@ -23,7 +23,7 @@ abstract class AppTestCase extends TestCase
     {
         parent::setUp();
         $conn = ConnectionManager::get('test');
-        foreach (['agendas', 'content_items', 'committee_members', 'committee_roles', 'sponsor_leads', 'sponsor_packages', 'sponsor_benefit_rows', 'proposal_downloads', 'email_outbox', 'rate_hits', 'users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys'] as $t) {
+        foreach (['agendas', 'content_items', 'committee_members', 'committee_roles', 'sponsor_leads', 'sponsor_packages', 'sponsor_benefit_rows', 'proposal_downloads', 'email_outbox', 'rate_hits', 'users', 'login_attempts', 'settings', 'audit_logs', 'job_locks', 'idempotency_keys', 'invitations', 'checkins'] as $t) {
             $conn->execute("DELETE FROM {$t}");
         }
         Clock::freeze(null);
@@ -60,7 +60,7 @@ abstract class AppTestCase extends TestCase
     {
         $u = $this->makeUser($role);
         $this->loginAs($u);
-        if ($role !== 'medkom') {
+        if (in_array($role, User::TWO_FACTOR_ROLES, true)) {
             $this->get('/admin/2fa');
             $secret = $_SESSION['Auth2fa']['pending'] ?? null;
             $this->post('/admin/2fa', ['code' => TOTP::createFromSecret($secret)->now()]);

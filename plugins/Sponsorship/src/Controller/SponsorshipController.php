@@ -3,14 +3,17 @@ declare(strict_types=1);
 
 namespace Sponsorship\Controller;
 
+use Agenda\Model\Entity\Agenda;
 use App\Controller\AppController;
 use App\Service\AuditLogger;
+use App\Service\Clock;
 use App\Service\IdempotencyGuard;
 use App\Service\RateLimiter;
 use App\Service\SpamGuard;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
+use Cake\I18n\Date;
 use Sponsorship\Model\SponsorTablesTrait;
 use Sponsorship\Service\DownloadLog;
 use Sponsorship\Service\LeadService;
@@ -38,7 +41,7 @@ class SponsorshipController extends AppController
                 $old = $data;
             } else {
                 $res = (new LeadService())->submit(
-                    array_intersect_key($data, array_flip(['name', 'company', 'email', 'phone', 'package_pref', 'message'])),
+                    array_intersect_key($data, array_flip(['name', 'company', 'job_title', 'email', 'phone', 'package_pref', 'message'])),
                     (string)($data['idem'] ?? ''),
                     $ip,
                     (string)($data['consent'] ?? '') === '1',
@@ -52,12 +55,30 @@ class SponsorshipController extends AppController
             }
         }
         $this->set([
-            'packages' => $this->packages(), 'rows' => $this->benefitRows(),
+            'packages' => $this->packages(), 'rows' => $this->benefitRows(), 'agendas' => $this->agendaList(),
             'idem' => (new IdempotencyGuard())->issue(), 'timeToken' => $guard->issueTimeToken(),
             'errors' => $errors, 'old' => $old,
         ]);
 
         return null;
+    }
+
+    /**
+     * Agenda yang masih bisa disponsori (belum lewat, WIB). Agenda yang sudah selesai tetap ada di /agenda sebagai riwayat.
+     *
+     * @return list<\Agenda\Model\Entity\Agenda>
+     */
+    private function agendaList(): array
+    {
+        $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
+        $out = [];
+        foreach ($this->fetchTable('Agenda.Agendas')->find('published')->all() as $a) {
+            if ($a instanceof Agenda && !$a->lastDay()->lessThan($today)) {
+                $out[] = $a;
+            }
+        }
+
+        return $out;
     }
 
     public function thanks(): void

@@ -67,8 +67,12 @@ Tidak perlu hosting ulang. Di hPanel tambahkan domain itu sebagai domain tambaha
 - **Perubahan `.env` tak berpengaruh**: hapus isi `its70/tmp/cache/*` lalu muat ulang.
 
 ## Memasang pembaruan (setelah deploy pertama)
-1. Unggah zip baru ke `its70`, hapus folder `stagits-its70/vendor` lebih dulu, lalu Extract dan timpa. `config/.env` tidak tersentuh (tidak ada di dalam zip).
-2. Bila `webroot/` berubah, salin ulang isi `its70/stagits-its70/webroot/` ke `public_html/stagits` (kecuali `app-root.txt`).
-3. Di SSH: `cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && rm -rf tmp/cache/*`.
-4. Migrasi aman diulang dan tidak menghapus data.
-Catatan: migrasi `RetireLaunchingAgenda` (Des 2026) meng-unpublish agenda Soft Launching yang sudah lewat (bisa diaktifkan lagi dari admin) dan merapikan urutan agenda menjadi 1–8.
+**Selalu dengan `unzip -o` di SSH. Jangan pernah "replace folder" di File Manager**: cara itu menghapus berkas lain di folder
+yang sama (Des 2026 menyebabkan error 500 karena `src/` dan `config/.env` ikut terhapus).
+1. Unggah `*-app.zip` ke `~/its70/stagits-its70/` dan `*-web.zip` ke folder publik situs.
+2. `cd ~/its70/stagits-its70 && unzip -o -q NAMA-app.zip && rm NAMA-app.zip`
+3. `cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q NAMA-web.zip && rm NAMA-web.zip`
+4. `cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*`
+5. Migrasi aman diulang dan tidak menghapus data. `config/.env` tidak pernah ada di dalam zip.
+
+Panduan operasional lengkap (peran, Civil Bukber, cron, cadangan, pindah domain, hal terbuka): `docs/SERAH-TERIMA.md`.

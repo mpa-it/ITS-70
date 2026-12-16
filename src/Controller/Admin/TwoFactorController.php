@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 
 use App\Middleware\TwoFactorMiddleware;
 use App\Service\AuditLogger;
+use App\Service\BackupCodes;
 use App\Service\Clock;
 use App\Service\LoginThrottle;
 use App\Service\SecretBox;
@@ -47,8 +48,27 @@ class TwoFactorController extends AppController
 
                 return null;
             }
+            $input = (string)$this->request->getData('code');
+            // Kode cadangan (hanya untuk akun yang sudah aktif 2FA): satu kali pakai
+            if (!$enroll && BackupCodes::looksLike($input)) {
+                $ok = (new BackupCodes())->consume($user->id, $input);
+                $throttle->record($key, $ip, $ok);
+                if (!$ok) {
+                    (new AuditLogger())->log('2fa.failed', $user->id, 'Users', $user->id, ['via' => 'kode_cadangan'], $ip);
+                    $this->Flash->error('Kode cadangan tidak valid atau sudah dipakai.');
+
+                    return null;
+                }
+                $session->renew();
+                $session->write(TwoFactorMiddleware::SESSION_KEY, $user->id);
+                $left = (new BackupCodes())->remaining($user->id);
+                (new AuditLogger())->log('2fa.backup_used', $user->id, 'Users', $user->id, ['sisa' => $left], $ip);
+                $this->Flash->warning('Masuk dengan kode cadangan. Sisa ' . $left . ' kode. Buat ulang kode di menu Akun saya bila hampir habis.');
+
+                return $this->redirect('/admin/akun');
+            }
             $secret = $enroll ? (string)$session->read('Auth2fa.pending') : (string)$box->open((string)$user->totp_secret_enc);
-            $step = $secret === '' ? null : $totp->verify($secret, (string)$this->request->getData('code'), $user->totp_last_step);
+            $step = $secret === '' ? null : $totp->verify($secret, $input, $user->totp_last_step);
             $throttle->record($key, $ip, $step !== null);
             if ($step === null) {
                 (new AuditLogger())->log('2fa.failed', $user->id, 'Users', $user->id, [], $ip);
@@ -66,6 +86,12 @@ class TwoFactorController extends AppController
             $session->renew();
             $session->write(TwoFactorMiddleware::SESSION_KEY, $user->id);
             (new AuditLogger())->log($enroll ? '2fa.enrolled' : '2fa.verified', $user->id, 'Users', $user->id, [], $ip);
+            if ($enroll) {
+                // Kode cadangan ditampilkan sekali, segera setelah 2FA aktif
+                $session->write('Auth2fa.showCodes', (new BackupCodes())->regenerate($user->id));
+
+                return $this->redirect('/admin/akun/kode-cadangan');
+            }
 
             return $this->redirect('/admin');
         }

@@ -8,6 +8,7 @@ use Agenda\Service\AgendaTimeline;
 use App\Service\Clock;
 use App\Test\TestCase\AppTestCase;
 use Cake\I18n\Date;
+use Cake\I18n\DateTime;
 
 class AgendaPublicTest extends AppTestCase
 {
@@ -20,12 +21,12 @@ class AgendaPublicTest extends AppTestCase
     public function testSeederIsIdempotentAndNeverOverwritesEdits(): void
     {
         $t = $this->getTableLocator()->get('Agenda.Agendas');
-        $this->assertSame(8, $t->find()->count());
+        $this->assertSame(10, $t->find()->count());
         $row = $t->find()->where(['slug' => 'golf'])->firstOrFail();
         $row->patch(['venue' => 'Lapangan Uji'], ['guard' => false]);
         $t->saveOrFail($row);
         $this->assertSame(0, (new AgendaSeeder())->run());
-        $this->assertSame(8, $t->find()->count());
+        $this->assertSame(10, $t->find()->count());
         $this->assertSame('Lapangan Uji', $t->find()->where(['slug' => 'golf'])->firstOrFail()->venue);
     }
 
@@ -33,7 +34,8 @@ class AgendaPublicTest extends AppTestCase
     {
         $this->get('/');
         $this->assertResponseOk();
-        $this->assertResponseContains('Delapan agenda');
+        $this->assertResponseContains('Satu rangkaian, satu <em>lengkung</em>');
+        $this->assertResponseContains('<title>Goes to 70th Teknik Sipil ITS · Sambung Rasa Sambang Kampus · 1957–2027</title>');
         $this->assertResponseContains('ITS Ultra Maraton x Civil Run');
         $this->assertResponseContains('/logo/logo-color.svg');
         $this->assertResponseContains('href="/agenda/civilrun"');
@@ -41,7 +43,7 @@ class AgendaPublicTest extends AppTestCase
         $this->assertDoesNotMatchRegularExpression('/\sstyle="/i', $body);
         $this->assertDoesNotMatchRegularExpression('/\son[a-z]+="/i', $body);
         $this->assertDoesNotMatchRegularExpression('/<script(?![^>]*\ssrc=)/i', $body);
-        $this->assertStringNotContainsString('Sayembara', $body);
+        $this->assertStringNotContainsString('href="/sayembara"', $body, 'riwayat agenda saja, bukan fitur sayembara');
     }
 
     public function testAgendaPageAndCalendarFile(): void
@@ -77,14 +79,57 @@ class AgendaPublicTest extends AppTestCase
         $this->assertResponseNotContains('href="/agenda/bukber"');
     }
 
-    public function testSoftLaunchingIsRetiredAndRedirected(): void
+    public function testTimelineShowsTimeWithHonestFallback(): void
     {
-        $this->assertSame(0, $this->getTableLocator()->get('Agenda.Agendas')->find()->where(['slug' => 'launching'])->count());
-        $this->get('/agenda/launching');
-        $this->assertRedirect('/');
-        $this->assertResponseCode(301);
         $this->get('/');
-        $this->assertResponseNotContains('Soft Launching');
+        $this->assertResponseContains('Waktu diumumkan panitia');
+        $t = $this->getTableLocator()->get('Agenda.Agendas');
+        $row = $t->find()->where(['slug' => 'golf'])->firstOrFail();
+        $row->patch(['time_text' => '08.00 - 12.00 WIB'], ['guard' => false]);
+        $t->saveOrFail($row);
+        $this->get('/');
+        $this->assertResponseContains('08.00 - 12.00 WIB');
+        $this->get('/agenda/golf');
+        $this->assertResponseContains('Waktu</dt><dd>08.00 - 12.00 WIB</dd>');
+    }
+
+    public function testAgendaIndexListsAllAndFiltersWithWhitelist(): void
+    {
+        $this->get('/agenda');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Rangkaian <em>Agenda</em> 70th');
+        $this->assertResponseContains('href="/agenda/civilrun"');
+        $this->assertResponseContains('/agenda/reunion/kalender.ics');
+        $this->assertResponseContains('aria-current="page">Semua');
+        $this->get('/agenda?tampil=selesai');
+        $this->assertResponseOk();
+        $this->assertResponseContains('aria-current="page">Selesai');
+        $this->get('/agenda?tampil=<script>');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('<script>');
+        $this->assertResponseContains('aria-current="page">Semua');
+    }
+
+    public function testPastAgendasStayAsFinishedHistoryWithoutSayembaraFeature(): void
+    {
+        Clock::freeze(new DateTime('2026-12-16 03:00:00', 'UTC'));
+        $this->get('/agenda/launching');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Agenda ini telah terlaksana');
+        $this->assertResponseContains('chip--done');
+        $this->assertResponseNotContains('kalender.ics" download>Simpan');
+        $this->assertResponseNotContains('Cara mengikuti');
+        $this->get('/agenda/sayembara-logo');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Agenda 01 dari 10');
+        $this->assertResponseContains('1 November 2026 – Senin, 30 November 2026');
+        $this->get('/agenda?tampil=selesai');
+        $this->assertResponseContains('Sayembara Logo 70th');
+        $this->assertResponseContains('Soft Launching Logo 70th');
+        $this->assertResponseNotContains('class="tl__link" href="/agenda/bukber"');
+        $this->get('/sayembara');
+        $this->assertResponseCode(404);
+        Clock::freeze(null);
     }
 
     public function testStatesAreDerivedFromTheDate(): void

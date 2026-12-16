@@ -12,6 +12,6 @@ class LogoController extends AppController
     {
         $c = new LogoContent();
         $this->viewBuilder()->setLayout('public');
-        $this->set(['meaning' => $c->meaning(), 'winner' => $c->winner(), 'rules' => $c->rulesConfirmed()]);
+        $this->set(['meaning' => $c->meaning(), 'winner' => $c->winner(), 'rules' => $c->rulesConfirmed(), 'elements' => $c->elements()]);
     }
 }

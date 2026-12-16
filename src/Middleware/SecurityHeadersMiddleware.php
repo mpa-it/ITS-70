@@ -15,6 +15,8 @@ use Psr\Http\Server\RequestHandlerInterface;
  */
 final class SecurityHeadersMiddleware implements MiddlewareInterface
 {
+    public const CAMERA_PATH = '/admin/bukber/pindai';
+
     public function __construct(private bool $hsts = true)
     {
     }
@@ -41,8 +43,16 @@ final class SecurityHeadersMiddleware implements MiddlewareInterface
             ->withHeader('Content-Security-Policy', $csp)
             ->withHeader('X-Content-Type-Options', 'nosniff')
             ->withHeader('X-Frame-Options', 'DENY')
-            ->withHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
-            ->withHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()')
+            // Halaman bertoken (undangan) dapat memperketat menjadi no-referrer; jangan ditimpa.
+            ->withHeader(
+                'Referrer-Policy',
+                $response->hasHeader('Referrer-Policy') ? $response->getHeaderLine('Referrer-Policy') : 'strict-origin-when-cross-origin',
+            )
+            // Kamera hanya diizinkan (untuk situs ini sendiri) di halaman pemindai QR Civil Bukber.
+            ->withHeader(
+                'Permissions-Policy',
+                ($request->getUri()->getPath() === self::CAMERA_PATH ? 'camera=(self)' : 'camera=()') . ', microphone=(), geolocation=(), payment=(), usb=()',
+            )
             ->withHeader('Cross-Origin-Opener-Policy', 'same-origin');
         if ($this->hsts && $request->getUri()->getScheme() === 'https') {
             $response = $response->withHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

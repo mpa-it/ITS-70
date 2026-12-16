@@ -25,13 +25,20 @@ use LogicException;
  * @property int|null $totp_last_step
  * @property bool $is_active
  * @property int $version
+ * @property string|null $google_sub
  */
 class User extends Entity implements AuthIdentity, AuthzIdentity
 {
     public const ROLE_SUPER_ADMIN = 'super_admin';
     public const ROLE_ADMIN = 'admin';
     public const ROLE_MEDKOM = 'medkom';
-    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM];
+    /** Petugas check-in Civil Bukber: hanya halaman pemindai (tanpa data pribadi tamu selain nama & jumlah). */
+    public const ROLE_SCANNER = 'petugas';
+    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM, self::ROLE_SCANNER];
+    /** Staf inti (panel penuh sesuai peran). Petugas sengaja tidak termasuk. */
+    public const STAFF_ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM];
+    /** Label tampilan peran. */
+    public const ROLE_LABELS = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom', 'petugas' => 'Petugas Check-in'];
     /** Peran yang wajib 2FA. */
     public const TWO_FACTOR_ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN];
 

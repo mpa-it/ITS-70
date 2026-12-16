@@ -19,7 +19,8 @@ class RetireLaunchingAgenda extends BaseMigration
             // hanya bila masih memakai urutan lama (n + 1), sehingga edit manual admin tidak ditimpa
             $this->execute(sprintf("UPDATE agendas SET seq = %d WHERE slug = '%s' AND seq = %d", $n, $slug, $n + 1));
         }
-        $this->execute("UPDATE sponsor_benefit_rows SET label = 'Logo di halaman seluruh 8 agenda' WHERE code = 'logo_all_agenda' AND label = 'Logo di halaman seluruh 9 agenda'");
+        $this->execute("UPDATE sponsor_benefit_rows SET label = 'Logo di halaman seluruh 8 agenda' WHERE code = "
+            . "'logo_all_agenda' AND label = 'Logo di halaman seluruh 9 agenda'");
     }
 
     public function down(): void

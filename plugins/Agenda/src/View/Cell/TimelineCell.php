@@ -18,10 +18,12 @@ class TimelineCell extends Cell
     {
         $agendas = $this->publishedAgendas();
         $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
+        $states = AgendaTimeline::states($agendas, $today);
         $this->set([
             'agendas' => $agendas,
-            'states' => AgendaTimeline::states($agendas, $today),
+            'states' => $states,
             'labels' => AgendaTimeline::LABEL,
+            'progress' => AgendaTimeline::progress($agendas, $states, $today),
         ]);
     }
 }

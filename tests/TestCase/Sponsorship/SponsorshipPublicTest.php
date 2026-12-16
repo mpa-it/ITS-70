@@ -57,7 +57,7 @@ class SponsorshipPublicTest extends AppTestCase
     {
         return $over + [
             'name' => 'Budi Uji', 'company' => 'PT Uji Konstruksi', 'email' => 'budi@example.test', 'phone' => '0812-3456-7890',
-            'package_pref' => 'gold', 'message' => 'Halo', 'consent' => '1', 'want_proposal' => '1',
+            'package_pref' => 'gold', 'message' => 'Halo', 'consent' => '1', 'want_proposal' => '1', 'job_title' => 'Manajer Pemasaran',
         ];
     }
 
@@ -81,6 +81,11 @@ class SponsorshipPublicTest extends AppTestCase
         $this->assertResponseContains('Rp 300 jt');
         $this->assertResponseContains('Rp 5 jt');
         $this->assertResponseContains('Logo di beranda portal');
+        // tabel benefit lengkap dari situs lama: 18 baris dalam 3 kelompok + komitmen UU PDP
+        $this->assertSame(18, $this->getTableLocator()->get('Sponsorship.SponsorBenefitRows')->find()->count());
+        foreach (['Acara &amp; Cetak', 'Apresiasi', 'Booth/stand di Puncak Civil Reunion', 'E-sertifikat', 'UU No. 27/2022'] as $t) {
+            $this->assertResponseContains($t);
+        }
         $this->assertResponseContains('class="hp"');
         $body = (string)$this->_response->getBody();
         $this->assertStringNotContainsString('Sayembara', $body);
@@ -96,6 +101,7 @@ class SponsorshipPublicTest extends AppTestCase
         $this->assertSame(2, $this->outboxCount());
         $lead = $this->getTableLocator()->get('Sponsorship.SponsorLeads')->find()->firstOrFail();
         $this->assertSame('new', $lead->status);
+        $this->assertSame('Manajer Pemasaran', $lead->get('job_title'));
         $this->assertNotSame('127.0.0.1', $lead->get('ip_hash'), 'IP tidak disimpan mentah');
         $this->assertSame(64, strlen((string)$lead->get('ip_hash')));
         // kirim ulang (refresh / klik ganda) dengan token yang sama
@@ -111,6 +117,7 @@ class SponsorshipPublicTest extends AppTestCase
         $this->post('/sponsorship', $this->valid(['status' => 'closed', 'idem_token' => 'x', 'ip_hash' => 'x', 'version' => 99, 'id' => 987654]) + $tok);
         $lead = $this->getTableLocator()->get('Sponsorship.SponsorLeads')->find()->firstOrFail();
         $this->assertSame('new', $lead->status);
+        $this->assertSame('Manajer Pemasaran', $lead->get('job_title'));
         $this->assertSame($tok['idem'], $lead->idem_token);
         $this->assertSame(1, $lead->version);
         $this->assertNotSame(987654, $lead->id);

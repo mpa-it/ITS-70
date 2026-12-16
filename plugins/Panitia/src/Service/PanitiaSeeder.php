@@ -60,7 +60,18 @@ final class PanitiaSeeder
                 continue;
             }
             $m = $members->newEmptyEntity();
-            $m->patch(['role_id' => ($ids[$role] ?? 0), 'name' => $name, 'title_prefix' => $pre, 'title_suffix' => $suf, 'angkatan' => $ang, 'sort' => $i + 1, 'published' => true], ['guard' => false]);
+            $m->patch(
+                [
+                    'role_id' => ($ids[$role] ?? 0),
+                    'name' => $name,
+                    'title_prefix' => $pre,
+                    'title_suffix' => $suf,
+                    'angkatan' => $ang,
+                    'sort' => $i + 1,
+                    'published' => true,
+                ],
+                ['guard' => false],
+            );
             $members->saveOrFail($m);
             $added++;
         }

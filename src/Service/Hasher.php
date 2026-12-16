@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace App\Service;
 
-use Cake\Core\Configure;
-
 /** HMAC untuk data pribadi yang hanya perlu dibandingkan (IP, e-mail pada percobaan login). */
 final class Hasher
 {
@@ -20,6 +18,6 @@ final class Hasher
 
     private static function h(string $v): string
     {
-        return hash_hmac('sha256', $v, (string)Configure::read('Security.salt'));
+        return hash_hmac('sha256', $v, AppSecret::salt());
     }
 }

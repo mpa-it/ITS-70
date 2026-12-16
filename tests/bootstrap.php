@@ -38,8 +38,8 @@ if (empty($_SERVER['HTTP_HOST']) && !Configure::read('App.fullBaseUrl')) {
     Configure::write('App.fullBaseUrl', 'http://localhost');
 }
 
-// Salt deterministik untuk tes (config/app_local.php tidak ada di CI).
-Configure::write('Security.salt', str_repeat('t', 64));
+// Salt tes datang dari env SECURITY_SALT lewat jalur produksi yang sama (config/app.php -> Security::setSalt).
+// JANGAN menulis Configure 'Security.salt' di sini: itu pernah menyamarkan bug salt kosong di produksi.
 
 // Fixate now to avoid one-second-leap-issues
 Chronos::setTestNow(Chronos::now());
