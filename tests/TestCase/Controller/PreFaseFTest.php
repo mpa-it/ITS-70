@@ -143,8 +143,8 @@ class PreFaseFTest extends AppTestCase
         $this->assertSame('next', $by['talkshow']);
         $this->assertSame('peak', $by['reunion']);
         $p = AgendaTimeline::progress($list, $s, new Date('2027-10-06'));
-        $this->assertSame(8, $p['total']);
-        $this->assertSame(5, $p['done']);
+        $this->assertSame(10, $p['total']);
+        $this->assertSame(7, $p['done']);
         $this->assertSame(1, $p['live']);
         $this->assertSame(2, $p['upcoming']);
         $this->assertSame(45, $p['daysToPeak']);
@@ -153,7 +153,7 @@ class PreFaseFTest extends AppTestCase
         $this->assertLessThan(100, $p['timePercent']);
 
         $this->assertSame('done', AgendaTimeline::states($list, new Date('2027-10-08'))[$ricec->id]);
-        $before = AgendaTimeline::progress($list, AgendaTimeline::states($list, new Date('2027-01-01')), new Date('2027-01-01'));
+        $before = AgendaTimeline::progress($list, AgendaTimeline::states($list, new Date('2026-10-01')), new Date('2026-10-01'));
         $this->assertSame(0, $before['done']);
         $this->assertSame(0, $before['timePercent']);
 

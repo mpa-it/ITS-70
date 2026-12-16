@@ -6,6 +6,8 @@
  * @var bool $winnerOn
  * @var bool $rulesOn
  */
+use IdentitasLogo\LogoContent;
+
 $this->assign('title', 'Identitas Logo');
 ?>
 <header class="ph"><div><p class="ph__crumb">Media &amp; Konten</p><h1>Identitas Logo</h1>
@@ -26,7 +28,7 @@ $this->assign('title', 'Identitas Logo');
   <div class="fsec__intro"><h2>Makna tiap elemen</h2><p>Tampil di bagian "Anatomi logo" pada nomor elemen yang sama. Kosongkan bila belum ada penjelasan resmi; pengunjung hanya melihat uraian bentuk.</p></div>
   <div class="fgrid">
 <?php $n = 0;
-foreach (\IdentitasLogo\LogoContent::ELEMENTS as $k => $label) :
+foreach (LogoContent::ELEMENTS as $k => $label) :
     $n++;
     $f = str_replace('.', '_', $k); ?>
     <div class="field full"><label for="<?= h($f) ?>"><?= $n ?>. <?= h($label) ?></label><textarea id="<?= h($f) ?>" name="<?= h($f) ?>" rows="2" maxlength="600"><?= h($values[$k] ?? '') ?></textarea></div>

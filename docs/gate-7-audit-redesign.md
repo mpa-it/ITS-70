@@ -348,3 +348,12 @@ Migrasi: `20261221000001_AgendaBannerAndRange` (aditif, idempoten). Wajib `schem
 Uji: PHPUnit 126 tes/780 asersi OK (7 tes baru) · PHPStan 8 bersih · PHPCS 0 · E2E 146/0 · axe 0 pelanggaran pada 9 halaman
 publik + 7 halaman admin × 2 lebar, tanpa luapan horizontal. Catatan: gambar Civil Run yang diterima hanya 642 px (tampak
 kurang tajam di layar lebar); sebaiknya unggah versi ≥ 1600 px lewat admin.
+
+### 13a. Revisi setelah tinjauan staging (16 Desember 2026)
+- Gambar dihapus dari kartu jadwal & kartu "agenda berikutnya"; banner hanya di halaman rincian agenda.
+- Gradasi banner disamakan dengan situs lama: tint biru navy merata (foto tetap terlihat), teks tetap kontras.
+- Sayembara Logo (1–30 Nov 2026) dan Soft Launching (13 Des 2026) tampil lagi sebagai riwayat berstatus Selesai,
+  nomor 01–10 mengikuti situs lama (migrasi `20261222000001_RestorePastAgendas`, aditif). Tidak ada fitur sayembara
+  (`/sayembara` tetap 404). Halaman agenda selesai tidak menampilkan langkah pendaftaran, simpan kalender, atau ajakan sponsor.
+- Lokasi Sayembara diisi "Daring, melalui kanal resmi panitia" — mohon dikoreksi panitia di admin bila kurang tepat.
+- Koreksi laporan sebelumnya: PHPCS saat commit 66a7274 sebenarnya masih 3 pelanggaran format (bukan 0); kini 0 (diverifikasi kode keluar).

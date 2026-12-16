@@ -30,7 +30,7 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
     <div>
       <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Agenda</nav>
       <h1 class="display h-mega">Rangkaian <em>Agenda</em> 70th</h1>
-      <p class="lead">Delapan agenda sepanjang Februari–November 2027, satu perjalanan menuju Puncak Civil Reunion di Graha ITS. Pilih agenda untuk melihat rincian dan menyimpannya ke kalender.</p>
+      <p class="lead"><?= count($all) ?> agenda sejak November 2026, satu perjalanan menuju Puncak Civil Reunion di Graha ITS, 20 November 2027. Agenda yang telah lewat tetap tercatat sebagai riwayat.</p>
       <dl class="figures">
         <div><dt>Agenda</dt><dd class="num"><?= (int)$counts['semua'] ?></dd></div>
         <div><dt>Akan Datang</dt><dd class="num"><?= (int)$counts['mendatang'] ?></dd></div>
@@ -39,10 +39,8 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
       </dl>
     </div>
 <?php if ($nextAgenda) :
-    $isLive = $states[$nextAgenda->id] === 'live';
-    $nb = $nextAgenda->banner(); ?>
+    $isLive = $states[$nextAgenda->id] === 'live'; ?>
     <aside class="nextcard" aria-labelledby="judul-berikutnya">
-      <img class="nextcard__img nextcard__img--<?= h($nextAgenda->focus()) ?>" src="<?= h($nb['small']) ?>" alt="" width="800" height="450" decoding="async">
       <p class="nextcard__eyebrow"><?= $this->Icon->agenda($nextAgenda->slug) ?><span id="judul-berikutnya"><?= $isLive ? 'Sedang berlangsung' : 'Agenda berikutnya' ?></span></p>
       <p class="nextcard__title"><?= h($nextAgenda->title) ?></p>
       <p class="nextcard__meta"><?= $this->Icon->i('calendar') ?><?= h(IdDate::weekday($nextAgenda->starts_on)) ?>, <?= h(IdDate::long($nextAgenda->starts_on)) ?></p>
@@ -81,7 +79,7 @@ $months = ['', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', '
         <h3 class="tl-month__head" id="bln-<?= h((string)$ym) ?>"><span><?= h($months[(int)$mm]) ?></span> <?= h($yy) ?></h3>
         <ol class="tl tl--page">
         <?php foreach ($items as $a) : ?>
-            <?= $this->element('Agenda.agenda_item', ['a' => $a, 'state' => $states[$a->id], 'label' => $labels[$states[$a->id]], 'ics' => true, 'hl' => 'h4', 'thumb' => true]) ?>
+            <?= $this->element('Agenda.agenda_item', ['a' => $a, 'state' => $states[$a->id], 'label' => $labels[$states[$a->id]], 'ics' => true, 'hl' => 'h4']) ?>
         <?php endforeach; ?>
         </ol>
       </section>

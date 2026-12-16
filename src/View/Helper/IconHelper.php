@@ -13,7 +13,7 @@ use Cake\View\Helper;
  */
 class IconHelper extends Helper
 {
-    public const AGENDA = ['bukber', 'halalbihalal', 'golf', 'civilcare', 'civilrun', 'ricec', 'talkshow', 'reunion'];
+    public const AGENDA = ['sayembara-logo', 'launching', 'bukber', 'halalbihalal', 'golf', 'civilcare', 'civilrun', 'ricec', 'talkshow', 'reunion'];
 
     public function i(string $name, string $class = ''): string
     {

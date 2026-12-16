@@ -49,9 +49,11 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
       <p class="eyebrow">Identitas visual · 70 Tahun Teknik Sipil ITS</p>
       <h1 class="display lghero__title" data-split>The Connecting Span</h1>
       <p class="lead">Pedoman ringkas logo peringatan 70 tahun Teknik Sipil ITS: filosofi, bagian-bagian logo, warna, huruf, cara pakai yang benar, dan berkas resmi untuk diunduh.</p>
-      <nav class="lgtoc" aria-label="Isi halaman"><?php foreach ($toc as $id => $t) :
-            ?><a href="#<?= h($id) ?>"><?= h($t) ?></a><?php
-                                                    endforeach; ?></nav>
+      <nav class="lgtoc" aria-label="Isi halaman">
+<?php foreach ($toc as $id => $t) : ?>
+        <a href="#<?= h($id) ?>"><?= h($t) ?></a>
+<?php endforeach; ?>
+      </nav>
     </div>
     <figure class="lghero__logo" data-reveal><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="460" height="433" fetchpriority="high"></figure>
   </div>
@@ -92,9 +94,11 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
 <?php $i = 0;
 foreach (LogoContent::ELEMENTS as $k => $label) :
     $i++; ?>
-        <li data-reveal><span class="anat__no" aria-hidden="true"><?= $i ?></span><div><h3><?= h($label) ?></h3><p><?= h($shape[$k]) ?></p><?php if (!empty($elements[$k])) :
-            ?><p class="anat__mean"><b>Makna:</b> <?= nl2br(h((string)$elements[$k])) ?></p><?php
-                                                                                    endif; ?></div></li>
+        <li data-reveal><span class="anat__no" aria-hidden="true"><?= $i ?></span><div><h3><?= h($label) ?></h3><p><?= h($shape[$k]) ?></p>
+    <?php if (!empty($elements[$k])) : ?>
+          <p class="anat__mean"><b>Makna:</b> <?= nl2br(h((string)$elements[$k])) ?></p>
+    <?php endif; ?>
+        </div></li>
 <?php endforeach; ?>
       </ol>
     </div>

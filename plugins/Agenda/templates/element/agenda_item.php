@@ -31,7 +31,9 @@ $time = trim((string)($a->time_text ?? ''));
       <?php if ($a->note) :
             ?><p class="tl__desc"><?= h($a->note) ?></p><?php
       endif; ?>
-      <p class="tl__meta"><span><?= $this->Icon->i('pin') ?><span class="visually-hidden">Lokasi: </span><?= h($a->venue) ?></span><span><?= $this->Icon->i('clock') ?><span class="visually-hidden">Waktu: </span><?= $time !== '' ? h($time) : 'Waktu diumumkan panitia' ?></span></p>
+      <p class="tl__meta"><span><?= $this->Icon->i('pin') ?><span class="visually-hidden">Lokasi: </span><?= h($a->venue) ?></span><?php if ($time !== '' || $state !== 'done') :
+            ?><span><?= $this->Icon->i('clock') ?><span class="visually-hidden">Waktu: </span><?= $time !== '' ? h($time) : 'Waktu diumumkan panitia' ?></span><?php
+                                endif; ?></p>
     </div>
     <p class="tl__actions">
       <?php if (!empty($ics) && $state !== 'done' && $state !== 'live') :

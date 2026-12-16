@@ -1114,3 +1114,12 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .rules { margin-top: var(--sp-7); }
 .ratio__seg--span { color: var(--navy-950); }
 @media (max-width: 640px) { .listhead .tabs { display: flex; flex-wrap: wrap; border-radius: var(--r-lg); } .listhead .tabs a { flex: 1 1 auto; justify-content: center; } }
+/* Banner agenda: tint biru navy merata seperti situs lama (foto tetap terlihat, teks kontras) */
+.evhead__media { filter: grayscale(.45) contrast(1.05) brightness(.95); }
+.evhead__shade { background:
+  linear-gradient(90deg, rgb(1 24 74 / .9) 0%, rgb(2 42 112 / .74) 45%, rgb(4 62 150 / .58) 100%),
+  linear-gradient(0deg, rgb(1 18 52 / .7) 0%, transparent 38%); }
+.evhead__shade::after { content: ""; position: absolute; inset: 0; background: rgb(4 70 170 / .28); mix-blend-mode: color; }
+@media (max-width: 900px) {
+  .evhead__shade { background: linear-gradient(180deg, rgb(1 24 74 / .62) 0%, rgb(2 42 112 / .5) 18%, rgb(1 30 86 / .8) calc(var(--header-h) + 34vw), var(--navy-950) calc(var(--header-h) + 60vw)); }
+}

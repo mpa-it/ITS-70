@@ -60,7 +60,10 @@ class Agenda extends Entity
     /** Banner bawaan per agenda (webroot/photo/agenda/<slug>.webp) dari panitia; unggahan admin menggantikannya. */
     public const DEFAULT_BANNERS = ['bukber', 'halalbihalal', 'golf', 'civilcare', 'civilrun', 'ricec', 'talkshow', 'reunion'];
 
-    /** @return array{src:string, small:string, og:string, custom:bool} URL banner (unggahan, bawaan, atau foto gerbang). */
+    /** Agenda tanpa foto khusus: pakai foto lain yang relevan (dasar nama di webroot/photo). */
+    public const OTHER_BANNERS = ['sayembara-logo' => 'logo-sketsa', 'launching' => 'gerbang-civil'];
+
+    /** @return array{src:string, small:string, og:string, custom:bool} URL banner (unggahan, bawaan, atau foto pengganti). */
     public function banner(): array
     {
         if ($this->banner_file) {
@@ -68,7 +71,7 @@ class Agenda extends Entity
 
             return ['src' => '/uploads/agenda/' . $f, 'small' => '/uploads/agenda/' . str_replace('.jpg', '-k.jpg', $f), 'og' => '/uploads/agenda/' . $f, 'custom' => true];
         }
-        $base = in_array($this->slug, self::DEFAULT_BANNERS, true) ? '/photo/agenda/' . $this->slug : '/photo/gerbang-civil';
+        $base = in_array($this->slug, self::DEFAULT_BANNERS, true) ? '/photo/agenda/' . $this->slug : '/photo/' . (self::OTHER_BANNERS[$this->slug] ?? 'gerbang-civil');
 
         return ['src' => $base . '.webp', 'small' => $base . '-k.webp', 'og' => $base . '.jpg', 'custom' => false];
     }

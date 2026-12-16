@@ -64,7 +64,7 @@ endif; ?>
 <?php endif; ?>
       <dl class="facts">
         <div><dt><?= $this->Icon->i('calendar') ?>Tanggal</dt><dd><?= h($dateText) ?></dd></div>
-        <div><dt><?= $this->Icon->i('clock') ?>Waktu</dt><dd><?= $time !== '' ? h($time) : 'Diumumkan panitia' ?></dd></div>
+        <div><dt><?= $this->Icon->i('clock') ?>Waktu</dt><dd><?= $time !== '' ? h($time) : ($done ? '–' : 'Diumumkan panitia') ?></dd></div>
         <div><dt><?= $this->Icon->i('pin') ?>Lokasi</dt><dd><?= h($agenda->venue) ?></dd></div>
         <div><dt><?= $this->Icon->i('ticket') ?>Pendaftaran</dt><dd><?= $done || $live ? 'Ditutup' : 'Informasi &amp; pendaftaran segera dibuka' ?></dd></div>
       </dl>
@@ -86,9 +86,12 @@ endif; ?>
       <?php foreach (preg_split('/\R{2,}/', trim($agenda->body)) ?: [] as $para) :
             ?><p><?= nl2br(h($para)) ?></p><?php
       endforeach; ?>
+<?php elseif ($done) : ?>
+      <p>Agenda ini telah terlaksana sebagai bagian dari rangkaian <strong><?= h(Site::NAME) ?></strong> bertema <em><?= h(Site::TAGLINE) ?></em>, menuju Puncak Civil Reunion pada 20 November 2027 di Graha ITS. Dokumentasi akan ditampilkan di halaman ini bila diterbitkan panitia.</p>
 <?php else : ?>
       <p>Agenda ini merupakan bagian dari rangkaian <strong><?= h(Site::NAME) ?></strong> bertema <em><?= h(Site::TAGLINE) ?></em>, menuju Puncak Civil Reunion pada 20 November 2027 di Graha ITS. Rincian acara, biaya, dan pendaftaran akan diumumkan di halaman ini serta kanal resmi panitia.</p>
 <?php endif; ?>
+<?php if (!$done) : ?>
       <div class="steps">
         <h3>Cara mengikuti</h3>
         <ol>
@@ -97,6 +100,7 @@ endif; ?>
           <li><span><strong>Tanyakan langsung.</strong> Hubungi <?= h(Site::WA_NAME) ?> via WhatsApp <?= h(Site::WA_DISPLAY) ?> pada jam kerja, <?= h(Site::WA_HOURS) ?>.</span></li>
         </ol>
       </div>
+<?php endif; ?>
       <nav class="pager" aria-label="Agenda lain">
 <?php if ($prev) :
     ?><a href="/agenda/<?= h($prev->slug) ?>"><small><?= $this->Icon->i('arrow-left') ?>Sebelumnya</small><b><?= h($prev->title) ?></b></a><?php
@@ -142,6 +146,7 @@ if ($news !== [] || $albums !== []) : ?>
 </section>
 <?php endif; ?>
 <?= $this->cell('Sponsorship.Showcase', ['agenda', $agenda->slug]) ?>
+<?php if (!$done) : ?>
 <section class="cta on-dark" aria-labelledby="judul-sponsor">
   <img class="cta__img" src="/photo/departemen.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.1">
   <div class="wrap"><div class="cta__inner">
@@ -151,4 +156,5 @@ if ($news !== [] || $albums !== []) : ?>
     <a class="btn btn--light" href="/sponsorship" data-reveal>Lihat paket sponsorship</a>
   </div></div>
 </section>
+<?php endif; ?>
 </main>
