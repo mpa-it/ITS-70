@@ -60,6 +60,17 @@ hPanel → **Lanjutan → Cron Job**, tiap 10 menit: `php /home/u987619344/its70
 ## 10. Pindah ke https://www.tekniksipilits70th.com (nanti)
 Tidak perlu hosting ulang. Di hPanel tambahkan domain itu sebagai domain tambahan/situs yang folder dokumennya sama (`its70/webroot`), pasang SSL, ubah DNS dari Vercel ke Hostinger (turunkan TTL sehari sebelumnya; simpan catatan DNS lama untuk rollback). Di `config/.env`: ubah `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com` dan **hapus baris `APP_STAGING`** (atau set `false`) supaya situs bisa diindeks. Bersihkan data uji. Jangan menunggu sampai hari-H untuk email: atur SPF/DKIM untuk domain pengirim.
 
+## Naik ke PHP 8.3 (disarankan)
+
+Pengaturan **Konfigurasi PHP** di hPanel berlaku untuk **semua website dalam paket hosting**, termasuk situs utama perusahaan. Hostinger juga hanya mengizinkan **menurunkan versi selama sesi login yang sama**. Urutan aman:
+
+1. Catat semua website di paket hosting. Unduh salinan `public_html/.htaccess` situs utama.
+2. hPanel → Website → Kelola → Tingkat Lanjut → Konfigurasi PHP → pilih **PHP 8.3** → Perbarui.
+3. Tab **Ekstensi**: pastikan `intl`, `mbstring`, `pdo_mysql`, `sodium`, `openssl`, `simplexml`, `zip`, `fileinfo`, `gd` aktif.
+4. **Jangan logout dulu.** Masuk panel ITS-70 sebagai Super Admin → **Sistem → Info Sistem**: harus tampil "Server siap" dengan PHP 8.3.x. Uji juga situs utama perusahaan (beranda, formulir).
+5. Bila ada yang rusak, turunkan kembali ke 8.2 saat itu juga.
+6. Bila Info Sistem tetap menunjukkan 8.2, cari baris `SetHandler application/x-lsphp82` atau `AddHandler` di `.htaccess` folder publik dan folder induknya; hapus hanya baris itu (simpan salinan dulu). Paket ITS-70 sendiri tidak memuat baris handler.
+
 ## Pemecahan masalah singkat
 - **Halaman 500/putih**: lihat `its70/logs/error.log`. Penyebab umum: PHP < 8.2, ekstensi kurang, `DATABASE_URL` salah, folder `tmp/`/`logs/` tak bisa ditulis.
 - **Error "Invalid Host header" / 400**: `APP_FULL_BASE_URL` tidak sama dengan alamat yang dibuka (harus `https://stagits.multipowerabadi.co.id`, tanpa garis miring akhir).

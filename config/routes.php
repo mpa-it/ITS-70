@@ -65,6 +65,7 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/pengaturan', ['controller' => 'Settings', 'action' => 'index']);
         $builder->connect('/pengaturan/fitur', ['controller' => 'Settings', 'action' => 'toggle']);
         $builder->connect('/audit', ['controller' => 'AuditLogs', 'action' => 'index']);
+        $builder->connect('/sistem', ['controller' => 'System', 'action' => 'index']);
         $builder->connect('/akun', ['controller' => 'Account', 'action' => 'index']);
         $builder->connect('/berita', ['controller' => 'News', 'action' => 'index']);
         $builder->connect('/berita/baru', ['controller' => 'News', 'action' => 'add']);
