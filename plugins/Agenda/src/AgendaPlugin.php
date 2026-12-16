@@ -16,7 +16,11 @@ class AgendaPlugin extends BasePlugin
         $routes->scope('/', function (RouteBuilder $b): void {
             $b->connect('/agenda', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'index']);
             $b->connect('/agenda/{slug}', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'view'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
-            $b->connect('/agenda/{slug}/kalender.ics', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'ics'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
+            $b->connect(
+                '/agenda/{slug}/kalender.ics',
+                ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'ics'],
+                ['slug' => '[a-z0-9-]+', 'pass' => ['slug']],
+            );
         });
         $routes->prefix('Admin', ['path' => '/admin'], function (RouteBuilder $b): void {
             $b->connect('/agenda', ['plugin' => 'Agenda', 'controller' => 'Agendas', 'action' => 'index']);

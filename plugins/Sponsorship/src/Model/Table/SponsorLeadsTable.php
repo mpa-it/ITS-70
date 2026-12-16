@@ -25,8 +25,16 @@ class SponsorLeadsTable extends Table
     {
         return $validator
             ->requirePresence('name', 'create', 'Nama wajib diisi.')->notEmptyString('name', 'Nama wajib diisi.')->maxLength('name', 120)
-            ->requirePresence('company', 'create', 'Perusahaan/instansi wajib diisi.')->notEmptyString('company', 'Perusahaan/instansi wajib diisi.')->maxLength('company', 160)
-            ->requirePresence('email', 'create', 'E-mail wajib diisi.')->notEmptyString('email', 'E-mail wajib diisi.')->email('email', false, 'E-mail tidak valid.')->maxLength('email', 190)
+            ->requirePresence(
+                'company',
+                'create',
+                'Perusahaan/instansi wajib diisi.',
+            )->notEmptyString('company', 'Perusahaan/instansi wajib diisi.')->maxLength('company', 160)
+            ->requirePresence(
+                'email',
+                'create',
+                'E-mail wajib diisi.',
+            )->notEmptyString('email', 'E-mail wajib diisi.')->email('email', false, 'E-mail tidak valid.')->maxLength('email', 190)
             ->allowEmptyString('job_title')->maxLength('job_title', 120)
             ->allowEmptyString('phone')->maxLength('phone', 40)
             ->add('phone', 'format', ['rule' => ['custom', '/^[0-9+()\-\s.]{6,40}$/'], 'message' => 'Nomor telepon tidak valid.'])

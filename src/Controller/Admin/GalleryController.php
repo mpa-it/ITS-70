@@ -79,7 +79,14 @@ class GalleryController extends AppController
             }
             try {
                 if (!$a->hasErrors() && $t->save($a)) {
-                    (new AuditLogger())->log('galeri.updated', $this->currentUser()->id, 'GalleryAlbums', $a->id, ['tayang' => $a->published], $this->request->clientIp());
+                    (new AuditLogger())->log(
+                        'galeri.updated',
+                        $this->currentUser()->id,
+                        'GalleryAlbums',
+                        $a->id,
+                        ['tayang' => $a->published],
+                        $this->request->clientIp(),
+                    );
                     $this->Flash->success('Album tersimpan' . ($a->published ? ' dan tayang di situs.' : '.'));
 
                     return $this->redirect('/admin/galeri/' . $a->id);
@@ -87,9 +94,18 @@ class GalleryController extends AppController
             } catch (RecordNotFoundException) {
                 $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
             }
-            $this->Flash->error('Album belum tersimpan. ' . implode(' ', array_map(static fn($e): string => (string)(is_array($e) ? reset($e) : $e), $a->getErrors())));
+            $this->Flash->error('Album belum tersimpan. ' . implode(
+                ' ',
+                array_map(static fn($e): string => (string)(is_array($e) ? reset($e) : $e), $a->getErrors()),
+            ));
         }
-        $this->set(['a' => $a, 'photos' => (new Publikasi())->photos($a->id), 'agendas' => $this->agendaNames(), 'canPublish' => $this->canPublish(), 'max' => self::MAX_PER_UPLOAD]);
+        $this->set([
+            'a' => $a,
+            'photos' => (new Publikasi())->photos($a->id),
+            'agendas' => $this->agendaNames(),
+            'canPublish' => $this->canPublish(),
+            'max' => self::MAX_PER_UPLOAD,
+        ]);
 
         return null;
     }
@@ -132,16 +148,35 @@ class GalleryController extends AppController
                 $f->moveTo($tmp);
                 $r = ImageProcessor::store($tmp, (int)$f->getSize(), 'galeri/' . $a->id);
                 $e = $photos->newEmptyEntity();
-                $e->patch(['album_id' => $a->id, 'file' => $r['file'], 'thumb_file' => $r['thumb'], 'width' => $r['width'], 'height' => $r['height'], 'sort' => ++$sort], ['guard' => false]);
+                $e->patch(
+                    [
+                        'album_id' => $a->id,
+                        'file' => $r['file'],
+                        'thumb_file' => $r['thumb'],
+                        'width' => $r['width'],
+                        'height' => $r['height'],
+                        'sort' => ++$sort,
+                    ],
+                    ['guard' => false],
+                );
                 $photos->saveOrFail($e);
                 $ok++;
             } catch (RuntimeException $e) {
                 $fail[] = (string)$f->getClientFilename() . ': ' . $e->getMessage();
             } finally {
-                @unlink($tmp);
+                if (is_file($tmp)) {
+                    unlink($tmp);
+                }
             }
         }
-        (new AuditLogger())->log('galeri.uploaded', $this->currentUser()->id, 'GalleryAlbums', $a->id, ['foto' => $ok, 'gagal' => count($fail)], $this->request->clientIp());
+        (new AuditLogger())->log(
+            'galeri.uploaded',
+            $this->currentUser()->id,
+            'GalleryAlbums',
+            $a->id,
+            ['foto' => $ok, 'gagal' => count($fail)],
+            $this->request->clientIp(),
+        );
         if ($ok > 0) {
             $this->Flash->success($ok . ' foto ditambahkan.');
         }
@@ -173,7 +208,13 @@ class GalleryController extends AppController
             (new AuditLogger())->log('galeri.photo_deleted', $this->currentUser()->id, 'GalleryPhotos', $p->id, [], $this->request->clientIp());
             $this->Flash->success('Foto disembunyikan.');
         } else {
-            $t->patchEntity($p, ['caption' => mb_substr(trim((string)$this->request->getData('caption')), 0, 300) ?: null, 'sort' => (int)$this->request->getData('sort')]);
+            $t->patchEntity(
+                $p,
+                [
+                    'caption' => mb_substr(trim((string)$this->request->getData('caption')), 0, 300) ?: null,
+                    'sort' => (int)$this->request->getData('sort'),
+                ],
+            );
             $t->saveOrFail($p);
             $this->Flash->success('Keterangan foto tersimpan.');
         }

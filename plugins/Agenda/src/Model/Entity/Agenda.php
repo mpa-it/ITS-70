@@ -69,9 +69,18 @@ class Agenda extends Entity
         if ($this->banner_file) {
             $f = (string)$this->banner_file;
 
-            return ['src' => '/uploads/agenda/' . $f, 'small' => '/uploads/agenda/' . str_replace('.jpg', '-k.jpg', $f), 'og' => '/uploads/agenda/' . $f, 'custom' => true];
+            return [
+                'src' => '/uploads/agenda/' . $f,
+                'small' => '/uploads/agenda/' . str_replace('.jpg', '-k.jpg', $f),
+                'og' => '/uploads/agenda/' . $f,
+                'custom' => true,
+            ];
         }
-        $base = in_array($this->slug, self::DEFAULT_BANNERS, true) ? '/photo/agenda/' . $this->slug : '/photo/' . (self::OTHER_BANNERS[$this->slug] ?? 'gerbang-civil');
+        $base = in_array(
+            $this->slug,
+            self::DEFAULT_BANNERS,
+            true,
+        ) ? '/photo/agenda/' . $this->slug : '/photo/' . (self::OTHER_BANNERS[$this->slug] ?? 'gerbang-civil');
 
         return ['src' => $base . '.webp', 'small' => $base . '-k.webp', 'og' => $base . '.jpg', 'custom' => false];
     }

@@ -28,7 +28,14 @@ class SponsorsController extends AppController
                 $list[] = $s;
             }
         }
-        usort($list, static fn(Sponsor $a, Sponsor $b): int => array_search($a->package_slug, SponsorShowcase::ORDER, true) <=> array_search($b->package_slug, SponsorShowcase::ORDER, true) ?: strcmp($a->name, $b->name));
+        usort(
+            $list,
+            static fn(Sponsor $a, Sponsor $b): int => array_search($a->package_slug, SponsorShowcase::ORDER, true) <=> array_search(
+                $b->package_slug,
+                SponsorShowcase::ORDER,
+                true,
+            ) ?: strcmp($a->name, $b->name),
+        );
         $stats = (new SponsorShowcase())->stats(30);
         $this->set(['list' => $list, 'stats' => $stats, 'packages' => $this->packageNames(), 'agendas' => $this->agendaNames()]);
     }
@@ -80,13 +87,21 @@ class SponsorsController extends AppController
                 return $this->redirect('/admin/etalase/' . $s->id . '/hapus');
             }
             $logo = $s->logo_file;
-            $snapshot = ['nama' => $s->name, 'paket' => $s->package_slug, 'tayang' => (bool)$s->published, 'tayangan' => $stats['impressions'], 'klik' => $stats['clicks']];
+            $snapshot = [
+                'nama' => $s->name,
+                'paket' => $s->package_slug,
+                'tayang' => (bool)$s->published,
+                'tayangan' => $stats['impressions'],
+                'klik' => $stats['clicks'],
+            ];
             $t->getConnection()->transactional(function () use ($t, $s): void {
                 $this->fetchTable('Sponsorship.SponsorStats')->deleteAll(['sponsor_id' => $s->id]);
                 $t->deleteOrFail($s);
             });
             if ($logo && $t->find()->where(['logo_file' => $logo])->count() === 0 && preg_match('/^[A-Za-z0-9_-]+\.png$/', $logo)) {
-                @unlink(LogoProcessor::dir() . DIRECTORY_SEPARATOR . $logo);
+                if (is_file(LogoProcessor::dir() . DIRECTORY_SEPARATOR . $logo)) {
+                    unlink(LogoProcessor::dir() . DIRECTORY_SEPARATOR . $logo);
+                }
             }
             (new AuditLogger())->log('etalase.purged', $this->currentUser()->id, 'Sponsors', $s->id, $snapshot, $this->request->clientIp());
             $this->Flash->success('Sponsor "' . $s->name . '" dihapus permanen dan tidak lagi tampil di situs.');
@@ -119,7 +134,8 @@ class SponsorsController extends AppController
         try {
             if ($t->save($s)) {
                 (new AuditLogger())->log('etalase.toggled', $this->currentUser()->id, 'Sponsors', $s->id, ['tayang' => $on], $this->request->clientIp());
-                $this->Flash->success('Sponsor "' . $s->name . '" ' . ($on ? 'kini tayang di situs.' : 'disembunyikan dari situs (tetap tersimpan di etalase).'));
+                $state = $on ? 'kini tayang di situs.' : 'disembunyikan dari situs (tetap tersimpan di etalase).';
+                $this->Flash->success('Sponsor "' . $s->name . '" ' . $state);
 
                 return $this->redirect('/admin/etalase');
             }
@@ -155,7 +171,9 @@ class SponsorsController extends AppController
                 } catch (RuntimeException $e) {
                     $s->setError('logo', [$e->getMessage()]);
                 } finally {
-                    @unlink($tmp);
+                    if (is_file($tmp)) {
+                        unlink($tmp);
+                    }
                 }
             } elseif ($file !== null && $file->getError() !== UPLOAD_ERR_NO_FILE) {
                 $s->setError('logo', ['Unggah logo gagal (kode ' . $file->getError() . ').']);
@@ -166,7 +184,14 @@ class SponsorsController extends AppController
             try {
                 $t->checkRules($s, $s->isNew() ? 'create' : 'update'); // tampilkan semua galat sekaligus (mis. batas agenda paket)
                 if (!$s->hasErrors() && $t->save($s)) {
-                    (new AuditLogger())->log($isNew ? 'etalase.created' : 'etalase.updated', $this->currentUser()->id, 'Sponsors', $s->id, ['paket' => $s->package_slug, 'tayang' => $s->published], $this->request->clientIp());
+                    (new AuditLogger())->log(
+                        $isNew ? 'etalase.created' : 'etalase.updated',
+                        $this->currentUser()->id,
+                        'Sponsors',
+                        $s->id,
+                        ['paket' => $s->package_slug, 'tayang' => $s->published],
+                        $this->request->clientIp(),
+                    );
                     $this->Flash->success('Sponsor tersimpan' . ($s->published ? ' dan tayang di situs.' : ' (belum tayang).'));
 
                     return $this->redirect('/admin/etalase');

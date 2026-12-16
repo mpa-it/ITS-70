@@ -23,7 +23,10 @@ final class LogoProcessor
             if (!mkdir($d, 0755, true) && !is_dir($d)) {
                 throw new RuntimeException('Folder logo tidak dapat dibuat.');
             }
-            file_put_contents(dirname($d) . DIRECTORY_SEPARATOR . '.htaccess', "Options -Indexes\n<FilesMatch \"\\.(php|phtml|phar|pl|py|cgi|sh)$\">\n  Require all denied\n</FilesMatch>\n");
+            file_put_contents(
+                dirname($d) . DIRECTORY_SEPARATOR . '.htaccess',
+                "Options -Indexes\n<FilesMatch \"\\.(php|phtml|phar|pl|py|cgi|sh)$\">\n  Require all denied\n</FilesMatch>\n",
+            );
         }
 
         return $d;
@@ -39,6 +42,7 @@ final class LogoProcessor
             throw new RuntimeException('Ukuran logo maksimal 2 MB.');
         }
         $raw = (string)file_get_contents($tmpPath);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- berkas unggahan bisa rusak; kegagalan ditangani lewat nilai kembali
         $info = @getimagesizefromstring($raw);
         if ($info === false || !in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true)) {
             throw new RuntimeException('Format logo harus PNG, JPG, atau WebP.');
@@ -46,6 +50,7 @@ final class LogoProcessor
         if ($info[0] < 40 || $info[1] < 20 || $info[0] > 6000 || $info[1] > 6000) {
             throw new RuntimeException('Dimensi logo tidak wajar (minimal 40x20 piksel).');
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- berkas unggahan bisa rusak; kegagalan ditangani lewat nilai kembali
         $src = @imagecreatefromstring($raw);
         if ($src === false) {
             throw new RuntimeException('Logo tidak dapat dibaca.');

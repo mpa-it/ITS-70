@@ -58,7 +58,17 @@ class AgendasController extends AppController
                     if ($oldBanner && $oldBanner !== $agenda->banner_file) {
                         self::removeBanner($oldBanner);
                     }
-                    (new AuditLogger())->log('agenda.updated', $this->currentUser()->id, 'Agendas', $agenda->id, ['slug' => $agenda->slug, 'banner' => $agenda->banner_file !== $oldBanner ? ($agenda->banner_file ? 'diganti' : 'dihapus') : 'tetap'], $this->request->clientIp());
+                    (new AuditLogger())->log(
+                        'agenda.updated',
+                        $this->currentUser()->id,
+                        'Agendas',
+                        $agenda->id,
+                        [
+                            'slug' => $agenda->slug,
+                            'banner' => $agenda->banner_file !== $oldBanner ? ($agenda->banner_file ? 'diganti' : 'dihapus') : 'tetap',
+                        ],
+                        $this->request->clientIp(),
+                    );
                     $this->Flash->success('Agenda tersimpan.');
 
                     return $this->redirect('/admin/agenda');
@@ -99,7 +109,9 @@ class AgendasController extends AppController
             } catch (RuntimeException $e) {
                 $agenda->setError('banner', [$e->getMessage()]);
             } finally {
-                @unlink($tmp);
+                if (is_file($tmp)) {
+                    unlink($tmp);
+                }
             }
         } elseif ($file !== null && $file->getError() !== UPLOAD_ERR_NO_FILE) {
             $agenda->setError('banner', ['Unggah banner gagal (kode ' . $file->getError() . ').']);
@@ -114,8 +126,12 @@ class AgendasController extends AppController
             return; // hanya nama yang dibuat ImageProcessor
         }
         $dir = PublicDir::path() . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'agenda' . DIRECTORY_SEPARATOR;
-        @unlink($dir . $file);
-        @unlink($dir . str_replace('.jpg', '-k.jpg', $file));
+        if (is_file($dir . $file)) {
+            unlink($dir . $file);
+        }
+        if (is_file($dir . str_replace('.jpg', '-k.jpg', $file))) {
+            unlink($dir . str_replace('.jpg', '-k.jpg', $file));
+        }
     }
 
     public function delete(string $id): ?Response

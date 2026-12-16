@@ -19,8 +19,14 @@ final class AuditLogger
     public const GENESIS = '0000000000000000000000000000000000000000000000000000000000000000';
 
     /** @param array<string, mixed> $context */
-    public function log(string $action, ?int $userId = null, ?string $entity = null, string|int|null $entityId = null, array $context = [], ?string $ip = null): void
-    {
+    public function log(
+        string $action,
+        ?int $userId = null,
+        ?string $entity = null,
+        string|int|null $entityId = null,
+        array $context = [],
+        ?string $ip = null,
+    ): void {
         $table = $this->fetchTable('AuditLogs');
         $table->getConnection()->transactional(function () use ($table, $action, $userId, $entity, $entityId, $context, $ip): void {
             $last = $table->find()->orderByDesc('id')->first();

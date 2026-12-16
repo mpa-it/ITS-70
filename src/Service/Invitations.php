@@ -138,7 +138,17 @@ final class Invitations
         $result = 'invalid';
         $applied = 0;
         try {
-            $this->table()->getConnection()->transactional(function () use ($invitationId, $count, $userId, $requestId, $device, $method, &$inv, &$result, &$applied): void {
+            $this->table()->getConnection()->transactional(function () use (
+                $invitationId,
+                $count,
+                $userId,
+                $requestId,
+                $device,
+                $method,
+                &$inv,
+                &$result,
+                &$applied,
+            ): void {
                 $t = $this->table();
                 $affected = 0;
                 if ($invitationId !== null) {
@@ -237,7 +247,10 @@ final class Invitations
      */
     public function stats(): array
     {
-        $rows = $this->table()->find()->select(['status', 'quota', 'checked_in'])->where(['deleted IS' => null, 'event_slug' => self::EVENT])->disableHydration()->all();
+        $rows = $this->table()->find()->select(['status', 'quota', 'checked_in'])->where([
+            'deleted IS' => null,
+            'event_slug' => self::EVENT,
+        ])->disableHydration()->all();
         $s = ['invitations' => 0, 'pending' => 0, 'approved' => 0, 'people' => 0, 'arrived' => 0, 'remaining' => 0, 'groupsFull' => 0, 'groupsPartial' => 0];
         foreach ($rows as $r) {
             $s['invitations']++;

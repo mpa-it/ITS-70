@@ -208,6 +208,138 @@ class BukberTest extends AppTestCase
         $this->assertNotNull($t->find()->where(['name' => 'Ahmad'])->firstOrFail()->get('token_hash'));
     }
 
+    public function testHistoryStatsAdjustEditDeleteAndCheckinMessages(): void
+    {
+        $g = $this->invite('Keluarga Uji', 3);
+        $p = $this->invite('Menunggu Uji', 1, 'pending');
+        $this->loginFully('admin');
+        $svc = new Invitations();
+
+        foreach (
+            [
+                [['id' => $g->id, 'jumlah' => 2, 'request_id' => 'pintu-001'], 'ok', '2 orang masuk.'],
+                [['id' => $g->id, 'jumlah' => 5, 'request_id' => 'pintu-002'], 'over', 'Sisa: 1 orang.'],
+                [['id' => $p->id, 'jumlah' => 1, 'request_id' => 'pintu-003', 'metode' => 'manual'], 'pending', 'belum disetujui'],
+                [['id' => 999999, 'jumlah' => 1, 'request_id' => 'pintu-004'], 'invalid', 'QR tidak dikenal.'],
+            ] as [$data, $result, $msg]
+        ) {
+            $this->post('/admin/bukber/pindai/masuk', $data);
+            $this->assertResponseOk();
+            $this->assertSame($result, $this->json()['result']);
+            $this->assertStringContainsString($msg, (string)$this->json()['message']);
+        }
+        $this->post('/admin/bukber/pindai/masuk', ['id' => $g->id, 'jumlah' => 1, 'request_id' => 'x']);
+        $this->assertResponseCode(400, 'request_id terlalu pendek ditolak');
+
+        $this->post('/admin/bukber/pindai/cek', ['id' => $g->id]);
+        $this->assertSame(1, $this->json()['invitation']['remaining']);
+        $this->post('/admin/bukber/pindai/cek', ['id' => 999999]);
+        $this->assertFalse($this->json()['ok']);
+
+        $this->get('/admin/bukber/statistik');
+        $this->assertResponseOk();
+        $this->assertHeader('Cache-Control', 'no-store');
+        $stats = $this->json();
+        $this->assertNotEmpty($stats['recent']);
+        $this->assertSame('Keluarga Uji', $stats['recent'][array_key_last($stats['recent'])]['name']);
+
+        $this->get('/admin/bukber/riwayat');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Keluarga Uji');
+        $this->get('/admin/bukber/riwayat?hasil=over&hal=1');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Keluarga Uji');
+        $this->assertResponseNotContains('Menunggu Uji');
+
+        $this->get('/admin/bukber/pindai/cari?q=a');
+        $this->assertSame([], $this->json()['items'], 'kata kunci < 2 huruf tidak mencari');
+        $this->get('/admin/bukber/pindai/cari?q=' . rawurlencode('100%'));
+        $this->assertSame([], $this->json()['items'], 'karakter wildcard di-escape');
+
+        $this->post('/admin/bukber/' . $g->id . '/koreksi', ['kurangi' => 3]);
+        $this->assertFlashMessage('Jumlah koreksi harus 1 sampai 2.');
+        $this->post('/admin/bukber/' . $g->id . '/koreksi', ['kurangi' => 1]);
+        $this->assertRedirect('/admin/bukber/' . $g->id);
+        $this->assertSame(1, (int)$svc->table()->get($g->id)->get('checked_in'));
+        $this->assertSame(1, $svc->checkins()->find()->where(['invitation_id' => $g->id, 'result' => 'undo', 'count' => -1])->count());
+        $this->get('/admin/bukber/' . $g->id);
+        $this->assertResponseOk();
+
+        $this->get('/admin/bukber/' . $g->id . '/ubah');
+        $this->assertResponseOk();
+        $fresh = $svc->table()->get($g->id);
+        $this->post('/admin/bukber/' . $g->id . '/ubah', ['version' => 0, 'name' => 'Basi', 'kind' => 'kelompok', 'quota' => 3]);
+        $this->assertRedirect('/admin/bukber/' . $g->id . '/ubah');
+        $this->post('/admin/bukber/' . $g->id . '/ubah', ['version' => $fresh->get('version'), 'name' => '', 'kind' => 'kelompok', 'quota' => 3]);
+        $this->assertResponseOk();
+        $this->assertResponseContains('Undangan belum tersimpan');
+        $this->post('/admin/bukber/' . $g->id . '/ubah', [
+            'version' => $fresh->get('version'), 'name' => 'Keluarga Uji Baru', 'kind' => 'kelompok', 'quota' => 4, 'email' => ' ', 'notes' => '',
+        ]);
+        $this->assertRedirect('/admin/bukber/' . $g->id);
+        $this->assertSame('Keluarga Uji Baru', $svc->table()->get($g->id)->get('name'));
+
+        $this->post('/admin/bukber/' . $p->id . '/putuskan', ['aksi' => 'setujui', 'version' => $svc->table()->get($p->id)->get('version')]);
+        $this->assertSame('approved', $svc->table()->get($p->id)->get('status'));
+        $this->post('/admin/bukber/' . $p->id . '/putuskan', ['aksi' => 'entah', 'version' => $svc->table()->get($p->id)->get('version')]);
+        $this->assertFlashMessage('Permintaan tidak valid atau data telah berubah. Muat ulang halaman.');
+
+        $noMail = $this->invite('Tanpa Email');
+        $this->post('/admin/bukber/' . $noMail->id . '/email');
+        $this->assertFlashMessage('Email hanya untuk undangan disetujui yang memiliki alamat email.');
+
+        $this->post('/admin/bukber/' . $g->id . '/hapus');
+        $this->assertRedirect('/admin/bukber');
+        $gone = $svc->table()->get($g->id);
+        $this->assertNotNull($gone->get('deleted'));
+        $this->assertSame('revoked', $gone->get('status'));
+        $this->get('/admin/bukber/' . $g->id);
+        $this->assertResponseCode(404);
+
+        foreach (['', '?tampil=menunggu', '?q=Menunggu'] as $qs) {
+            $this->get('/admin/bukber' . $qs);
+            $this->assertResponseOk();
+        }
+    }
+
+    public function testImportRejectsBadUploadsAndStalePreview(): void
+    {
+        $this->loginFully('admin');
+        $this->post('/admin/bukber/impor');
+        $this->assertResponseContains('Pilih berkas XLSX atau CSV terlebih dahulu.');
+
+        $txt = (string)tempnam(TMP, 'imp');
+        file_put_contents($txt, 'halo');
+        $this->configRequest(['files' => ['berkas' => new UploadedFile($txt, 4, UPLOAD_ERR_OK, 'tamu.txt', 'text/plain')]]);
+        $this->post('/admin/bukber/impor');
+        $this->assertResponseContains('Format tidak didukung. Gunakan XLSX atau CSV.');
+
+        $this->replaceRequest([]);
+        $this->configRequest(['files' => ['berkas' => new UploadedFile($txt, 3 * 1024 * 1024, UPLOAD_ERR_OK, 'tamu.csv', 'text/csv')]]);
+        $this->post('/admin/bukber/impor');
+        $this->assertResponseContains('Berkas terlalu besar (maksimal 2 MB).');
+
+        $this->replaceRequest([]);
+        $this->configRequest(['files' => ['berkas' => new UploadedFile($txt, 4, UPLOAD_ERR_OK, 'tamu.xlsx', 'application/octet-stream')]]);
+        $this->post('/admin/bukber/impor');
+        $this->assertResponseContains('Berkas bukan XLSX yang valid.');
+        $this->assertResponseNotContains('name="token" value="');
+
+        $this->replaceRequest([]);
+        $this->post('/admin/bukber/impor/simpan', ['token' => '../../etc/passwd']);
+        $this->assertRedirect('/admin/bukber/impor');
+        $this->assertFlashMessage('Pratinjau kedaluwarsa. Unggah ulang berkas.');
+        $this->post('/admin/bukber/impor/simpan', ['token' => str_repeat('a', 32)]);
+        $this->assertRedirect('/admin/bukber/impor');
+
+        $tok = bin2hex(random_bytes(16));
+        $dir = TMP . 'import' . DS;
+        file_put_contents($dir . $tok . '.json', json_encode(['user' => 999999, 'at' => time(), 'records' => []]));
+        $this->post('/admin/bukber/impor/simpan', ['token' => $tok]);
+        $this->assertRedirect('/admin/bukber/impor', 'pratinjau milik pengguna lain ditolak');
+        $this->assertFileDoesNotExist($dir . $tok . '.json');
+    }
+
     // ---------- Publik ----------
 
     public function testGuestPageShowsQrWithoutContactDataAndIsNotCached(): void

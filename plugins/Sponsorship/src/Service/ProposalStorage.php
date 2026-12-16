@@ -65,7 +65,9 @@ final class ProposalStorage
         }
         chmod($tmp, 0640);
         if (!rename($tmp, $this->path())) {
-            @unlink($tmp);
+            if (is_file($tmp)) {
+                unlink($tmp);
+            }
             throw new RuntimeException('Berkas gagal disimpan.');
         }
     }

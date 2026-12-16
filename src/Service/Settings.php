@@ -24,12 +24,30 @@ final class Settings
 
     /** Label & penjelasan bendera untuk layar Pengaturan. */
     public const FLAG_INFO = [
-        'feature.logo_winner' => ['Kredit pencipta logo', 'Menampilkan nama pemenang/pencipta logo di halaman Identitas Logo. Nyalakan bila kredit resmi sudah disetujui.'],
-        'feature.logo_rules' => ['Aturan ruang bebas & ukuran minimum logo', 'Menampilkan pedoman teknis pemakaian logo. Nyalakan setelah pedoman resmi ditetapkan.'],
+        'feature.logo_winner' => [
+            'Kredit pencipta logo',
+            'Menampilkan nama pemenang/pencipta logo di halaman Identitas Logo. Nyalakan bila kredit resmi sudah disetujui.',
+        ],
+        'feature.logo_rules' => [
+            'Aturan ruang bebas & ukuran minimum logo',
+            'Menampilkan pedoman teknis pemakaian logo. Nyalakan setelah pedoman resmi ditetapkan.',
+        ],
         'feature.chatbot' => ['Asisten tanya-jawab (belum tersedia)', 'Disiapkan untuk tahap berikutnya; menyalakannya belum menampilkan apa pun.'],
-        'feature.depth' => ['Efek kedalaman (glass, neumorphic, 3D)', 'Kaca beku tipis di header & kartu di atas foto, bayangan lembut di permukaan gading, dan kemiringan 3D halus saat kursor di atas kartu. Matikan untuk kembali ke tampilan sebelumnya; berlaku seketika.'],
-        'feature.bukber_rsvp' => ['Pendaftaran Civil Bukber di situs', 'Membuka formulir /bukber/daftar. Pendaftar masuk status "Menunggu" dan baru mendapat QR setelah disetujui panitia di menu Undangan Bukber.'],
-        'feature.verifikasi' => ['Halaman verifikasi sertifikat', 'Halaman /verifikasi untuk memeriksa keaslian sertifikat. Tetap mati sampai kunci publik dan format kode resmi tersedia.'],
+        'feature.depth' => [
+            'Efek kedalaman (glass, neumorphic, 3D)',
+            'Kaca beku tipis di header & kartu di atas foto, bayangan lembut di permukaan gading, dan '
+                . 'kemiringan 3D halus saat kursor di atas kartu. Matikan untuk kembali ke tampilan '
+                . 'sebelumnya; berlaku seketika.',
+        ],
+        'feature.bukber_rsvp' => [
+            'Pendaftaran Civil Bukber di situs',
+            'Membuka formulir /bukber/daftar. Pendaftar masuk status "Menunggu" dan baru mendapat QR '
+                . 'setelah disetujui panitia di menu Undangan Bukber.',
+        ],
+        'feature.verifikasi' => [
+            'Halaman verifikasi sertifikat',
+            'Halaman /verifikasi untuk memeriksa keaslian sertifikat. Tetap mati sampai kunci publik dan format kode resmi tersedia.',
+        ],
     ];
 
     /** Nilai teks yang dapat diatur Super Admin (tanpa nilai bawaan; tidak pernah ditebak). */
@@ -50,7 +68,11 @@ final class Settings
     {
         $t = $this->fetchTable('Settings');
         $row = $t->find()->where(['name' => $name])->first() ?? $t->newEmptyEntity();
-        $t->patchEntity($row, ['name' => $name, 'value' => $value, 'modified' => Clock::now(), 'modified_by' => $userId], ['accessibleFields' => ['*' => true]]);
+        $t->patchEntity(
+            $row,
+            ['name' => $name, 'value' => $value, 'modified' => Clock::now(), 'modified_by' => $userId],
+            ['accessibleFields' => ['*' => true]],
+        );
         $t->saveOrFail($row);
     }
 

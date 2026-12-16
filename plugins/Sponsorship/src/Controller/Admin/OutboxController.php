@@ -22,7 +22,12 @@ class OutboxController extends AppController
     use SponsorTablesTrait;
 
     public const STATUSES = ['PENDING' => 'Menunggu', 'SENT' => 'Terkirim', 'LOGGED' => 'Dicatat (SMTP belum aktif)', 'FAILED' => 'Gagal'];
-    public const KINDS = ['lead_ack' => 'Tanda terima calon sponsor', 'lead_notify' => 'Notifikasi panitia', 'campaign' => 'Email manual', 'campaign_test' => 'Email uji'];
+    public const KINDS = [
+        'lead_ack' => 'Tanda terima calon sponsor',
+        'lead_notify' => 'Notifikasi panitia',
+        'campaign' => 'Email manual',
+        'campaign_test' => 'Email uji',
+    ];
     private const MAX_RECIPIENTS = 300;
     private const PER_PAGE = 50;
 
@@ -79,7 +84,13 @@ class OutboxController extends AppController
             $action = (string)$this->request->getData('aksi');
             if ($errors === [] && $action === 'uji') {
                 $me = $this->currentUser();
-                (new Outbox())->enqueue('campaign-test:' . $me->id . ':' . sha1($data['subjek'] . $data['isi'] . microtime()), 'campaign_test', $me->email, '[UJI] ' . $data['subjek'], $this->render1($data['isi'], $me->name));
+                (new Outbox())->enqueue(
+                    'campaign-test:' . $me->id . ':' . sha1($data['subjek'] . $data['isi'] . microtime()),
+                    'campaign_test',
+                    $me->email,
+                    '[UJI] ' . $data['subjek'],
+                    $this->render1($data['isi'], $me->name),
+                );
                 (new AuditLogger())->log('email.test', $me->id, 'EmailOutbox', null, ['subjek' => $data['subjek']], $this->request->clientIp());
                 $this->Flash->success('Email uji dimasukkan ke antrean untuk ' . $me->email . '.');
             } elseif ($errors === [] && $action === 'kirim') {
@@ -94,12 +105,29 @@ class OutboxController extends AppController
                     $sig = sha1($data['subjek'] . "\n" . $data['isi']);
                     $queued = 0;
                     foreach ($recipients as $l) {
-                        if ((new Outbox())->enqueue('campaign:' . $sig . ':' . $l->id, 'campaign', $l->email, $data['subjek'], $this->render1($data['isi'], $l->name))) {
+                        if (
+                            (new Outbox())->enqueue(
+                                'campaign:' . $sig . ':' . $l->id,
+                                'campaign',
+                                $l->email,
+                                $data['subjek'],
+                                $this->render1($data['isi'], $l->name),
+                            )
+                        ) {
                             $queued++;
                         }
                     }
-                    (new AuditLogger())->log('email.campaign', $this->currentUser()->id, 'EmailOutbox', null, ['segmen' => $data['segmen'], 'penerima' => count($recipients), 'baru' => $queued, 'subjek' => $data['subjek']], $this->request->clientIp());
-                    $this->Flash->success($queued . ' email dimasukkan ke antrean' . ($queued < count($recipients) ? ' (' . (count($recipients) - $queued) . ' dilewati karena isi yang sama sudah pernah dikirim ke penerima itu)' : '') . '.');
+                    (new AuditLogger())->log(
+                        'email.campaign',
+                        $this->currentUser()->id,
+                        'EmailOutbox',
+                        null,
+                        ['segmen' => $data['segmen'], 'penerima' => count($recipients), 'baru' => $queued, 'subjek' => $data['subjek']],
+                        $this->request->clientIp(),
+                    );
+                    $skipped = count($recipients) - $queued;
+                    $note = $skipped > 0 ? ' (' . $skipped . ' dilewati karena isi yang sama sudah pernah dikirim ke penerima itu)' : '';
+                    $this->Flash->success($queued . ' email dimasukkan ke antrean' . $note . '.');
 
                     return $this->redirect('/admin/outbox?jenis=campaign');
                 }
@@ -154,6 +182,7 @@ class OutboxController extends AppController
     private function render1(string $body, string $name): string
     {
         return str_replace('{nama}', $name, $body) . "\n\n--\nPanitia 70th Teknik Sipil ITS\n" . Site::EMAIL . ' · WhatsApp ' . Site::WA_DISPLAY . "\n"
-            . 'Anda menerima email ini karena mengajukan minat sponsorship di ' . Site::url() . '/sponsorship. Balas email ini bila tidak ingin dihubungi lagi.' . "\n";
+            . 'Anda menerima email ini karena mengajukan minat sponsorship di ' . Site::url()
+                . '/sponsorship. Balas email ini bila tidak ingin dihubungi lagi.' . "\n";
     }
 }

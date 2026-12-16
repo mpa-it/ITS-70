@@ -39,9 +39,17 @@ class DashboardController extends AppController
         ];
         $todo = [];
         if ($kpi['overdue'] > 0) {
-            $todo[] = ['alert', $kpi['overdue'] . ' konten lewat tanggal', 'Belum terbit atau ditunda. Perbarui statusnya.', '/admin/konten?tampil=daftar&lewat=1'];
+            $todo[] = [
+                'alert',
+                $kpi['overdue'] . ' konten lewat tanggal',
+                'Belum terbit atau ditunda. Perbarui statusnya.',
+                '/admin/konten?tampil=daftar&lewat=1',
+            ];
         }
-        $upcoming = (clone $live)->where(['scheduled_on >=' => $today, 'scheduled_on <=' => $today->addDays(6)])->orderBy(['scheduled_on' => 'ASC', 'id' => 'ASC'])->limit(8)->all()->toList();
+        $upcoming = (clone $live)->where([
+            'scheduled_on >=' => $today,
+            'scheduled_on <=' => $today->addDays(6),
+        ])->orderBy(['scheduled_on' => 'ASC', 'id' => 'ASC'])->limit(8)->all()->toList();
 
         $nextAgenda = null;
         foreach ($this->fetchTable('Agenda.Agendas')->find('published')->all() as $a) {
@@ -64,14 +72,29 @@ class DashboardController extends AppController
                 $todo[] = ['mail', $kpi['failed'] . ' email gagal terkirim', 'Periksa Outbox dan pengaturan SMTP.', '/admin/outbox'];
             }
             if (!OutboxSender::isConfigured()) {
-                $todo[] = ['info', 'SMTP belum diatur', 'Email masih tertahan di Outbox (' . $kpi['pending'] . ' menunggu). Isi pengaturan email di server.', '/admin/outbox'];
+                $todo[] = [
+                    'info',
+                    'SMTP belum diatur',
+                    'Email masih tertahan di Outbox (' . $kpi['pending'] . ' menunggu). Isi pengaturan email di server.',
+                    '/admin/outbox',
+                ];
             }
-            $noInfo = $this->fetchTable('Agenda.Agendas')->find('published')->where(['OR' => ['time_text IS' => null, 'time_text' => '', 'venue' => 'Diumumkan panitia']])->count();
+            $noInfo = $this->fetchTable('Agenda.Agendas')->find('published')->where(['OR' => [
+                'time_text IS' => null,
+                'time_text' => '',
+                'venue' => 'Diumumkan panitia',
+            ]])->count();
             if ($noInfo > 0) {
                 $todo[] = ['calendar', $noInfo . ' agenda belum lengkap', 'Waktu atau lokasi masih "diumumkan panitia".', '/admin/agenda'];
             }
             $noTitle = 0;
-            foreach ($this->fetchTable('Panitia.CommitteeMembers')->find()->where(['published' => true, 'deleted IS' => null, 'angkatan IS NOT' => null])->all() as $m) {
+            foreach (
+                $this->fetchTable('Panitia.CommitteeMembers')->find()->where([
+                'published' => true,
+                'deleted IS' => null,
+                'angkatan IS NOT' => null,
+                ])->all() as $m
+            ) {
                 if (method_exists($m, 'hasTitle') && !$m->hasTitle()) {
                     $noTitle++;
                 }
@@ -80,7 +103,12 @@ class DashboardController extends AppController
                 $todo[] = ['users', $noTitle . ' nama panitia tanpa gelar', 'Lengkapi gelar bila ada, agar penulisan resmi tepat.', '/admin/panitia'];
             }
             if ($sa && !(new ProposalStorage())->exists()) {
-                $todo[] = ['file', 'Proposal sponsorship belum diunggah', 'Calon sponsor yang meminta proposal belum dapat menerima tautan.', '/admin/proposal'];
+                $todo[] = [
+                    'file',
+                    'Proposal sponsorship belum diunggah',
+                    'Calon sponsor yang meminta proposal belum dapat menerima tautan.',
+                    '/admin/proposal',
+                ];
             }
         }
 
@@ -96,12 +124,16 @@ class DashboardController extends AppController
             $start = $first->greaterThan($window) ? $first : $window;
             $cap = $start->addMonths(13);
             $end = $last->lessThan($cap) ? $last : $cap;
-            for ($m = $start, $n = 0; !$m->greaterThan($end) && $n < 14; $m = $m->addMonths(1), $n++) {
+            $m = $start;
+            $n = 0;
+            while (!$m->greaterThan($end) && $n < 14) {
                 $q = (clone $live)->where(['scheduled_on >=' => $m, 'scheduled_on <' => $m->addMonths(1)]);
                 $chart[] = [
                     'm' => $m, 'pub' => (clone $q)->where(['status' => 'published'])->count(),
                     'post' => (clone $q)->where(['status' => 'postponed'])->count(), 'all' => (clone $q)->count(),
                 ];
+                $m = $m->addMonths(1);
+                $n++;
             }
         }
 

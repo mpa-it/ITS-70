@@ -11,7 +11,26 @@ final class Slug
     public static function make(string $title): string
     {
         $t = mb_strtolower(trim($title));
-        $t = strtr($t, ['á' => 'a', 'à' => 'a', 'â' => 'a', 'ä' => 'a', 'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'í' => 'i', 'ï' => 'i', 'ó' => 'o', 'ö' => 'o', 'ú' => 'u', 'ü' => 'u', '&' => ' dan ']);
+        $t = strtr(
+            $t,
+            [
+                'á' => 'a',
+                'à' => 'a',
+                'â' => 'a',
+                'ä' => 'a',
+                'é' => 'e',
+                'è' => 'e',
+                'ê' => 'e',
+                'ë' => 'e',
+                'í' => 'i',
+                'ï' => 'i',
+                'ó' => 'o',
+                'ö' => 'o',
+                'ú' => 'u',
+                'ü' => 'u',
+                '&' => ' dan ',
+            ],
+        );
         $t = (string)preg_replace('/[^a-z0-9]+/', '-', $t);
         $t = trim(substr($t, 0, 90), '-');
 

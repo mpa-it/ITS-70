@@ -36,7 +36,12 @@ final class SponsorSeeder
         ['venue_backdrop', 'Acara & Cetak', 'Logo di backdrop & baliho lokasi acara', ['✓', '✓', '✓', '✓', '✓', '–', '–']],
         ['shirt_idcard', 'Acara & Cetak', 'Logo di kaos & ID card panitia/peserta', ['✓', '✓', '✓', '✓', '–', '–', '–']],
         ['booth', 'Acara & Cetak', 'Booth/stand di Puncak Civil Reunion', ['6×3 m', '3×3 m', '3×3 m', 'Meja 2 m', '–', '–', '–']],
-        ['mc_mention', 'Acara & Cetak', 'Penyebutan nama oleh MC', ['Tiap agenda', 'Tiap agenda', 'Agenda pilihan', 'Agenda pilihan', 'Kolektif', 'Kolektif', '–']],
+        [
+            'mc_mention',
+            'Acara & Cetak',
+            'Penyebutan nama oleh MC',
+            ['Tiap agenda', 'Tiap agenda', 'Agenda pilihan', 'Agenda pilihan', 'Kolektif', 'Kolektif', '–'],
+        ],
         ['speech', 'Acara & Cetak', 'Sambutan / sesi khusus di Puncak 70th', ['Sambutan', 'Sesi 5 menit', '–', '–', '–', '–', '–']],
         ['vip_invite', 'Apresiasi', 'Undangan VIP Civil Reunion', ['10', '8', '6', '4', '2', '1', '–']],
         ['wall_name', 'Apresiasi', 'Nama di Dinding Apresiasi 70th (digital)', ['✓', '✓', '✓', '✓', '✓', '✓', '✓']],
@@ -64,7 +69,16 @@ final class SponsorSeeder
                 continue;
             }
             $e = $br->newEmptyEntity();
-            $e->patch(['code' => $code, 'grp' => $grp, 'label' => $label, 'cells' => json_encode(array_combine($slugs, $cells), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR), 'sort' => $i + 1], ['guard' => false]);
+            $e->patch(
+                [
+                    'code' => $code,
+                    'grp' => $grp,
+                    'label' => $label,
+                    'cells' => json_encode(array_combine($slugs, $cells), JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+                    'sort' => $i + 1,
+                ],
+                ['guard' => false],
+            );
             $br->saveOrFail($e);
             $added++;
         }

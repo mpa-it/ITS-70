@@ -46,7 +46,14 @@ class KontenImportCommand extends Command
 
             return self::CODE_ERROR;
         }
-        $io->out(sprintf('Baru: %d · sudah ada (dilewati): %d · tidak valid: %d · peringatan: %d · baris judul bulan: %d', count($p['records']), $p['existing'], count($p['invalid']), count($p['warnings']), $p['skippedHeaders']));
+        $io->out(sprintf(
+            'Baru: %d · sudah ada (dilewati): %d · tidak valid: %d · peringatan: %d · baris judul bulan: %d',
+            count($p['records']),
+            $p['existing'],
+            count($p['invalid']),
+            count($p['warnings']),
+            $p['skippedHeaders'],
+        ));
         $io->out('Pilar baru: ' . ($p['pillarsNew'] === [] ? '-' : implode(', ', $p['pillarsNew'])));
         $io->out('PIC baru: ' . ($p['picsNew'] === [] ? '-' : implode(', ', $p['picsNew'])));
         foreach ($p['invalid'] as [$line, $why]) {

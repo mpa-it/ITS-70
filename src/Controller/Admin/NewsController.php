@@ -88,7 +88,10 @@ class NewsController extends AppController
             $p->set('status', $status);
             $when = (string)$this->request->getData('published_at');
             if ($status === 'published') {
-                $p->set('published_at', preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $when) ? new DateTime($when, 'Asia/Jakarta') : ($p->published_at ?? Clock::now()));
+                $p->set(
+                    'published_at',
+                    preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/', $when) ? new DateTime($when, 'Asia/Jakarta') : ($p->published_at ?? Clock::now()),
+                );
             }
             if ($isNew || $this->request->getData('slug_baru') === '1') {
                 $p->set('slug', Slug::unique($t, Slug::make((string)$p->title), $isNew ? null : $p->id));
@@ -108,7 +111,9 @@ class NewsController extends AppController
                 } catch (RuntimeException $e) {
                     $p->setError('cover', [$e->getMessage()]);
                 } finally {
-                    @unlink($tmp);
+                    if (is_file($tmp)) {
+                        unlink($tmp);
+                    }
                 }
             } elseif ($file !== null && $file->getError() !== UPLOAD_ERR_NO_FILE) {
                 $p->setError('cover', ['Unggah foto gagal (kode ' . $file->getError() . ').']);
@@ -121,8 +126,19 @@ class NewsController extends AppController
             }
             try {
                 if (!$p->hasErrors() && $t->save($p)) {
-                    (new AuditLogger())->log($isNew ? 'berita.created' : 'berita.updated', $this->currentUser()->id, 'NewsPosts', $p->id, ['status' => $p->status], $this->request->clientIp());
-                    $this->Flash->success($p->status === 'published' ? 'Berita terbit.' : ($p->status === 'review' ? 'Berita diajukan untuk ditinjau.' : 'Draf tersimpan.'));
+                    (new AuditLogger())->log(
+                        $isNew ? 'berita.created' : 'berita.updated',
+                        $this->currentUser()->id,
+                        'NewsPosts',
+                        $p->id,
+                        ['status' => $p->status],
+                        $this->request->clientIp(),
+                    );
+                    $this->Flash->success(match ($p->status) {
+                        'published' => 'Berita terbit.',
+                        'review' => 'Berita diajukan untuk ditinjau.',
+                        default => 'Draf tersimpan.',
+                    });
 
                     return $this->redirect('/admin/berita/' . $p->id . '/ubah');
                 }

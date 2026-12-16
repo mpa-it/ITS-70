@@ -76,7 +76,12 @@ final class Publikasi
     public function photos(int $albumId): array
     {
         $out = [];
-        foreach ($this->fetchTable('GalleryPhotos')->find()->where(['album_id' => $albumId, 'deleted IS' => null])->orderBy(['sort' => 'ASC', 'id' => 'ASC'])->all() as $p) {
+        foreach (
+            $this->fetchTable('GalleryPhotos')->find()->where([
+            'album_id' => $albumId,
+            'deleted IS' => null,
+            ])->orderBy(['sort' => 'ASC', 'id' => 'ASC'])->all() as $p
+        ) {
             if ($p instanceof GalleryPhoto) {
                 $out[] = $p;
             }

@@ -22,7 +22,12 @@ class BeritaController extends AppController
         $pages = max(1, (int)ceil($total / self::PER_PAGE));
         $page = min(max(1, (int)$this->request->getQuery('hal', 1)), $pages);
         $this->viewBuilder()->setLayout('public');
-        $this->set(['posts' => $q->limit(self::PER_PAGE)->offset(($page - 1) * self::PER_PAGE)->all()->toList(), 'page' => $page, 'pages' => $pages, 'total' => $total]);
+        $this->set([
+            'posts' => $q->limit(self::PER_PAGE)->offset(($page - 1) * self::PER_PAGE)->all()->toList(),
+            'page' => $page,
+            'pages' => $pages,
+            'total' => $total,
+        ]);
     }
 
     public function view(string $slug): void

@@ -67,7 +67,11 @@ class LeadsController extends AppController
         (new AuditLogger())->log('sponsor.viewed', $this->currentUser()->id, 'SponsorLeads', $lead->id, [], $this->request->clientIp());
         $sponsor = $this->fetchTable('Sponsorship.Sponsors')->find()->where(['lead_id' => $lead->id, 'deleted IS' => null])->first();
         $st = new Settings();
-        $bank = array_filter(['Bank' => (string)$st->get('bank.name', ''), 'Rekening' => (string)$st->get('bank.account', ''), 'Atas nama' => (string)$st->get('bank.holder', '')]);
+        $bank = array_filter([
+            'Bank' => (string)$st->get('bank.name', ''),
+            'Rekening' => (string)$st->get('bank.account', ''),
+            'Atas nama' => (string)$st->get('bank.holder', ''),
+        ]);
         $this->set(['lead' => $lead, 'statuses' => SponsorLead::STATUSES, 'packages' => $this->packages(), 'sponsor' => $sponsor, 'bank' => $bank]);
     }
 
@@ -96,7 +100,14 @@ class LeadsController extends AppController
         }
         try {
             $t->saveOrFail($lead);
-            (new AuditLogger())->log('sponsor.status', $this->currentUser()->id, 'SponsorLeads', $lead->id, ['dari' => $old, 'ke' => $new], $this->request->clientIp());
+            (new AuditLogger())->log(
+                'sponsor.status',
+                $this->currentUser()->id,
+                'SponsorLeads',
+                $lead->id,
+                ['dari' => $old, 'ke' => $new],
+                $this->request->clientIp(),
+            );
             $this->Flash->success('Calon sponsor diperbarui: ' . SponsorLead::STATUSES[$new] . '.');
         } catch (RecordNotFoundException) {
             $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
@@ -114,7 +125,13 @@ class LeadsController extends AppController
         }
         fwrite($fh, "\xEF\xBB\xBF");
         $cell = static fn(?string $v): string => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
-        fputcsv($fh, ['Masuk (WIB)', 'Perusahaan', 'Nama', 'Jabatan', 'Email', 'Telepon', 'Paket', 'Minta proposal', 'Status', 'Catatan internal'], ',', '"', '');
+        fputcsv(
+            $fh,
+            ['Masuk (WIB)', 'Perusahaan', 'Nama', 'Jabatan', 'Email', 'Telepon', 'Paket', 'Minta proposal', 'Status', 'Catatan internal'],
+            ',',
+            '"',
+            '',
+        );
         $n = 0;
         foreach ($this->leads()->find()->where(['deleted IS' => null])->orderBy(['id' => 'ASC'])->all() as $l) {
             if (!$l instanceof SponsorLead) {
@@ -132,7 +149,10 @@ class LeadsController extends AppController
         (new AuditLogger())->log('sponsor.exported', $this->currentUser()->id, 'SponsorLeads', null, ['baris' => $n], $this->request->clientIp());
 
         return $this->response->withType('csv')->withCharset('UTF-8')
-            ->withHeader('Content-Disposition', 'attachment; filename="calon-sponsor-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"')
+            ->withHeader(
+                'Content-Disposition',
+                'attachment; filename="calon-sponsor-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"',
+            )
             ->withHeader('Cache-Control', 'private, no-store')
             ->withStringBody($csv);
     }

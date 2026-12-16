@@ -33,6 +33,11 @@ class GaleriController extends AppController
         }
         $agenda = $a->agenda_slug ? $this->fetchTable('Agenda.Agendas')->find('published')->where(['slug' => $a->agenda_slug])->first() : null;
         $this->viewBuilder()->setLayout('public');
-        $this->set(['album' => $a, 'photos' => $photos, 'agenda' => $agenda, 'others' => array_values(array_filter($pub->albums(4), static fn(array $x): bool => $x['album']->id !== $a->id))]);
+        $this->set([
+            'album' => $a,
+            'photos' => $photos,
+            'agenda' => $agenda,
+            'others' => array_values(array_filter($pub->albums(4), static fn(array $x): bool => $x['album']->id !== $a->id)),
+        ]);
     }
 }

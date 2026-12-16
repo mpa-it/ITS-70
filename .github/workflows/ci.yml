@@ -53,7 +53,7 @@ jobs:
 
       - name: PHPStan (level 8)
         run: |
-          curl -sSfL -o phpstan.phar "https://github.com/phpstan/phpstan/releases/download/2.1.17/phpstan.phar"
+          curl -sSfL -o phpstan.phar "https://github.com/phpstan/phpstan/releases/download/2.4.0/phpstan.phar"
           php phpstan.phar analyse --no-progress --memory-limit=1G
 
       - name: PHPUnit + cakupan

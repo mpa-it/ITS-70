@@ -79,7 +79,16 @@ class UndanganController extends AppController
                 if ($quota > 6) {
                     $inv->setError('quota', ['Pendaftaran di situs maksimal 6 orang per kelompok. Hubungi panitia untuk rombongan lebih besar.']);
                 }
-                $inv->patch(['code' => $svc->newCode(), 'status' => 'pending', 'source' => 'rsvp', 'event_slug' => Invitations::EVENT, 'consent_at' => Clock::now()], ['guard' => false]);
+                $inv->patch(
+                    [
+                        'code' => $svc->newCode(),
+                        'status' => 'pending',
+                        'source' => 'rsvp',
+                        'event_slug' => Invitations::EVENT,
+                        'consent_at' => Clock::now(),
+                    ],
+                    ['guard' => false],
+                );
                 if (!$inv->hasErrors() && $t->save($inv)) {
                     (new AuditLogger())->log('bukber.rsvp', null, 'Invitations', $inv->id, ['kode' => $inv->code], $ip);
 

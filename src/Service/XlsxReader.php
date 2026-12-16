@@ -116,7 +116,13 @@ final class XlsxReader
         if (preg_match('/<!DOCTYPE/i', $s)) {
             throw new RuntimeException('XML tidak diizinkan (DOCTYPE).');
         }
-        $x = simplexml_load_string($s, SimpleXMLElement::class, LIBXML_NONET);
+        $prev = libxml_use_internal_errors(true);
+        try {
+            $x = simplexml_load_string($s, SimpleXMLElement::class, LIBXML_NONET);
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($prev);
+        }
         if ($x === false) {
             throw new RuntimeException('XML rusak.');
         }

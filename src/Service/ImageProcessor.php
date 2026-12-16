@@ -26,6 +26,7 @@ final class ImageProcessor
             throw new RuntimeException('Ukuran foto maksimal 8 MB.');
         }
         $raw = (string)file_get_contents($tmpPath);
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- berkas unggahan bisa rusak; kegagalan ditangani lewat nilai kembali
         $info = @getimagesizefromstring($raw);
         if ($info === false || !in_array($info[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
             throw new RuntimeException('Format foto harus JPG, PNG, atau WebP.');
@@ -33,11 +34,13 @@ final class ImageProcessor
         if ($info[0] < 200 || $info[1] < 150 || $info[0] * $info[1] > 40_000_000) {
             throw new RuntimeException('Dimensi foto tidak wajar (minimal 200×150, maksimal 40 megapiksel).');
         }
+        // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- berkas unggahan bisa rusak; kegagalan ditangani lewat nilai kembali
         $src = @imagecreatefromstring($raw);
         if (!$src instanceof GdImage) {
             throw new RuntimeException('Foto tidak dapat dibaca.');
         }
         if ($info[2] === IMAGETYPE_JPEG && function_exists('exif_read_data')) {
+            // phpcs:ignore Generic.PHP.NoSilencedErrors.Discouraged -- berkas unggahan bisa rusak; kegagalan ditangani lewat nilai kembali
             $exif = @exif_read_data('data://image/jpeg;base64,' . base64_encode($raw));
             $o = is_array($exif) ? (int)($exif['Orientation'] ?? 1) : 1;
             $rot = [3 => 180, 6 => -90, 8 => 90][$o] ?? 0;

@@ -44,9 +44,15 @@ final class SecurityHeadersMiddleware implements MiddlewareInterface
             ->withHeader('X-Content-Type-Options', 'nosniff')
             ->withHeader('X-Frame-Options', 'DENY')
             // Halaman bertoken (undangan) dapat memperketat menjadi no-referrer; jangan ditimpa.
-            ->withHeader('Referrer-Policy', $response->hasHeader('Referrer-Policy') ? $response->getHeaderLine('Referrer-Policy') : 'strict-origin-when-cross-origin')
+            ->withHeader(
+                'Referrer-Policy',
+                $response->hasHeader('Referrer-Policy') ? $response->getHeaderLine('Referrer-Policy') : 'strict-origin-when-cross-origin',
+            )
             // Kamera hanya diizinkan (untuk situs ini sendiri) di halaman pemindai QR Civil Bukber.
-            ->withHeader('Permissions-Policy', ($request->getUri()->getPath() === self::CAMERA_PATH ? 'camera=(self)' : 'camera=()') . ', microphone=(), geolocation=(), payment=(), usb=()')
+            ->withHeader(
+                'Permissions-Policy',
+                ($request->getUri()->getPath() === self::CAMERA_PATH ? 'camera=(self)' : 'camera=()') . ', microphone=(), geolocation=(), payment=(), usb=()',
+            )
             ->withHeader('Cross-Origin-Opener-Policy', 'same-origin');
         if ($this->hsts && $request->getUri()->getScheme() === 'https') {
             $response = $response->withHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');

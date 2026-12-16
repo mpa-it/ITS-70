@@ -20,7 +20,8 @@ class IconHelper extends Helper
         $name = (string)preg_replace('/[^a-z0-9-]/', '', $name);
         $cls = trim('ico-svg ' . $class);
 
-        return '<svg class="' . h($cls) . '" aria-hidden="true" focusable="false" width="24" height="24"><use href="' . h(Asset::url('/img/icons.svg')) . '#i-' . $name . '"></use></svg>';
+        return '<svg class="' . h($cls) . '" aria-hidden="true" focusable="false" width="24" height="24"><use href="'
+            . h(Asset::url('/img/icons.svg')) . '#i-' . $name . '"></use></svg>';
     }
 
     /** Ikon khusus agenda berdasarkan slug; slug tak dikenal memakai ikon jembatan. */

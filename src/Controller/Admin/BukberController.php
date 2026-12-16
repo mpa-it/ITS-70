@@ -84,10 +84,20 @@ class BukberController extends AppController
         $inv = $t->newInvitation([]);
         if ($this->request->is('post')) {
             $inv = $t->newInvitation($this->formData());
-            $inv->patch(['code' => $this->svc()->newCode(), 'status' => 'approved', 'source' => 'admin', 'event_slug' => Invitations::EVENT], ['guard' => false]);
+            $inv->patch(
+                ['code' => $this->svc()->newCode(), 'status' => 'approved', 'source' => 'admin', 'event_slug' => Invitations::EVENT],
+                ['guard' => false],
+            );
             $this->svc()->issueToken($inv);
             if ($t->save($inv)) {
-                (new AuditLogger())->log('bukber.created', $this->currentUser()->id, 'Invitations', $inv->id, ['kode' => $inv->code], $this->request->clientIp());
+                (new AuditLogger())->log(
+                    'bukber.created',
+                    $this->currentUser()->id,
+                    'Invitations',
+                    $inv->id,
+                    ['kode' => $inv->code],
+                    $this->request->clientIp(),
+                );
                 $this->Flash->success('Undangan ' . $inv->code . ' dibuat. Kirim tautannya lewat WhatsApp atau email.');
 
                 return $this->redirect('/admin/bukber/' . $inv->id);
@@ -113,7 +123,14 @@ class BukberController extends AppController
             $t->patchEntity($inv, $this->formData());
             try {
                 if ($t->save($inv)) {
-                    (new AuditLogger())->log('bukber.updated', $this->currentUser()->id, 'Invitations', $inv->id, ['kode' => $inv->code], $this->request->clientIp());
+                    (new AuditLogger())->log(
+                        'bukber.updated',
+                        $this->currentUser()->id,
+                        'Invitations',
+                        $inv->id,
+                        ['kode' => $inv->code],
+                        $this->request->clientIp(),
+                    );
                     $this->Flash->success('Undangan tersimpan.');
 
                     return $this->redirect('/admin/bukber/' . $inv->id);
@@ -149,7 +166,19 @@ class BukberController extends AppController
         $saved = false;
         try {
             $saved = (bool)$t->save($inv);
-            (new AuditLogger())->log(['setujui' => 'bukber.approved', 'aktifkan' => 'bukber.approved', 'tolak' => 'bukber.rejected', 'cabut' => 'bukber.revoked'][$act] ?? 'bukber.updated', $this->currentUser()->id, 'Invitations', $inv->id, ['kode' => $inv->code], $this->request->clientIp());
+            (new AuditLogger())->log(
+                [
+                    'setujui' => 'bukber.approved',
+                    'aktifkan' => 'bukber.approved',
+                    'tolak' => 'bukber.rejected',
+                    'cabut' => 'bukber.revoked',
+                ][$act] ?? 'bukber.updated',
+                $this->currentUser()->id,
+                'Invitations',
+                $inv->id,
+                ['kode' => $inv->code],
+                $this->request->clientIp(),
+            );
         } catch (RecordNotFoundException) {
             // versi berubah di antara pemeriksaan dan penyimpanan
         }
@@ -195,7 +224,13 @@ class BukberController extends AppController
             return $this->redirect('/admin/bukber/' . $inv->id);
         }
         $body = Invitations::waText($inv, $link);
-        $new = (new Outbox())->enqueue('bukber:' . $inv->id . ':' . substr((string)$inv->token_hash, 0, 12), 'bukber_invite', (string)$inv->email, 'Undangan Civil Bukber · ' . Site::NAME, $body);
+        $new = (new Outbox())->enqueue(
+            'bukber:' . $inv->id . ':' . substr((string)$inv->token_hash, 0, 12),
+            'bukber_invite',
+            (string)$inv->email,
+            'Undangan Civil Bukber · ' . Site::NAME,
+            $body,
+        );
         if ($new) {
             $inv->set('sent_at', Clock::now());
             $t->saveOrFail($inv);
@@ -294,8 +329,20 @@ class BukberController extends AppController
         /** @var list<array<string, mixed>> $records */
         $records = is_array($saved['records'] ?? null) ? $saved['records'] : [];
         $r = (new InvitationImporter())->apply($records);
-        (new AuditLogger())->log('bukber.imported', $this->currentUser()->id, 'Invitations', null, $r + ['file' => (string)($saved['file'] ?? '')], $this->request->clientIp());
-        $this->Flash->success(sprintf('Impor selesai: %d undangan baru, %d dilewati (sudah ada), %d tidak valid.', $r['created'], $r['skipped'], $r['invalid']));
+        (new AuditLogger())->log(
+            'bukber.imported',
+            $this->currentUser()->id,
+            'Invitations',
+            null,
+            $r + ['file' => (string)($saved['file'] ?? '')],
+            $this->request->clientIp(),
+        );
+        $this->Flash->success(sprintf(
+            'Impor selesai: %d undangan baru, %d dilewati (sudah ada), %d tidak valid.',
+            $r['created'],
+            $r['skipped'],
+            $r['invalid'],
+        ));
 
         return $this->redirect('/admin/bukber?tampil=disetujui');
     }
@@ -339,7 +386,10 @@ class BukberController extends AppController
     {
         $page = max(1, (int)$this->request->getQuery('hal', 1));
         $res = (string)$this->request->getQuery('hasil', '');
-        $q = $this->svc()->checkins()->find()->contain(['Invitations' => ['fields' => ['id', 'code', 'name', 'quota']], 'Users' => ['fields' => ['id', 'name']]]);
+        $q = $this->svc()->checkins()->find()->contain([
+            'Invitations' => ['fields' => ['id', 'code', 'name', 'quota']],
+            'Users' => ['fields' => ['id', 'name']],
+        ]);
         if (isset(Checkin::RESULTS[$res])) {
             $q->where(['Checkins.result' => $res]);
         }
@@ -394,7 +444,14 @@ class BukberController extends AppController
         }
         if ($inv === null) {
             // QR asing/lama tetap dicatat (tanpa isi QR) agar upaya pemakaian QR palsu atau yang sudah diganti terlihat di riwayat.
-            $svc->checkIn(null, 1, $this->currentUser()->id, bin2hex(random_bytes(16)), (string)$this->request->getData('perangkat'), $id > 0 ? 'manual' : 'qr');
+            $svc->checkIn(
+                null,
+                1,
+                $this->currentUser()->id,
+                bin2hex(random_bytes(16)),
+                (string)$this->request->getData('perangkat'),
+                $id > 0 ? 'manual' : 'qr',
+            );
 
             return $this->json(['ok' => false, 'result' => 'invalid', 'message' => 'QR tidak dikenal. Bukan undangan Civil Bukber atau QR sudah diganti.']);
         }

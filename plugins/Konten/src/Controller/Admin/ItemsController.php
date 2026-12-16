@@ -106,7 +106,14 @@ class ItemsController extends AppController
             }
             try {
                 if ($t->save($item)) {
-                    (new AuditLogger())->log('konten.updated', $this->currentUser()->id, 'ContentItems', $item->id, ['status' => $item->status], $this->request->clientIp());
+                    (new AuditLogger())->log(
+                        'konten.updated',
+                        $this->currentUser()->id,
+                        'ContentItems',
+                        $item->id,
+                        ['status' => $item->status],
+                        $this->request->clientIp(),
+                    );
                     $this->Flash->success('Tersimpan.');
 
                     return $this->redirect($this->backUrl());
@@ -140,7 +147,14 @@ class ItemsController extends AppController
         $t->patchEntity($item, ['status' => $status]);
         try {
             $t->saveOrFail($item);
-            (new AuditLogger())->log('konten.status', $this->currentUser()->id, 'ContentItems', $item->id, ['dari' => $old, 'ke' => $status], $this->request->clientIp());
+            (new AuditLogger())->log(
+                'konten.status',
+                $this->currentUser()->id,
+                'ContentItems',
+                $item->id,
+                ['dari' => $old, 'ke' => $status],
+                $this->request->clientIp(),
+            );
             $this->Flash->success('Status "' . $item->title . '" diubah menjadi ' . ContentItem::STATUSES[$status] . '.');
         } catch (RecordNotFoundException) {
             $this->Flash->error('Data telah diubah pengguna lain. Muat ulang halaman.');
@@ -176,7 +190,31 @@ class ItemsController extends AppController
         }
         fwrite($fh, "\xEF\xBB\xBF");
         $cell = static fn(?string $v): string => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
-        fputcsv($fh, ['Tanggal', 'Hari', 'Judul / brief', 'Topik', 'Pilar', 'Sub-pilar', 'Kanal', 'Detail kanal / format', 'PIC', 'Status', 'CTA', 'Catatan / brief', 'Catatan revisi', 'Link draf', 'Link referensi', 'Link terbit', 'Agenda'], ',', '"', '');
+        fputcsv(
+            $fh,
+            [
+                'Tanggal',
+                'Hari',
+                'Judul / brief',
+                'Topik',
+                'Pilar',
+                'Sub-pilar',
+                'Kanal',
+                'Detail kanal / format',
+                'PIC',
+                'Status',
+                'CTA',
+                'Catatan / brief',
+                'Catatan revisi',
+                'Link draf',
+                'Link referensi',
+                'Link terbit',
+                'Agenda',
+            ],
+            ',',
+            '"',
+            '',
+        );
         foreach ($this->filtered($f)->all() as $i) {
             if (!$i instanceof ContentItem) {
                 continue;
@@ -192,10 +230,20 @@ class ItemsController extends AppController
         rewind($fh);
         $csv = (string)stream_get_contents($fh);
         fclose($fh);
-        (new AuditLogger())->log('konten.exported', $this->currentUser()->id, 'ContentItems', null, ['filter' => array_filter($f, static fn($v): bool => $v !== '' && $v !== 0 && $v !== false)], $this->request->clientIp());
+        (new AuditLogger())->log(
+            'konten.exported',
+            $this->currentUser()->id,
+            'ContentItems',
+            null,
+            ['filter' => array_filter($f, static fn($v): bool => $v !== '' && $v !== 0 && $v !== false)],
+            $this->request->clientIp(),
+        );
 
         return $this->response->withType('csv')->withCharset('UTF-8')
-            ->withHeader('Content-Disposition', 'attachment; filename="kalender-konten-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"')
+            ->withHeader(
+                'Content-Disposition',
+                'attachment; filename="kalender-konten-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"',
+            )
             ->withStringBody($csv);
     }
 
@@ -257,8 +305,21 @@ class ItemsController extends AppController
         /** @var list<array<string, mixed>> $records */
         $records = is_array($saved['records'] ?? null) ? $saved['records'] : [];
         $r = (new ContentImporter())->apply($records);
-        (new AuditLogger())->log('konten.imported', $this->currentUser()->id, 'ContentItems', null, $r + ['file' => (string)($saved['file'] ?? '')], $this->request->clientIp());
-        $this->Flash->success(sprintf('Impor selesai: %d konten baru, %d dilewati (sudah ada), %d pilar baru, %d PIC baru.', $r['created'], $r['skipped'], $r['pillars'], $r['pics']));
+        (new AuditLogger())->log(
+            'konten.imported',
+            $this->currentUser()->id,
+            'ContentItems',
+            null,
+            $r + ['file' => (string)($saved['file'] ?? '')],
+            $this->request->clientIp(),
+        );
+        $this->Flash->success(sprintf(
+            'Impor selesai: %d konten baru, %d dilewati (sudah ada), %d pilar baru, %d PIC baru.',
+            $r['created'],
+            $r['skipped'],
+            $r['pillars'],
+            $r['pics'],
+        ));
 
         return $this->redirect('/admin/konten?tampil=daftar');
     }
@@ -287,7 +348,14 @@ class ItemsController extends AppController
             }
             $t->patchEntity($e, $data);
             if ($t->save($e)) {
-                (new AuditLogger())->log('konten.master', $this->currentUser()->id, $kind === 'pilar' ? 'ContentPillars' : 'ContentPics', $e->get('id'), $data, $this->request->clientIp());
+                (new AuditLogger())->log(
+                    'konten.master',
+                    $this->currentUser()->id,
+                    $kind === 'pilar' ? 'ContentPillars' : 'ContentPics',
+                    $e->get('id'),
+                    $data,
+                    $this->request->clientIp(),
+                );
                 $this->Flash->success(($kind === 'pilar' ? 'Pilar' : 'PIC') . ' tersimpan.');
             } else {
                 $err = $e->getErrors();

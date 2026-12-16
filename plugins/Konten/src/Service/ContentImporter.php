@@ -27,7 +27,15 @@ final class ContentImporter
     ];
 
     private const STATUS_ALIASES = ['belum mulai' => 'todo', 'draf' => 'draft', 'proses' => 'draft'];
-    private const CHANNEL_ALIASES = ['ALL IN' => 'ALLIN', 'ALL-IN' => 'ALLIN', 'YOUTUBE' => 'YT', 'IG FEED' => 'FEED', 'IG STORY' => 'STORY', 'E-MAIL' => 'EMAIL', 'WHATSAPP' => 'WA'];
+    private const CHANNEL_ALIASES = [
+        'ALL IN' => 'ALLIN',
+        'ALL-IN' => 'ALLIN',
+        'YOUTUBE' => 'YT',
+        'IG FEED' => 'FEED',
+        'IG STORY' => 'STORY',
+        'E-MAIL' => 'EMAIL',
+        'WHATSAPP' => 'WA',
+    ];
 
     /**
      * Baca berkas menjadi rekaman siap simpan + catatan masalah. Tidak menyentuh basis data kecuali membaca.

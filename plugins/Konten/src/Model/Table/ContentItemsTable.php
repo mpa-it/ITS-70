@@ -39,7 +39,11 @@ class ContentItemsTable extends Table
             ->allowEmptyString('link_draft')->maxLength('link_draft', 500)->add('link_draft', 'url', $url)
             ->allowEmptyString('link_ref')->maxLength('link_ref', 500)->add('link_ref', 'url', $url)
             ->allowEmptyString('link_published')->maxLength('link_published', 500)->add('link_published', 'url', $url)
-            ->requirePresence('platform', 'create', 'Pilih minimal satu kanal.')->notEmptyString('platform', 'Pilih minimal satu kanal.')->inList('platform', array_keys(ContentItem::PLATFORMS), 'Platform tidak valid.')
+            ->requirePresence('platform', 'create', 'Pilih minimal satu kanal.')->notEmptyString('platform', 'Pilih minimal satu kanal.')->inList(
+                'platform',
+                array_keys(ContentItem::PLATFORMS),
+                'Platform tidak valid.',
+            )
             ->requirePresence('scheduled_on', 'create')->date('scheduled_on', ['ymd'], 'Tanggal tidak valid.')
             ->requirePresence('status', 'create')->inList('status', array_keys(ContentItem::STATUSES), 'Status tidak valid.')
             ->allowEmptyString('agenda_slug')->maxLength('agenda_slug', 80)

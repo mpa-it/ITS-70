@@ -29,7 +29,11 @@ final class IdempotencyGuard
         $now = Clock::now();
         $t->deleteAll(['expires <' => $now]);
         $e = $t->newEmptyEntity();
-        $t->patchEntity($e, ['scope' => $scope, 'token' => $token, 'created' => $now, 'expires' => $now->addSeconds($ttlSeconds)], ['accessibleFields' => ['*' => true]]);
+        $t->patchEntity(
+            $e,
+            ['scope' => $scope, 'token' => $token, 'created' => $now, 'expires' => $now->addSeconds($ttlSeconds)],
+            ['accessibleFields' => ['*' => true]],
+        );
         try {
             return (bool)$t->save($e);
         } catch (Exception $e) {
