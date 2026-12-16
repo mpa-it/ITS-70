@@ -151,5 +151,5 @@ login Google dengan kredensial asli, pengiriman email nyata (SMTP belum ada).
 | 8 | Perintah pembersihan data otomatis sesuai retensi 2 tahun (belum ada; sementara hapus manual) | Pengembang |
 | 9 | Halaman `/verifikasi` sertifikat (butuh kunci publik & format kode resmi) | Panitia |
 | 10 | Gambar Civil Run resolusi rendah (642 px) → unggah ≥1600 px | Medkom |
-| 11 | PHP web di Hostinger masih 8.2 (berjalan normal; 8.3 disarankan) | Pengelola teknis |
+| 11 | PHP web di Hostinger masih 8.2 (berjalan normal; 8.3 disarankan). Ikuti "Naik ke PHP 8.3" di panduan Hostinger; periksa hasilnya di **Sistem → Info Sistem** | Pengelola teknis |
 | 12 | Pindah domain + bersihkan data uji (bagian 5) | Pengelola teknis |

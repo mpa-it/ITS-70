@@ -85,6 +85,7 @@ final class RequestPolicy implements RequestPolicyInterface
         ],
         'Admin/Settings' => ['index' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD], 'values' => [self::SA]],
         'Admin/AuditLogs' => ['index' => [self::SA]],
+        'Admin/System' => ['index' => [self::SA]],
     ];
 
     public function canAccess(?IdentityInterface $identity, ServerRequest $request): bool

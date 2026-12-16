@@ -49,6 +49,7 @@ if ($user) {
         if ($sa) {
             $sys[] = ['/admin/pengguna', 'Akun Staf', 'key'];
             $sys[] = ['/admin/audit', 'Audit Log', 'shield'];
+            $sys[] = ['/admin/sistem', 'Info Sistem', 'info'];
         }
         $groups['Sistem'] = $sys;
     }
