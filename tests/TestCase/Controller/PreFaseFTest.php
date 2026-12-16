@@ -267,4 +267,19 @@ class PreFaseFTest extends AppTestCase
         $this->assertResponseNotContains('/css/depth.css', 'dimatikan = tampilan sebelumnya');
         $this->assertResponseNotContains('/js/depth.js');
     }
+
+    public function testSponsorshipListsOnlyUpcomingAgendasAndPrivacyCoversInvitations(): void
+    {
+        Clock::freeze(new DateTime('2026-12-16 03:00:00', 'UTC'));
+        $this->get('/sponsorship');
+        $this->assertResponseOk();
+        $this->assertResponseContains('8 agenda menuju puncak');
+        $body = (string)$this->_response->getBody();
+        $main = substr($body, (int)strpos($body, '<main'), (int)strpos($body, '</main>') - (int)strpos($body, '<main'));
+        $this->assertStringNotContainsString('Sayembara Logo', $main, 'agenda yang sudah lewat tidak ditawarkan ke sponsor (footer tetap memuat riwayat)');
+        $this->assertStringContainsString('Civil Bukber', $main);
+        $this->get('/privasi');
+        $this->assertResponseContains('Undangan &amp; pendaftaran Civil Bukber');
+        $this->assertResponseContains('Petugas pemindai');
+    }
 }

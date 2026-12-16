@@ -44,14 +44,16 @@ $this->assign('description', 'Kebijakan privasi situs Goes to 70th Teknik Sipil 
     <h2 id="b2">2. Data yang kami kumpulkan</h2>
     <ul>
       <li><strong>Formulir sponsorship:</strong> nama, perusahaan/institusi, jabatan (bila diisi), email, nomor telepon/WhatsApp, dan pesan Anda.</li>
+      <li><strong>Undangan &amp; pendaftaran Civil Bukber:</strong> nama, angkatan (bila diisi), nomor WhatsApp, email (bila diisi), dan jumlah orang dalam undangan. Pemindaian QR di pintu masuk mencatat waktu, jumlah orang yang masuk, petugas, dan nama perangkat pemindai.</li>
       <li><strong>Bukti persetujuan:</strong> versi teks persetujuan dan waktu pengiriman. Alamat IP tidak disimpan apa adanya, hanya sidik hash satu arah untuk membatasi penyalahgunaan formulir.</li>
-      <li><strong>Data teknis keamanan:</strong> log akses dan log audit aktivitas pengelola situs.</li>
+      <li><strong>Data teknis keamanan:</strong> log akses dan log audit aktivitas pengelola situs. Pengelola yang masuk dengan akun Google: kami hanya menerima ID akun, nama, dan email dari Google.</li>
       <li>Situs ini tidak memakai akun pengunjung dan tidak memasang cookie pelacak iklan.</li>
     </ul>
 
     <h2 id="b3">3. Tujuan pemrosesan</h2>
     <ul>
       <li>Menanggapi minat sponsorship dan mengirimkan proposal.</li>
+      <li>Mengirim undangan berkode QR dan mencatat kehadiran tamu Civil Bukber (termasuk mencegah pemakaian undangan ganda).</li>
       <li>Mengirim email tanda terima dan menindaklanjuti komunikasi dengan panitia.</li>
       <li>Menjaga keamanan situs dan mencegah spam.</li>
     </ul>
@@ -61,7 +63,8 @@ $this->assign('description', 'Kebijakan privasi situs Goes to 70th Teknik Sipil 
 
     <h2 id="b5">5. Akses dan keamanan</h2>
     <ul>
-      <li>Data hanya dapat diakses pengelola yang berwenang sesuai perannya; setiap aksi tercatat di log audit.</li>
+      <li>Data hanya dapat diakses pengelola yang berwenang sesuai perannya; setiap aksi tercatat di log audit. Petugas pemindai di pintu masuk hanya melihat nama, angkatan, dan jumlah orang, bukan nomor WhatsApp atau email.</li>
+      <li>Tautan undangan bersifat pribadi; mohon tidak dibagikan. Panitia dapat mengganti kode QR bila tautan tersebar.</li>
       <li>Data tidak dijual dan tidak dibagikan kepada pihak ketiga di luar keperluan kegiatan.</li>
       <li>Koneksi terenkripsi (HTTPS) dan akses admin dilindungi autentikasi dua faktor.</li>
     </ul>

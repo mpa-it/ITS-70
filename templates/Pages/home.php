@@ -6,12 +6,13 @@ use App\Site;
 $this->assign('title', Site::NAME . ' · ' . Site::TAGLINE . ' · 1957–2027');
 $this->assign('bodyClass', 'home');
 $this->assign('nav', '');
-$this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-poster.jpg" fetchpriority="low">');
+// Latar seksi Puncak = elemen LCP di ponsel: muat lebih awal versi WebP sesuai lebar layar.
+$this->assign('head', '<link rel="preload" as="image" type="image/webp" imagesrcset="/media/hero-home-poster-k.webp 800w, /media/hero-home-poster.webp 1600w" imagesizes="100vw" fetchpriority="high">');
 ?>
 <main id="isi">
 <section class="hero hero--calm" aria-labelledby="judul-hero">
   <video class="hero__video" data-hero data-src-webm="/media/hero-home.webm" data-src-mp4="/media/hero-home.mp4"
-         poster="/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+         poster="/media/hero-home-poster.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="hero__veil" aria-hidden="true"></div>
   <div class="wrap hero__stage">
     <h1 class="hero__kicker" id="judul-hero">Goes to 70th <span>Teknik Sipil ITS</span><span class="visually-hidden"> · Sambung Rasa Sambang Kampus · 1957–2027</span></h1>

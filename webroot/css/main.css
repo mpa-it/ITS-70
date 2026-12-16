@@ -1221,3 +1221,8 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
   .site-header .brand { gap: var(--sp-3); }
   .nav, .nav ul { gap: var(--sp-3); }
 }
+
+/* Fase F: performa & ketepatan gambar */
+.summit { background-image: url("../media/hero-home-poster.webp"); }
+@media (max-width: 800px) { .summit { background-image: url("../media/hero-home-poster-k.webp"); } }
+.cobrand img { height: auto; max-height: 56px; width: auto; max-width: 46%; }

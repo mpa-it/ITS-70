@@ -387,3 +387,12 @@ Semua penolakan (kuota penuh, dicabut, belum disetujui, QR asing) dicatat. Kamer
 perorangan masuk, QR yang sama ditolak & tercatat, kelompok 3 orang via satu ketukan. Bug yang ditemukan & diperbaiki saat uji:
 Referrer-Policy halaman undangan tertimpa middleware; request_id lintas undangan dianggap duplikat; penolakan kuota penuh tidak tercatat;
 layout pemindai tertimpa layout admin. Belum diuji: Safari iOS fisik & kamera ponsel sungguhan, alur Google sungguhan (butuh kredensial).
+
+## 15. Fase F: gerbang mutu akhir (16 Desember 2026)
+Rincian & SOP: `docs/SERAH-TERIMA.md`. Perbaikan yang ditemukan di fase ini: Sponsorship hanya menampilkan agenda yang akan datang
+(sebelumnya "10 agenda" ikut menghitung yang sudah lewat); logo ITS terdistorsi di blok co-brand; gambar LCP beranda (latar Puncak)
+kini WebP 1600/800 + preload; cache CSS/JS 1 tahun (URL berversi hash), gambar 7 hari, font/video 30 hari; awalan -webkit-
+untuk backdrop-filter header admin (Safari); Kebijakan Privasi mencakup undangan Bukber, data pemindaian, dan login Google staf;
+panduan pembaruan diganti ke `unzip -o`. Hasil: PHPUnit 143/1045, PHPStan 0, PHPCS 0, composer audit 0, E2E 146/0, crawl 130
+pemeriksaan × 0 masalah nyata, Lighthouse ponsel (gzip+cache) 90–96/100/100/100, 152 permintaan anonim ke rute admin semua ditolak.
+Belum diuji: Safari/Firefox nyata, kamera ponsel fisik, Google OAuth asli, SMTP nyata.

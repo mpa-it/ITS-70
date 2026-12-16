@@ -6,12 +6,14 @@ namespace Sponsorship\Controller;
 use Agenda\Model\Entity\Agenda;
 use App\Controller\AppController;
 use App\Service\AuditLogger;
+use App\Service\Clock;
 use App\Service\IdempotencyGuard;
 use App\Service\RateLimiter;
 use App\Service\SpamGuard;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Http\Response;
+use Cake\I18n\Date;
 use Sponsorship\Model\SponsorTablesTrait;
 use Sponsorship\Service\DownloadLog;
 use Sponsorship\Service\LeadService;
@@ -61,12 +63,17 @@ class SponsorshipController extends AppController
         return null;
     }
 
-    /** @return list<\Agenda\Model\Entity\Agenda> */
+    /**
+     * Agenda yang masih bisa disponsori (belum lewat, WIB). Agenda yang sudah selesai tetap ada di /agenda sebagai riwayat.
+     *
+     * @return list<\Agenda\Model\Entity\Agenda>
+     */
     private function agendaList(): array
     {
+        $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
         $out = [];
         foreach ($this->fetchTable('Agenda.Agendas')->find('published')->all() as $a) {
-            if ($a instanceof Agenda) {
+            if ($a instanceof Agenda && !$a->lastDay()->lessThan($today)) {
                 $out[] = $a;
             }
         }

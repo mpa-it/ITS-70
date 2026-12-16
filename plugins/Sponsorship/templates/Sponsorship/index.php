@@ -33,11 +33,11 @@ $err = static function (string $k) use ($errors): string {
       <nav class="crumbs crumbs--light" aria-label="Jejak halaman"><a href="/">Beranda</a> / Sponsorship</nav>
       <p class="eyebrow eyebrow--light">Sponsorship 70th</p>
       <h1 class="display sphead__title">Tumbuh bersama <em>70 tahun</em> Teknik Sipil ITS</h1>
-      <p class="sphead__lead">Bergabunglah sebagai sponsor rangkaian <strong><?= h(Site::NAME) ?></strong> bertema <em><?= h(Site::TAGLINE) ?></em>. Satu sponsorship, delapan momen bersama keluarga besar Teknik Sipil ITS.</p>
+      <p class="sphead__lead">Bergabunglah sebagai sponsor rangkaian <strong><?= h(Site::NAME) ?></strong> bertema <em><?= h(Site::TAGLINE) ?></em>. Satu sponsorship, banyak momen bersama keluarga besar Teknik Sipil ITS.</p>
       <p class="btn-row"><a class="btn btn--light" href="#minat">Ajukan minat sponsorship</a><a class="btn btn--ghost" href="#paket">Lihat paket &amp; benefit</a></p>
     </div>
     <dl class="spfacts">
-      <div><dt>Agenda</dt><dd><b class="num-accent"><?= count($agendas) ?></b><span>Februari – November 2027</span></dd></div>
+      <div><dt>Agenda</dt><dd><b class="num-accent"><?= count($agendas) ?></b><span>yang akan datang, hingga November 2027</span></dd></div>
       <div><dt>Paket</dt><dd><b class="num-accent"><?= count($packages) ?></b><span>Mulai Rp 5 jt · nilai dapat dinegosiasikan</span></dd></div>
       <div><dt>Sejak</dt><dd><b class="num-accent">1957</b><span>Alumni lintas generasi Teknik Sipil ITS</span></dd></div>
     </dl>
@@ -46,9 +46,9 @@ $err = static function (string $k) use ($errors): string {
 
 <section class="section section--tight" aria-labelledby="judul-mengapa">
   <div class="wrap">
-    <div class="shead shead--center"><div><p class="eyebrow" data-reveal>Mengapa menjadi sponsor</p><h2 class="display h-xl" id="judul-mengapa" data-split>Satu sponsorship, <em>delapan</em> momen</h2></div></div>
+    <div class="shead shead--center"><div><p class="eyebrow" data-reveal>Mengapa menjadi sponsor</p><h2 class="display h-xl" id="judul-mengapa" data-split>Satu sponsorship, <em>banyak</em> momen</h2></div></div>
     <ul class="reasons" data-stagger>
-      <li data-reveal><span class="reasons__ico"><?= $this->Icon->i('calendar') ?></span><h3>8 agenda · Februari–November 2027</h3><p>Dari Civil Bukber (20 Februari 2027) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
+      <li data-reveal><span class="reasons__ico"><?= $this->Icon->i('calendar') ?></span><h3><?= count($agendas) ?> agenda menuju puncak · hingga November 2027</h3><p>Dari Civil Bukber (20 Februari 2027) hingga Puncak Civil Reunion di Graha ITS (20 November 2027): eksposur berkelanjutan, bukan satu hari.</p></li>
       <li data-reveal><span class="reasons__ico"><?= $this->Icon->i('users') ?></span><h3>Jaringan alumni lintas generasi</h3><p>Alumni Teknik Sipil ITS sejak 1957 berkiprah sebagai pengambil keputusan di BUMN, kontraktor, konsultan, pemerintah, dan akademisi.</p></li>
       <li data-reveal><span class="reasons__ico"><?= $this->Icon->i('sparkle') ?></span><h3>Eksposur terukur</h3><p>Logo Anda tampil di portal digital Teknik Sipil ITS 70th dengan laporan tayangan &amp; klik bulanan sebagai bukti untuk manajemen Anda.</p></li>
       <li data-reveal><span class="reasons__ico"><?= $this->Icon->i('building') ?></span><h3>Kontribusi nyata</h3><p>Mendukung pengembangan Departemen Teknik Sipil ITS menuju Roadmap 100 Tahun dan kegiatan sosial Civil Care.</p></li>
