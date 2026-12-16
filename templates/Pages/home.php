@@ -10,10 +10,13 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
 ?>
 <main id="isi">
 <section class="hero hero--calm" aria-labelledby="judul-hero">
+  <video class="hero__video" data-hero data-src-webm="/media/hero-home.webm" data-src-mp4="/media/hero-home.mp4"
+         poster="/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+  <div class="hero__veil" aria-hidden="true"></div>
   <div class="wrap hero__stage">
     <h1 class="hero__kicker" id="judul-hero">Goes to 70th <span>Teknik Sipil ITS</span><span class="visually-hidden"> · Sambung Rasa Sambang Kampus · 1957–2027</span></h1>
     <p class="hero__logo">
-      <span class="hero__logo-in"><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="540" height="508" fetchpriority="high"></span>
+      <span class="hero__logo-in"><span class="hero__shine" aria-hidden="true"></span><img src="/logo/logo-color.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="540" height="508" fetchpriority="high"></span>
     </p>
     <p class="hero__meta"><span>Puncak Civil Reunion</span><span><b>20 November 2027</b></span><span>Graha ITS, Surabaya</span></p>
     <div class="btn-row hero__cta"><a class="btn btn--primary" href="/agenda">Lihat Agenda 70th</a><a class="btn btn--outline" href="/sponsorship">Jadi Sponsor</a></div>
@@ -21,8 +24,6 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
 </section>
 
 <section class="summit" aria-labelledby="judul-puncak">
-  <video class="summit__video" data-hero data-src-webm="/media/hero-home.webm" data-src-mp4="/media/hero-home.mp4" data-parallax="0.08"
-         poster="/media/hero-home-poster.jpg" muted autoplay loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
   <div class="summit__glow" aria-hidden="true"></div>
   <div class="wrap">
     <p class="eyebrow eyebrow--light">Puncak 70th · Civil Reunion</p>
@@ -64,23 +65,21 @@ $this->assign('head', '<link rel="preload" as="image" href="/media/hero-home-pos
   </div>
 </section>
 
-<section class="section section--dark" aria-labelledby="judul-tema">
+<section class="section section--dark on-dark tema" aria-labelledby="judul-tema">
   <div class="wrap">
-    <div class="tema__head">
-      <p class="eyebrow eyebrow--light" data-reveal>Sambung Rasa · Sambang Kampus</p>
+    <div class="tema__head tema__head--center">
+      <p class="eyebrow eyebrow--light" data-reveal>Tema peringatan</p>
       <h2 class="display h-xl" id="judul-tema" data-split>Sambung Rasa <em>Sambang Kampus</em></h2>
       <p class="lead" data-reveal>Visualisasi 70 tahun keeratan alumni Teknik Sipil ITS dalam membangun individu, institusi, dan bangsa.</p>
     </div>
-    <div class="arches">
-      <article class="arch-card">
-        <div class="arch-wrap"><span class="arch-frame" aria-hidden="true" data-reveal="fade"></span><div class="arch" data-reveal="mask"><img src="/photo/halaman.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.07"></div></div>
-        <p class="tag" data-reveal>Sambung · Rasa</p><h3 class="display" data-reveal>Sambung Rasa</h3>
-        <p data-reveal>Sambung rasa - menyambung kembali ikatan dan rasa kekeluargaan antar alumni lintas angkatan, yang selama 70 tahun tumbuh dari ruang kuliah, laboratorium, hingga proyek-proyek pembangunan di seluruh negeri.</p>
+    <div class="tema__cards">
+      <article class="tema__card" data-reveal>
+        <h3>Sambung Rasa</h3>
+        <p>Sambung rasa - menyambung kembali ikatan dan rasa kekeluargaan antar alumni lintas angkatan, yang selama 70 tahun tumbuh dari ruang kuliah, laboratorium, hingga proyek-proyek pembangunan di seluruh negeri.</p>
       </article>
-      <article class="arch-card">
-        <div class="arch-wrap"><span class="arch-frame" aria-hidden="true" data-reveal="fade"></span><div class="arch" data-reveal="mask"><img src="/photo/civil.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" data-parallax="0.07"></div></div>
-        <p class="tag" data-reveal>Sambang · Kampus</p><h3 class="display" data-reveal>Sambang Kampus</h3>
-        <p data-reveal>Sambang kampus - menyambangi kampus sebagai wujud cinta almamater: kembali ke rumah ilmu yang telah membentuk individu, institusi, dan bangsa.</p>
+      <article class="tema__card" data-reveal>
+        <h3>Sambang Kampus</h3>
+        <p>Sambang kampus - menyambangi kampus sebagai wujud cinta almamater: kembali ke rumah ilmu yang telah membentuk individu, institusi, dan bangsa.</p>
       </article>
     </div>
   </div>

@@ -1123,3 +1123,40 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 @media (max-width: 900px) {
   .evhead__shade { background: linear-gradient(180deg, rgb(1 24 74 / .62) 0%, rgb(2 42 112 / .5) 18%, rgb(1 30 86 / .8) calc(var(--header-h) + 34vw), var(--navy-950) calc(var(--header-h) + 60vw)); }
 }
+
+/* ===== Hero: video kampus di balik selubung putih + animasi pembuka logo ===== */
+.hero--calm { overflow: hidden; background: #fff; }
+.hero__video { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(.9); }
+.hero__veil { position: absolute; inset: 0; z-index: -2; pointer-events: none; background:
+  radial-gradient(60% 70% at 50% 48%, rgb(255 255 255 / .94) 0%, rgb(255 255 255 / .86) 55%, rgb(255 255 255 / .7) 100%),
+  linear-gradient(180deg, rgb(255 255 255 / .55) 0%, transparent 25%, transparent 70%, var(--ivory) 100%); }
+.hero--calm .hero__logo-in { position: relative; }
+.hero--calm .hero__logo img { filter: none; }
+/* Kilau menyapu hanya di bentuk logo (mask = berkas logo yang sama) */
+.hero__shine { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none;
+  -webkit-mask: url("../logo/logo-color.svg") center / contain no-repeat; mask: url("../logo/logo-color.svg") center / contain no-repeat; }
+.hero__shine::before { content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 38%; transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75) 50%, transparent); }
+@keyframes logoIn { from { opacity: 0; transform: scale(.9); filter: blur(14px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes shine { 0% { transform: translateX(-120%) skewX(-18deg); } 24%, 100% { transform: translateX(320%) skewX(-18deg); } }
+@keyframes lineGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes spaceIn { from { letter-spacing: .6em; opacity: 0; } to { opacity: 1; } }
+.motion .hero--calm .hero__stage > .hero__logo { opacity: 1; transform: none; animation: none; }
+.motion .hero--calm .hero__logo img { animation: logoIn 1.4s var(--e-out) .15s both; }
+.motion .hero--calm .hero__shine::before { animation: shine 7s cubic-bezier(.4, 0, .2, 1) 1.4s infinite; }
+.motion .hero--calm .hero__kicker { transform: none; animation: spaceIn 1.2s var(--e-out) both; }
+.motion .hero .hero__kicker::before, .motion .hero .hero__kicker::after { transform-origin: center; animation: lineGrow 1s var(--e-out) .5s both; }
+.motion .hero--calm .hero__logo-in { animation: float 9s var(--e-io) 1.6s infinite alternate; }
+.reveal-all .hero--calm .hero__logo img, .reveal-all .hero--calm .hero__kicker { opacity: 1 !important; filter: none !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .hero__shine { display: none; } }
+
+/* ===== Tema: disederhanakan (judul tengah + dua kartu) ===== */
+.tema__head--center { max-width: 760px; margin-inline: auto; text-align: center; }
+.tema__head--center .eyebrow { justify-content: center; }
+.tema__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2rem); max-width: 1100px; margin: 0 auto; }
+.tema__card { position: relative; padding: clamp(1.5rem, 3vw, 2.4rem); border-radius: var(--r-lg); background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .14); transition: border-color .4s, background .4s, transform .4s var(--e-out); }
+.tema__card::before { content: ""; position: absolute; left: clamp(1.5rem, 3vw, 2.4rem); top: 0; width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold-400), var(--sky-300)); }
+.tema__card:hover { border-color: rgb(227 201 139 / .5); background: rgb(255 255 255 / .08); transform: translateY(-3px); }
+.tema__card h3 { margin: 0 0 var(--sp-3); font: 600 clamp(1.3rem, 1rem + 1vw, 1.7rem)/1.2 var(--font-accent); color: #fff; }
+.tema__card p { margin: 0; line-height: 1.7; color: #C9D9F0; }
+@media (max-width: 760px) { .tema__cards { grid-template-columns: 1fr; } }
