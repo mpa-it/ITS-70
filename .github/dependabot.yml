@@ -9,6 +9,10 @@ updates:
   # PHPUnit 13 butuh PHP 8.4; target proyek PHP 8.3 (hosting)
   - dependency-name: phpunit/phpunit
     update-types: ["version-update:semver-major"]
+  # laminas-diactoros 3.10+ butuh PHP 8.3; web server Hostinger masih PHP 8.2.
+  # Hapus aturan ini (dan batas "<3.10" di composer.json) setelah server memakai PHP 8.3.
+  - dependency-name: laminas/laminas-diactoros
+    versions: [">=3.10"]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
