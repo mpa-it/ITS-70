@@ -65,6 +65,8 @@ $items = array_merge($items, [['/identitas-logo', 'Identitas Logo', 'identitas']
 <?php endforeach; ?>
       </ul>
       <a class="btn btn--light" href="/sponsorship">Jadi Sponsor</a>
+<?php $staff = $this->request->getAttribute('identity'); ?>
+      <a class="nav__login" href="<?= $staff ? '/admin' : '/admin/masuk' ?>" rel="nofollow" title="<?= $staff ? 'Buka panel panitia' : 'Masuk panitia/admin' ?>"><?= $this->Icon->i($staff ? 'grid' : 'key') ?><span class="nav__login-txt"><?= $staff ? 'Panel panitia' : 'Masuk panitia' ?></span></a>
     </nav>
   </div>
 </header>
