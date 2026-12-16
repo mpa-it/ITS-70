@@ -5,7 +5,7 @@
  * @var int $remaining
  */
 $this->assign('title', 'Akun saya');
-$roleLabel = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom'];
+$roleLabel = \App\Model\Entity\User::ROLE_LABELS;
 ?>
 <header class="ph"><div><p class="ph__crumb">Akun</p><h1>Akun saya</h1><p class="ph__sub">Data login dan keamanan akun Anda.</p></div></header>
 <div class="dgrid">
@@ -18,6 +18,17 @@ $roleLabel = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'M
       <dt>Masuk terakhir</dt><dd><?= $user->last_login_at ? h($user->last_login_at->setTimezone('Asia/Jakarta')->format('d-m-Y H:i')) . ' WIB' : '–' ?></dd>
     </dl>
     <p class="muted">Perubahan nama, email, atau peran dilakukan Super Admin di menu Akun Staf.</p>
+  </div>
+  <div class="card">
+    <div class="card__head"><h2>Masuk dengan Google</h2><p><?= $user->google_sub ? '<span class="st st--published">Terhubung</span>' : '<span class="st st--todo">Belum terhubung</span>' ?></p></div>
+<?php if ($user->google_sub) : ?>
+    <p>Akun ini dapat masuk lewat tombol "Masuk dengan Google" memakai akun Google beremail sama. Verifikasi dua langkah tetap diminta.</p>
+    <?= $this->Form->create(null, ['url' => '/admin/akun/google/putus', 'data-confirm' => 'Putuskan hubungan dengan akun Google? Anda tetap bisa masuk dengan email & kata sandi.']) ?>
+      <button class="btn btn--ghost" type="submit"><?= $this->Icon->i('close') ?>Putuskan akun Google</button>
+    <?= $this->Form->end() ?>
+<?php else : ?>
+    <p class="muted">Terhubung otomatis saat pertama kali masuk dengan akun Google yang emailnya sama dengan email login di atas.</p>
+<?php endif; ?>
   </div>
   <div>
     <div class="card">

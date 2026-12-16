@@ -16,9 +16,11 @@ use Cake\Http\ServerRequest;
 final class RequestPolicy implements RequestPolicyInterface
 {
     public const PUBLIC = 'public'; // tanpa login
-    public const AUTH = 'auth'; // login saja (semua peran staf)
+    public const AUTH = 'auth'; // login sebagai staf inti (Super Admin, Admin, Medkom)
+    public const ANY = 'any'; // login dengan peran apa pun, termasuk Petugas Check-in
     private const SA = User::ROLE_SUPER_ADMIN;
     private const AD = User::ROLE_ADMIN;
+    private const PT = User::ROLE_SCANNER;
 
     /** @var array<string, array<string, string|list<string>>> */
     public const RULES = [
@@ -43,14 +45,23 @@ final class RequestPolicy implements RequestPolicyInterface
             'import' => [self::SA, self::AD], 'importApply' => [self::SA, self::AD], 'master' => [self::SA, self::AD],
         ],
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
-        'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::AUTH],
-        'Admin/TwoFactor' => ['index' => self::AUTH],
+        'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::ANY, 'google' => self::PUBLIC, 'googleCallback' => self::PUBLIC],
+        'Admin/TwoFactor' => ['index' => self::ANY],
         'Berita' => ['index' => self::PUBLIC, 'view' => self::PUBLIC],
         'Galeri' => ['index' => self::PUBLIC, 'view' => self::PUBLIC],
         'Admin/News' => ['index' => self::AUTH, 'add' => self::AUTH, 'edit' => self::AUTH, 'delete' => [self::SA, self::AD]],
         'Admin/Gallery' => ['index' => self::AUTH, 'add' => self::AUTH, 'edit' => self::AUTH, 'upload' => self::AUTH, 'photo' => self::AUTH, 'delete' => [self::SA, self::AD]],
-        'Admin/Account' => ['index' => self::AUTH, 'codes' => self::AUTH, 'regenerate' => self::AUTH],
-        'Admin/Dashboard' => ['index' => self::AUTH],
+        'Admin/Account' => ['index' => self::ANY, 'codes' => self::ANY, 'regenerate' => self::ANY, 'unlinkGoogle' => self::ANY],
+        'Admin/Dashboard' => ['index' => self::ANY],
+        'Undangan' => ['view' => self::PUBLIC, 'rsvp' => self::PUBLIC, 'thanks' => self::PUBLIC],
+        'Admin/Bukber' => [
+            'index' => [self::SA, self::AD], 'view' => [self::SA, self::AD], 'add' => [self::SA, self::AD], 'edit' => [self::SA, self::AD],
+            'decide' => [self::SA, self::AD], 'token' => [self::SA, self::AD], 'email' => [self::SA, self::AD], 'adjust' => [self::SA, self::AD],
+            'delete' => [self::SA, self::AD], 'import' => [self::SA, self::AD], 'importApply' => [self::SA, self::AD],
+            'export' => [self::SA, self::AD], 'history' => [self::SA, self::AD], 'stats' => [self::SA, self::AD, self::PT],
+            'scan' => [self::SA, self::AD, self::PT], 'lookup' => [self::SA, self::AD, self::PT], 'checkin' => [self::SA, self::AD, self::PT],
+            'search' => [self::SA, self::AD, self::PT],
+        ],
         'Admin/Users' => ['index' => [self::SA], 'add' => [self::SA], 'edit' => [self::SA], 'deactivate' => [self::SA], 'activate' => [self::SA], 'reset2fa' => [self::SA]],
         'Admin/Settings' => ['index' => [self::SA, self::AD], 'toggle' => [self::SA, self::AD], 'values' => [self::SA]],
         'Admin/AuditLogs' => ['index' => [self::SA]],
@@ -81,6 +92,9 @@ final class RequestPolicy implements RequestPolicyInterface
             return false;
         }
         if ($rule === self::AUTH) {
+            return in_array($user->role, User::STAFF_ROLES, true);
+        }
+        if ($rule === self::ANY) {
             return in_array($user->role, User::ROLES, true);
         }
 

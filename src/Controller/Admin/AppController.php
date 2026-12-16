@@ -37,7 +37,7 @@ abstract class AppController extends BaseController
     public function beforeRender(EventInterface $event): void
     {
         parent::beforeRender($event);
-        if ($this->viewBuilder()->getLayout() !== 'admin_bare') {
+        if (!in_array($this->viewBuilder()->getLayout(), ['admin_bare', 'scanner'], true)) {
             $this->viewBuilder()->setLayout('admin');
         }
         $this->setResponse($this->response->withHeader('Cache-Control', 'no-store'));

@@ -357,3 +357,33 @@ kurang tajam di layar lebar); sebaiknya unggah versi ≥ 1600 px lewat admin.
   (`/sayembara` tetap 404). Halaman agenda selesai tidak menampilkan langkah pendaftaran, simpan kalender, atau ajakan sponsor.
 - Lokasi Sayembara diisi "Daring, melalui kanal resmi panitia" — mohon dikoreksi panitia di admin bila kurang tepat.
 - Koreksi laporan sebelumnya: PHPCS saat commit 66a7274 sebenarnya masih 3 pelanggaran format (bukan 0); kini 0 (diverifikasi kode keluar).
+
+## 14. Login Google & Undangan Civil Bukber berkode QR (16 Desember 2026)
+
+Keputusan pemilik: login Google khusus staf; QR perorangan **dan** kelompok; pengiriman via tautan WhatsApp + email (saat SMTP siap);
+data dari input/impor admin **dan** pendaftaran publik (RSVP, bendera fitur `feature.bukber_rsvp`, default mati).
+
+**Login Google** (`/admin/masuk/google`): OpenID Connect code flow + PKCE, `state` & `nonce` sekali pakai (10 menit), id_token diambil
+langsung dari endpoint token Google via HTTPS lalu klaim iss/aud/exp/iat/nonce/email_verified divalidasi. Hanya akun staf aktif
+(email cocok, tanpa beda huruf besar/kecil); akun terikat ke `sub` Google pertama dan tidak bisa diambil alih akun Google lain.
+2FA tetap wajib untuk Super Admin/Admin. Tombol hanya tampil bila `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` diisi. Bisa diputus di Akun saya.
+
+**Peran baru "Petugas Check-in"**: hanya halaman pemindai (+akun & keluar); tidak melihat no. WA/email. Kebijakan `AUTH` kini = staf inti
+(Super Admin/Admin/Medkom); petugas mendapat izin eksplisit (`ANY`/daftar peran).
+
+**Undangan**: 1 undangan = 1 QR (token 128-bit; DB menyimpan hash SHA-256 + salinan terenkripsi). Kelompok 2–20 orang, boleh masuk bertahap.
+Admin: tambah, impor XLSX/CSV (deteksi kolom, lewati duplikat WA/nama+angkatan), setujui/tolak/cabut/aktifkan, ganti QR, kirim WA
+(teks siap kirim), antrekan email (sekali per QR), koreksi jumlah hadir, ekspor CSV (diaudit), riwayat pemindaian.
+Tamu: `/u/{token}` (QR + simpan PNG, no-store, no-referrer, noindex). Pendaftaran: `/bukber/daftar` (honeypot, token waktu, batas laju, persetujuan PDP).
+
+**Check-in untuk antrean besar**: perorangan langsung masuk saat QR terbaca; kelompok satu ketukan (bawaan = sisa kuota, opsi "langsung semua");
+cari nama untuk tamu tanpa QR; bunyi/getar; beberapa perangkat sekaligus (nama perangkat tercatat). Server memutuskan semuanya dengan
+satu UPDATE bersyarat (`checked_in + n <= quota`) dan `request_id` idempoten (dicakup per undangan) — kiriman ulang tidak dihitung dua kali.
+Semua penolakan (kuota penuh, dicabut, belum disetujui, QR asing) dicatat. Kamera hanya diizinkan di `/admin/bukber/pindai`
+(`Permissions-Policy: camera=(self)`). Dekoder QR: BarcodeDetector bila ada, selain itu jsQR 1.4.0 (Apache-2.0, lokal).
+
+**Uji**: PHPUnit 141 tes/1033+ asersi; uji serbu nyata di MariaDB 10.11 (12 proses): 60 percobaan untuk kuota 20 → tepat 20 masuk;
+36 kiriman ulang serentak → tepat 1. Uji ujung-ke-ujung kamera (video palsu berisi QR asli) di Chromium: QR terbaca ±150–180 ms,
+perorangan masuk, QR yang sama ditolak & tercatat, kelompok 3 orang via satu ketukan. Bug yang ditemukan & diperbaiki saat uji:
+Referrer-Policy halaman undangan tertimpa middleware; request_id lintas undangan dianggap duplikat; penolakan kuota penuh tidak tercatat;
+layout pemindai tertimpa layout admin. Belum diuji: Safari iOS fisik & kamera ponsel sungguhan, alur Google sungguhan (butuh kredensial).

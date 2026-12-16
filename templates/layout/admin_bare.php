@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/components.css') ?>">
 <link rel="stylesheet" href="<?= \App\Service\Asset::url('/css/admin.css') ?>">
 <script src="<?= \App\Service\Asset::url('/js/vendor/qrcode.js') ?>" defer></script>
+<script src="<?= \App\Service\Asset::url('/js/qr.js') ?>" defer></script>
 <script src="<?= \App\Service\Asset::url('/js/admin.js') ?>" defer></script>
 </head>
 <body class="bare-body">

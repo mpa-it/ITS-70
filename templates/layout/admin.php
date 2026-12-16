@@ -11,21 +11,30 @@ use App\Service\IdDate;
 
 $user = $this->request->getAttribute('identity')?->getOriginalData();
 $path = $this->request->getPath();
-$cur = static fn(string $href): string => $path === $href || ($href !== '/admin' && str_starts_with($path, $href . '/')) ? ' aria-current="page"' : '';
+$cur = static fn(string $href): string => $path === $href || ($href !== '/admin' && str_starts_with($path, $href . '/') && !($href === '/admin/bukber' && str_starts_with($path, '/admin/bukber/pindai'))) ? ' aria-current="page"' : '';
 $groups = [];
 if ($user) {
     $mgr = in_array($user->role, ['super_admin', 'admin'], true);
     $sa = $user->role === 'super_admin';
-    $groups['Ringkasan'] = [['/admin', 'Dashboard', 'grid']];
+    $scanner = $user->role === 'petugas';
+    if ($scanner) {
+        $groups['Civil Bukber'] = [['/admin/bukber/pindai', 'Pindai QR', 'eye']];
+    } else {
+        $groups['Ringkasan'] = [['/admin', 'Dashboard', 'grid']];
+    }
     $acara = [];
     if ($mgr) {
         $acara[] = ['/admin/agenda', 'Agenda', 'calendar'];
+        $acara[] = ['/admin/bukber', 'Undangan Bukber', 'ticket'];
+        $acara[] = ['/admin/bukber/pindai', 'Pindai QR', 'eye'];
         $acara[] = ['/admin/panitia', 'Panitia', 'users'];
     }
     if ($acara) {
         $groups['Acara'] = $acara;
     }
-    $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers'], ['/admin/berita', 'Berita', 'file'], ['/admin/galeri', 'Galeri', 'eye']];
+    if (!$scanner) {
+        $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers'], ['/admin/berita', 'Berita', 'file'], ['/admin/galeri', 'Galeri', 'eye']];
+    }
     if ($mgr) {
         $groups['Media & Konten'][] = ['/admin/identitas-logo', 'Identitas Logo', 'sparkle'];
     }
@@ -45,7 +54,7 @@ if ($user) {
     }
 }
 $now = Clock::now()->setTimezone('Asia/Jakarta');
-$roleLabel = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom'];
+$roleLabel = \App\Model\Entity\User::ROLE_LABELS;
 $initials = '';
 if ($user) {
     foreach (preg_split('/\s+/', trim((string)$user->name)) ?: [] as $w) {
@@ -67,6 +76,7 @@ if ($user) {
 <link rel="stylesheet" href="<?= Asset::url('/css/components.css') ?>">
 <link rel="stylesheet" href="<?= Asset::url('/css/admin.css') ?>">
 <script src="<?= Asset::url('/js/admin.js') ?>" defer></script>
+<?= $this->fetch('script') ?>
 </head>
 <body class="adm-body">
 <a class="skip-link" href="#isi">Lewati ke konten</a>

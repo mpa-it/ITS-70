@@ -8,6 +8,11 @@ final class AuditLabels
 {
     public const LABELS = [
         'login.success' => 'Masuk ke panel', 'login.failed' => 'Percobaan masuk gagal', 'login.blocked' => 'Masuk diblokir sementara (terlalu banyak percobaan)',
+        'login.google_failed' => 'Masuk Google gagal (validasi)', 'login.google_denied' => 'Masuk Google ditolak (bukan staf aktif)', 'login.google_unlinked' => 'Memutus akun Google',
+        'bukber.created' => 'Menambah undangan Bukber', 'bukber.updated' => 'Mengubah undangan Bukber', 'bukber.approved' => 'Menyetujui undangan Bukber',
+        'bukber.rejected' => 'Menolak pendaftaran Bukber', 'bukber.revoked' => 'Mencabut undangan Bukber', 'bukber.token' => 'Mengganti kode QR undangan',
+        'bukber.emailed' => 'Mengantrekan email undangan', 'bukber.adjusted' => 'Mengoreksi jumlah hadir', 'bukber.deleted' => 'Menghapus undangan Bukber',
+        'bukber.imported' => 'Mengimpor daftar undangan', 'bukber.exported' => 'Mengekspor daftar undangan', 'bukber.rsvp' => 'Pendaftaran Bukber dari situs',
         'logout' => 'Keluar dari panel', '2fa.enrolled' => 'Mengaktifkan verifikasi dua langkah', '2fa.verified' => 'Verifikasi dua langkah berhasil', '2fa.failed' => 'Kode verifikasi dua langkah salah',
         'agenda.updated' => 'Mengubah agenda', 'agenda.deleted' => 'Menyembunyikan agenda',
         'konten.created' => 'Menambah konten', 'konten.updated' => 'Mengubah konten', 'konten.status' => 'Mengubah status konten',

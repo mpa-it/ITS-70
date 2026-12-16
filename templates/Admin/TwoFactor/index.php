@@ -14,7 +14,7 @@ $this->assign('title', 'Verifikasi dua langkah');
   <ol class="enroll">
     <li>Pasang aplikasi autentikator di ponsel (mis. Google Authenticator, Microsoft Authenticator, atau 2FAS).</li>
     <li>Pindai kode QR berikut dari aplikasi.
-      <div class="qr" data-qr="<?= h((string)$uri) ?>"><span class="muted">Kode QR memerlukan JavaScript. Gunakan kunci manual di bawah.</span></div>
+      <div class="qr" data-qr="<?= h((string)$uri) ?>" data-qr-label="Kode QR untuk aplikasi autentikator"><span class="muted">Kode QR memerlukan JavaScript. Gunakan kunci manual di bawah.</span></div>
       <details class="manual"><summary>Tidak bisa memindai? Masukkan kunci manual</summary><p><code class="secret"><?= h(trim(chunk_split((string)$secret, 4, ' '))) ?></code></p><p class="muted">Jenis: berbasis waktu (TOTP), 6 digit, 30 detik.</p></details></li>
     <li>Masukkan kode 6 digit yang muncul di aplikasi.</li>
   </ol>

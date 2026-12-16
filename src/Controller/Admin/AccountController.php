@@ -59,4 +59,18 @@ class AccountController extends AppController
 
         return $this->redirect('/admin/akun/kode-cadangan');
     }
+
+    /** Lepas tautan akun Google (masuk dengan email & kata sandi tetap berfungsi). */
+    public function unlinkGoogle(): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $users = $this->users();
+        $user = $users->getLive($this->currentUser()->id);
+        $user->set('google_sub', null);
+        $users->saveOrFail($user);
+        (new AuditLogger())->log('login.google_unlinked', $user->id, 'Users', $user->id, [], $this->request->clientIp());
+        $this->Flash->success('Akun Google diputus dari akun ini.');
+
+        return $this->redirect('/admin/akun');
+    }
 }

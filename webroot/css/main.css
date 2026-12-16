@@ -1160,3 +1160,36 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .tema__card h3 { margin: 0 0 var(--sp-3); font: 600 clamp(1.3rem, 1rem + 1vw, 1.7rem)/1.2 var(--font-accent); color: #fff; }
 .tema__card p { margin: 0; line-height: 1.7; color: #C9D9F0; }
 @media (max-width: 760px) { .tema__cards { grid-template-columns: 1fr; } }
+
+/* ===== Undangan pribadi Civil Bukber (tiket) ===== */
+.invite { padding: calc(var(--header-h) + clamp(1.5rem, 4vh, 3rem)) var(--sp-4) clamp(3rem, 6vw, 5rem); background: radial-gradient(60% 50% at 50% 0%, rgb(73 175 247 / .12), transparent 70%), var(--ivory); }
+.ticket { max-width: 460px; margin: 0 auto; border-radius: 22px; background: #fff; box-shadow: 0 30px 60px rgb(1 24 74 / .16); overflow: hidden; }
+.ticket__head { display: flex; align-items: center; gap: 1rem; padding: 1.4rem 1.5rem; color: #fff; background: radial-gradient(80% 120% at 100% 0%, rgb(73 175 247 / .35), transparent 60%), linear-gradient(135deg, var(--navy-900), var(--navy-950)); }
+.ticket__head img { width: 64px; height: auto; flex: none; }
+.ticket__eyebrow { margin: 0; font: 700 .62rem/1 var(--font-brand); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-300); }
+.ticket__head h1 { margin: .3rem 0 .15rem; font: 800 1.6rem/1.1 var(--font-brand); color: #fff; }
+.ticket__sub { margin: 0; font-size: .8rem; color: #C9D9F0; }
+.ticket__body { position: relative; display: grid; justify-items: center; gap: .3rem; padding: 1.6rem 1.5rem 1.2rem; text-align: center; border-bottom: 2px dashed var(--line); }
+.ticket__body::before, .ticket__body::after { content: ""; position: absolute; bottom: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--ivory); }
+.ticket__body::before { left: -12px; } .ticket__body::after { right: -12px; }
+.ticket__to { margin: 0; font: 700 .62rem/1 var(--font-brand); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-500); }
+.ticket__name { margin: .2rem 0 0; font: 800 clamp(1.3rem, 1rem + 1.5vw, 1.7rem)/1.2 var(--font-brand); color: var(--navy-900); overflow-wrap: anywhere; }
+.ticket__meta { margin: 0 0 .8rem; font-size: .9rem; color: var(--ink-700); }
+.ticket__qr { display: grid; place-items: center; width: 256px; max-width: 100%; aspect-ratio: 1; padding: 8px; border-radius: 14px; border: 1px solid var(--hair); background: #fff; }
+.ticket__qr svg { width: 100%; height: auto; }
+.ticket__code { margin: .4rem 0 0; font-size: .86rem; color: var(--ink-700); letter-spacing: .04em; }
+.ticket__code b { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--navy-900); }
+.ticket__state { display: flex; align-items: center; gap: .5rem; margin: .8rem 0 0; padding: .7rem .9rem; border-radius: 10px; font-weight: 600; text-align: left; }
+.ticket__state--part, .ticket__state--full { color: #0B5D37; background: #DDF3E7; }
+.ticket__state--wait { color: #7A4A00; background: #FEF3E2; }
+.ticket__state--bad { color: #8E1B14; background: #FBE7E5; }
+.ticket__actions { justify-content: center; margin: .8rem 0 0; }
+.ticket__facts { margin: 0; padding: 1.1rem 1.5rem; display: grid; gap: .6rem; }
+.ticket__facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: .6rem; }
+.ticket__facts dt { display: flex; align-items: center; gap: .45rem; font: 700 .64rem/1.4 var(--font-brand); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-500); }
+.ticket__facts dt .ico-svg { color: var(--blue-600); }
+.ticket__facts dd { margin: 0; font-weight: 600; color: var(--navy-900); }
+.ticket__foot { padding: 1rem 1.5rem 1.4rem; background: #FBFAF6; font-size: .84rem; line-height: 1.6; color: var(--ink-700); }
+.ticket__foot p { margin: 0 0 .5rem; }
+.invite__more { margin: 1.4rem 0 0; text-align: center; }
+@media print { .site-header, .wafab, .site-footer, .ticket__actions, .invite__more { display: none !important; } .invite { padding: 0; background: #fff; } .ticket { box-shadow: none; } }

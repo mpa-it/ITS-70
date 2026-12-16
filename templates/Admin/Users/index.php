@@ -7,8 +7,8 @@
  * @var int $me
  */
 $this->assign('title', 'Akun Staf');
-$roleLabel = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom'];
-$roleHint = ['super_admin' => 'Semua menu, termasuk akun staf, proposal, dan audit', 'admin' => 'Agenda, panitia, konten, sponsorship, pengaturan', 'medkom' => 'Kalender Konten (lihat & ubah) dan Identitas Logo'];
+$roleLabel = \App\Model\Entity\User::ROLE_LABELS;
+$roleHint = ['super_admin' => 'Semua menu, termasuk akun staf, proposal, dan audit', 'admin' => 'Agenda, panitia, konten, sponsorship, pengaturan', 'medkom' => 'Kalender Konten (lihat & ubah) dan Identitas Logo', 'petugas' => 'Hanya halaman pemindai QR Civil Bukber (check-in tamu)'];
 $list = [];
 foreach ($users as $u) {
     $list[] = $u;

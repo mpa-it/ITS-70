@@ -4,8 +4,10 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use Agenda\Model\Entity\Agenda;
+use App\Model\Entity\User;
 use App\Service\Clock;
 use App\Service\OutboxSender;
+use Cake\Http\Response;
 use Cake\I18n\Date;
 use Konten\Model\Entity\ContentItem;
 use Sponsorship\Service\ProposalStorage;
@@ -16,9 +18,12 @@ use Sponsorship\Service\ProposalStorage;
  */
 class DashboardController extends AppController
 {
-    public function index(): void
+    public function index(): ?Response
     {
         $user = $this->currentUser();
+        if ($user->role === User::ROLE_SCANNER) {
+            return $this->redirect('/admin/bukber/pindai');
+        }
         $mgr = in_array($user->role, ['super_admin', 'admin'], true);
         $sa = $user->role === 'super_admin';
         $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
@@ -109,5 +114,7 @@ class DashboardController extends AppController
 
         $this->set(compact('user', 'mgr', 'sa', 'today', 'kpi', 'todo', 'upcoming', 'nextAgenda', 'chart', 'activity'));
         $this->set('statuses', ContentItem::STATUSES);
+
+        return null;
     }
 }

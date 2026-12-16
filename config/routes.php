@@ -21,6 +21,9 @@ return function (RouteBuilder $routes): void {
         $builder->connect('/berita/{slug}', ['controller' => 'Berita', 'action' => 'view'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
         $builder->connect('/galeri', ['controller' => 'Galeri', 'action' => 'index']);
         $builder->connect('/galeri/{slug}', ['controller' => 'Galeri', 'action' => 'view'], ['slug' => '[a-z0-9-]+', 'pass' => ['slug']]);
+        $builder->connect('/u/{token}', ['controller' => 'Undangan', 'action' => 'view'], ['token' => '[A-Za-z0-9_-]{22}', 'pass' => ['token']]);
+        $builder->connect('/bukber/daftar', ['controller' => 'Undangan', 'action' => 'rsvp']);
+        $builder->connect('/bukber/terima-kasih', ['controller' => 'Undangan', 'action' => 'thanks']);
         // Redirect 301 deterministik dari situs lama (file statis di webroot/logo tetap dilayani server lebih dulu).
         $builder->redirect('/logo', '/identitas-logo', ['status' => 301]);
         $builder->redirect('/logo/*', '/identitas-logo', ['status' => 301]);
@@ -31,6 +34,28 @@ return function (RouteBuilder $routes): void {
     $routes->prefix('Admin', ['path' => '/admin'], function (RouteBuilder $builder): void {
         $builder->connect('/', ['controller' => 'Dashboard', 'action' => 'index']);
         $builder->connect('/masuk', ['controller' => 'Auth', 'action' => 'login']);
+        $builder->connect('/masuk/google', ['controller' => 'Auth', 'action' => 'google']);
+        $builder->connect('/masuk/google/kembali', ['controller' => 'Auth', 'action' => 'googleCallback']);
+        $builder->connect('/akun/google/putus', ['controller' => 'Account', 'action' => 'unlinkGoogle']);
+        $id = ['id' => '\d+', 'pass' => ['id']];
+        $builder->connect('/bukber', ['controller' => 'Bukber', 'action' => 'index']);
+        $builder->connect('/bukber/baru', ['controller' => 'Bukber', 'action' => 'add']);
+        $builder->connect('/bukber/impor', ['controller' => 'Bukber', 'action' => 'import']);
+        $builder->connect('/bukber/impor/simpan', ['controller' => 'Bukber', 'action' => 'importApply']);
+        $builder->connect('/bukber/ekspor', ['controller' => 'Bukber', 'action' => 'export']);
+        $builder->connect('/bukber/riwayat', ['controller' => 'Bukber', 'action' => 'history']);
+        $builder->connect('/bukber/statistik', ['controller' => 'Bukber', 'action' => 'stats']);
+        $builder->connect('/bukber/pindai', ['controller' => 'Bukber', 'action' => 'scan']);
+        $builder->connect('/bukber/pindai/cek', ['controller' => 'Bukber', 'action' => 'lookup']);
+        $builder->connect('/bukber/pindai/masuk', ['controller' => 'Bukber', 'action' => 'checkin']);
+        $builder->connect('/bukber/pindai/cari', ['controller' => 'Bukber', 'action' => 'search']);
+        $builder->connect('/bukber/{id}', ['controller' => 'Bukber', 'action' => 'view'], $id);
+        $builder->connect('/bukber/{id}/ubah', ['controller' => 'Bukber', 'action' => 'edit'], $id);
+        $builder->connect('/bukber/{id}/putuskan', ['controller' => 'Bukber', 'action' => 'decide'], $id);
+        $builder->connect('/bukber/{id}/token', ['controller' => 'Bukber', 'action' => 'token'], $id);
+        $builder->connect('/bukber/{id}/email', ['controller' => 'Bukber', 'action' => 'email'], $id);
+        $builder->connect('/bukber/{id}/koreksi', ['controller' => 'Bukber', 'action' => 'adjust'], $id);
+        $builder->connect('/bukber/{id}/hapus', ['controller' => 'Bukber', 'action' => 'delete'], $id);
         $builder->connect('/keluar', ['controller' => 'Auth', 'action' => 'logout']);
         $builder->connect('/2fa', ['controller' => 'TwoFactor', 'action' => 'index']);
         $builder->connect('/pengguna', ['controller' => 'Users', 'action' => 'index']);

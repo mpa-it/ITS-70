@@ -5,7 +5,7 @@
  * @var list<string> $roles
  */
 $this->assign('title', 'Ubah akun staf');
-$roleLabel = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom'];
+$roleLabel = \App\Model\Entity\User::ROLE_LABELS;
 ?>
 <header class="ph"><div><p class="ph__crumb"><a href="/admin/pengguna">Akun Staf</a></p><h1><?= h($user->name) ?></h1><p class="ph__sub">Perubahan peran tercatat di audit log.</p></div></header>
 <div class="card">
