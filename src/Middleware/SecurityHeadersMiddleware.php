@@ -34,6 +34,8 @@ final class SecurityHeadersMiddleware implements MiddlewareInterface
             "font-src 'self'",
             "media-src 'self'",
             "connect-src 'self'",
+            // Hanya peta Google Maps di bagian Lokasi beranda yang boleh dimuat sebagai bingkai.
+            'frame-src https://www.google.com https://maps.google.com',
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
