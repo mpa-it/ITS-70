@@ -48,6 +48,7 @@ $this->assign('description', 'Kebijakan privasi situs Goes to 70th Teknik Sipil 
       <li><strong>Bukti persetujuan:</strong> versi teks persetujuan dan waktu pengiriman. Alamat IP tidak disimpan apa adanya, hanya sidik hash satu arah untuk membatasi penyalahgunaan formulir.</li>
       <li><strong>Data teknis keamanan:</strong> log akses dan log audit aktivitas pengelola situs. Pengelola yang masuk dengan akun Google: kami hanya menerima ID akun, nama, dan email dari Google.</li>
       <li>Situs ini tidak memakai akun pengunjung dan tidak memasang cookie pelacak iklan.</li>
+      <li><strong>Peta lokasi (Google Maps):</strong> bagian Lokasi di beranda menampilkan peta dari Google. Saat peta dimuat, peramban Anda terhubung langsung ke Google, yang dapat menerima alamat IP dan data teknis peramban serta memasang cookie sesuai <a href="https://policies.google.com/privacy?hl=id" rel="noopener">Kebijakan Privasi Google</a>. Panitia tidak menerima data tersebut.</li>
     </ul>
 
     <h2 id="b3">3. Tujuan pemrosesan</h2>

@@ -150,16 +150,16 @@ if ($news !== [] || $albums !== []) : ?>
       </ul>
     </div>
     <div class="place" data-reveal>
-      <div class="place__map" aria-hidden="true">
-        <svg viewBox="0 0 480 300" focusable="false"><path class="place__road" d="M-10 210 C120 190 210 230 300 170 S430 90 500 100"/><path class="place__road place__road--b" d="M150 -10 C170 80 160 160 200 310"/><path class="place__road place__road--c" d="M330 -10 C320 90 360 200 340 310"/><path class="place__span" d="M60 260 Q240 120 420 260"/></svg>
-        <span class="place__pin"><?= $this->Icon->i('pin') ?></span>
+      <div class="place__map">
+        <svg viewBox="0 0 480 300" focusable="false" aria-hidden="true"><path class="place__road" d="M-10 210 C120 190 210 230 300 170 S430 90 500 100"/><path class="place__road place__road--b" d="M150 -10 C170 80 160 160 200 310"/><path class="place__road place__road--c" d="M330 -10 C320 90 360 200 340 310"/><path class="place__span" d="M60 260 Q240 120 420 260"/></svg>
+        <iframe class="place__frame" src="<?= h(Site::MAPS_EMBED) ?>" title="Peta lokasi Departemen Teknik Sipil ITS di Google Maps" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="place__body">
         <p class="tag">Lokasi</p>
         <h3 class="place__title">Departemen Teknik Sipil ITS</h3>
         <p class="place__addr"><?= h(Site::ADDRESS) ?></p>
         <p class="btn-row"><a class="btn btn--primary" href="<?= h(Site::MAPS_DIR) ?>" rel="noopener">Petunjuk arah</a><a class="btn btn--outline" href="<?= h(Site::MAPS) ?>" rel="noopener">Buka di Google Maps</a></p>
-        <p class="place__note">Peta interaktif dibuka di Google Maps; halaman ini tidak memuat skrip atau cookie pihak ketiga.</p>
+        <p class="place__note">Peta disediakan oleh Google Maps dan baru dimuat saat bagian ini terlihat.</p>
       </div>
     </div>
   </div>

@@ -1289,3 +1289,5 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .section--dark.on-dark .tlogo p.tlogo__black, .section--dark.on-dark .tlogo p.tlogo__italic { color: #013880; }
 .lgphil__aside .lgphil__quote p { font: italic 500 clamp(1.05rem, .95rem + .5vw, 1.3rem)/1.55 var(--font-body); letter-spacing: 0; text-transform: none; }
 .lgapps img[src*="terapan-idcard"] { object-fit: contain; background: #D2D4D6; }
+.place__frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+@media (max-width: 640px) { .place__map { aspect-ratio: 4 / 3; } }

@@ -18,9 +18,11 @@ final class Site
     public const TIKTOK = 'https://www.tiktok.com/@civilits70';
     public const YOUTUBE = 'https://www.youtube.com/@civilits70';
     public const ITS_ALT = 'Institut Teknologi Sepuluh Nopember, Departemen Teknik Sipil';
-    public const MAPS = 'https://www.google.com/maps/search/?api=1&query=Departemen%20Teknik%20Sipil%20ITS%2C%20Kampus%20ITS%20Sukolilo%2C%20Surabaya';
+    public const MAPS = 'https://www.google.com/maps/search/?api=1&query=Departemen%20Teknik%20Sipil%20FTSPK%20ITS';
 
-    public const MAPS_DIR = 'https://www.google.com/maps/dir/?api=1&destination=Departemen%20Teknik%20Sipil%20ITS%2C%20Kampus%20ITS%20Sukolilo%2C%20Surabaya';
+    /** Nama tempat resmi di Google Maps (kueri alamat panjang tidak menemukan satu titik pasti). Peta tersemat tanpa API key. */
+    public const MAPS_EMBED = 'https://www.google.com/maps?q=Departemen%20Teknik%20Sipil%20FTSPK%20ITS&hl=id&z=16&output=embed';
+    public const MAPS_DIR = 'https://www.google.com/maps/dir/?api=1&destination=Departemen%20Teknik%20Sipil%20FTSPK%20ITS';
     /** Jam layanan WhatsApp (dari situs lama). */
     public const WA_HOURS = '09.00–17.00 WIB';
     public const ADDRESS = 'Departemen Teknik Sipil – FTSPK ITS, Kampus ITS Sukolilo, Surabaya, Jawa Timur';

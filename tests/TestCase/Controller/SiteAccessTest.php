@@ -17,6 +17,9 @@ class SiteAccessTest extends AppTestCase
         $this->assertStringNotContainsString('unsafe-eval', $csp);
         $this->assertStringContainsString("frame-ancestors 'none'", $csp);
         $this->assertStringContainsString("object-src 'none'", $csp);
+        $this->assertStringContainsString('frame-src https://www.google.com https://maps.google.com', $csp, 'hanya Google Maps yang boleh dibingkai');
+        $this->assertResponseContains('<iframe class="place__frame" src="https://www.google.com/maps?q=Departemen%20Teknik%20Sipil%20FTSPK%20ITS');
+        $this->assertResponseContains('loading="lazy"');
         $this->assertSame('nosniff', $this->_response->getHeaderLine('X-Content-Type-Options'));
         $this->assertSame('DENY', $this->_response->getHeaderLine('X-Frame-Options'));
         $this->assertNotSame('', $this->_response->getHeaderLine('Referrer-Policy'));

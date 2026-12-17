@@ -106,6 +106,13 @@ hPanel › Advanced › Cron Jobs, tiap 5 menit:
 - Super Admin baru: `php bin/cake.php create_super_admin`
 - Log error: `tail -n 60 logs/error.log`
 
+### Peta lokasi (Google Maps)
+Bagian Lokasi di beranda menanam peta Google (tanpa API key) dengan kueri nama tempat resmi **"Departemen Teknik Sipil FTSPK ITS"**
+(`Site::MAPS_EMBED`; tombol "Petunjuk arah" & "Buka di Google Maps" memakai kueri yang sama). Kueri alamat panjang tidak dipakai karena
+Google tidak menemukan satu titik pasti. CSP hanya mengizinkan bingkai dari `www.google.com` dan `maps.google.com`. Peta dimuat *lazy*
+dan menghubungkan peramban pengunjung ke Google (dapat memasang cookie Google); hal ini disebut di Kebijakan Privasi bagian 2.
+Ini mengubah keputusan Gerbang 2/7 (dulu peta sengaja tidak ditanam) atas permintaan panitia (Des 2026).
+
 ### Login Google
 Google Cloud Console › OAuth client (Web), redirect URI:
 `https://stagits.multipowerabadi.co.id/admin/masuk/google/kembali` dan `https://www.tekniksipilits70th.com/admin/masuk/google/kembali`.
