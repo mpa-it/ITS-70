@@ -1,8 +1,9 @@
 <?php
 /**
- * Identitas Logo "The Connecting Span": filosofi, anatomi, warna, tipografi, panduan, unduhan.
- * Makna resmi (umum & per elemen) hanya dari isian admin; uraian bentuk & angka warna bersifat faktual
- * (warna dan proporsi diukur dari berkas logo-color.svg).
+ * Identitas Logo "The Connecting Span": filosofi, konsep & anatomi, keterkaitan tema, proses perancangan,
+ * warna, tipografi, panduan, penerapan, unduhan.
+ * Sumber: dokumen resmi desainer (konsep, palet, tipografi, sketsa, mockup). Makna umum & per elemen diambil
+ * dari isian admin (diisi awal dengan teks resmi lewat migrasi); uraian bentuk bersifat faktual.
  *
  * @var \App\View\AppView $this
  * @var string|null $meaning
@@ -14,32 +15,69 @@ use App\Site;
 use IdentitasLogo\LogoContent;
 
 $this->assign('title', 'Identitas Logo · ' . Site::NAME);
-$this->assign('description', 'Logo 70 Tahun Teknik Sipil ITS "The Connecting Span": filosofi, anatomi elemen, warna, tipografi, panduan pemakaian, dan unduhan SVG/PNG.');
+$this->assign('description', 'Logo 70 Tahun Teknik Sipil ITS "The Connecting Span": filosofi, makna elemen, keterkaitan dengan tema, proses perancangan, warna, tipografi, panduan pemakaian, dan unduhan SVG/PNG.');
 $this->assign('nav', 'logo');
 $this->assign('ogImage', Site::url() . '/logo/unduh/70th-logo-berwarna.png');
 $v = [
-    ['A', '', 'logo-color.svg', 'Logo berwarna untuk latar putih', 'Berwarna · latar putih/terang', '70th-logo-berwarna'],
-    ['B', 'plate--navy', 'logo-white.svg', 'Logo putih untuk latar navy', 'Putih · latar navy/foto gelap', '70th-logo-putih'],
-    ['C', 'plate--grey', 'logo-black.svg', 'Logo hitam monokrom', 'Hitam · cetak satu warna', '70th-logo-hitam'],
+    ['A', '', 'logo-color.svg', 'Logo versi utama berwarna Biru ITS', 'Versi utama · Biru ITS di latar terang', '70th-logo-berwarna'],
+    ['B', 'plate--navy', 'logo-white.svg', 'Logo versi inverse putih di latar biru', 'Versi inverse · putih di latar biru', '70th-logo-putih'],
+    ['C', 'plate--grey', 'logo-black.svg', 'Logo versi monokrom hitam', 'Versi monokrom · hitam, cetak satu warna', '70th-logo-hitam'],
     ['D', '', 'mark-color.svg', 'Ikon 70 tanpa teks', 'Ikon 70 · favicon, avatar', '70th-ikon-berwarna'],
 ];
-// Uraian bentuk (yang terlihat pada berkas logo), bukan tafsir makna.
+// Judul konsep (dokumen desainer) dan uraian bentuk (yang terlihat pada berkas logo).
+$titles = [
+    'logo.el_seven' => ['Angka 7', 'The Beginning'],
+    'logo.el_zero' => ['Angka 0', 'The Continuity'],
+    'logo.el_overlap' => ['Irisan 7 dan 0', 'The Overlap · The Connection'],
+    'logo.el_span' => ['Dua lengkungan', 'The Connecting Span · The Bridge'],
+    'logo.el_name' => ['Tulisan "TEKNIK SIPIL ITS"', 'Nama'],
+    'logo.el_years' => ['Angka tahun "1957 - 2027"', 'Rentang 70 tahun'],
+    'logo.el_tagline' => ['Tema "Sambung Rasa Sambang Kampus"', 'Tema'],
+];
 $shape = [
-    'logo.el_seven' => 'Bidang navy tegas dengan potongan diagonal; warna paling dominan pada logo.',
-    'logo.el_zero' => 'Cincin tebal bergradasi dari navy ke biru, membentuk angka nol.',
-    'logo.el_span' => 'Lengkung biru terang yang menyambungkan angka "7" dan "0" dalam satu gerak.',
-    'logo.el_name' => 'Huruf sans-serif tebal berwarna navy, rata tengah di bawah angka 70.',
-    'logo.el_years' => 'Rentang 1957 sampai 2027: tujuh puluh tahun Teknik Sipil ITS.',
-    'logo.el_tagline' => 'Tema rangkaian acara, ditulis miring dengan huruf lebih ringan.',
+    'logo.el_seven' => 'Bidang Biru ITS yang tegas dengan potongan diagonal; warna paling dominan pada logo.',
+    'logo.el_zero' => 'Cincin tebal bergradasi dari Biru ITS ke Biru Sekunder.',
+    'logo.el_overlap' => 'Angka "7" dan "0" saling beririsan di bagian atas, tetapi bentuk keduanya tetap utuh.',
+    'logo.el_span' => 'Dua lengkung bergradasi biru menyapu dari kaki angka "7" masuk ke cincin "0".',
+    'logo.el_name' => 'Huruf Inter Black berwarna Biru ITS, rata tengah di bawah angka 70.',
+    'logo.el_years' => 'Rentang 1957 sampai 2027, tujuh puluh tahun Teknik Sipil ITS, dengan huruf Inter Black.',
+    'logo.el_tagline' => 'Tema rangkaian acara dengan huruf Inter Medium Italic.',
 ];
-// Proporsi luas warna pada logo berwarna (diukur dari render 1200 px logo-color.svg, piksel dikelompokkan ke warna terdekat).
+// Keterkaitan elemen dengan tema (dokumen desainer, slide "Konsep dan Filosofi").
+$themes = [
+    ['Sambung Rasa', 'Berbeda generasi, satu ikatan yang menyatukan.', 'users'],
+    ['Sambang Kampus', 'Sejauh apa pun melangkah, ikatan dengan almamater tetap terjaga.', 'building'],
+    ['Membangun Negeri', 'Dari ilmu yang diwariskan, lahir karya yang membangun negeri.', 'layers'],
+];
+$matrix = [
+    ['Angka 7', 'Akar identitas bersama', 'Titik awal di kampus', 'Fondasi keilmuan'],
+    ['Angka 0', 'Kesinambungan generasi', 'Ikatan yang terpelihara', 'Keberlanjutan kontribusi'],
+    ['Irisan 7 dan 0', 'Kedekatan antargenerasi', 'Hubungan kampus–alumni', 'Kesatuan tujuan'],
+    ['Dua lengkungan', 'Jembatan kekeluargaan', 'Penghubung alumni dan almamater', 'Infrastruktur dan konektivitas'],
+    ['Biru ITS', 'Kebanggaan bersama', 'Identitas almamater', 'Karakter institusi'],
+];
+$steps = [
+    ['Eksplorasi awal', 'Sketsa pensil: angka 7 dan 0 dengan garis bantu.', '/photo/logo/proses-1-eksplorasi.webp', 'Sketsa pensil awal angka 7 dan 0 dengan garis bantu'],
+    ['Pengembangan bentuk', 'Lengkung jembatan mulai menghubungkan 7 dan 0.', '/photo/logo/proses-2-pengembangan.webp', 'Sketsa pengembangan: dua lengkung menghubungkan angka 7 dan 0'],
+    ['Digitalisasi', 'Bentuk digambar ulang sebagai vektor; lengkung ditentukan dari busur lingkaran.', '/photo/logo/proses-3-digitalisasi.webp', 'Garis vektor angka 7 dan 0 dengan busur lingkaran merah sebagai konstruksi lengkung'],
+    ['Hasil akhir', 'Angka 70 dalam gradasi Biru ITS.', '/logo/mark-color.svg', 'Ikon 70 hasil akhir berwarna'],
+];
+// Palet resmi desainer; porsi luas diukur dari render 1200 px logo-color.svg (piksel ke warna resmi terdekat).
 $colors = [
-    ['navy', 'Navy', '#013880', '1 · 56 · 128', 61.5, 'Angka "7", sisi gelap cincin "0", seluruh teks logo'],
-    ['blue', 'Biru', '#0458A9', '4 · 88 · 169', 27.9, 'Badan cincin "0"'],
-    ['span', 'Biru lengkung', '#3496E4', '52 · 150 · 228', 10.3, 'Lengkung "span"'],
-    ['sky', 'Biru muda', '#49AFF7', '73 · 175 · 247', 0.3, 'Titik sorot gradasi'],
+    ['navy', 'Biru ITS', '#013880', '1 · 56 · 128', 'C100 M56 Y0 K50', 63.9, 'Warna identitas utama: angka "7", sisi gelap cincin, seluruh teks logo. Merepresentasikan kebanggaan terhadap almamater, keteguhan, dan karakter profesional Teknik Sipil.'],
+    ['blue', 'Biru Sekunder', '#045CAE', '4 · 92 · 174', 'C100 M73 Y1 K0', 29.4, 'Badan cincin "0" dan lengkung.'],
+    ['sky', 'Biru Highlight', '#49AFF7', '73 · 175 · 247', 'C63 M20 Y0 K0', 6.7, 'Sorot terang pada gradasi lengkung dan irisan.'],
 ];
-$toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 'tipografi' => 'Tipografi', 'panduan' => 'Panduan', 'unduh' => 'Unduh'];
+$applications = [
+    ['booth', 'Booth pameran', 1200, 726, 'wide'],
+    ['billboard', 'Billboard', 960, 720, 'wide'],
+    ['mug', 'Mug', 362, 285, ''],
+    ['idcard', 'ID card panitia', 200, 445, ''],
+    ['stiker', 'Stiker', 391, 390, ''],
+    ['gantungan', 'Gantungan kunci', 368, 407, ''],
+    ['sweater', 'Sweater', 518, 468, ''],
+];
+$toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Konsep', 'tema' => 'Tema', 'proses' => 'Proses', 'warna' => 'Warna', 'tipografi' => 'Tipografi', 'panduan' => 'Panduan', 'penerapan' => 'Penerapan', 'unduh' => 'Unduh'];
 ?>
 <main id="isi">
 <section class="lghero">
@@ -48,7 +86,8 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
       <nav class="crumbs" aria-label="Jejak halaman"><a href="/">Beranda</a> / Identitas Logo</nav>
       <p class="eyebrow">Identitas visual · 70 Tahun Teknik Sipil ITS</p>
       <h1 class="display lghero__title" data-split>The Connecting Span</h1>
-      <p class="lead">Pedoman ringkas logo peringatan 70 tahun Teknik Sipil ITS: filosofi, bagian-bagian logo, warna, huruf, cara pakai yang benar, dan berkas resmi untuk diunduh.</p>
+      <p class="lghero__motto">Bridging Generation, Building Nation</p>
+      <p class="lead">Satu kampus melahirkan ribuan perjalanan. Satu almamater menghubungkan begitu banyak generasi. Halaman ini memuat filosofi, makna elemen, proses perancangan, warna, huruf, cara pakai, dan berkas resmi logo.</p>
       <nav class="lgtoc" aria-label="Isi halaman">
 <?php foreach ($toc as $id => $t) : ?>
         <a href="#<?= h($id) ?>"><?= h($t) ?></a>
@@ -61,7 +100,10 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
 
 <section class="section lgphil" id="filosofi" aria-labelledby="judul-filosofi">
   <div class="wrap lgphil__grid">
-    <figure class="lgphil__img" data-reveal><img src="/photo/logo-sketsa.webp" alt="Ilustrasi proses merancang logo di meja gambar" width="1200" height="896" loading="lazy" decoding="async"></figure>
+    <aside class="lgphil__aside" data-reveal>
+      <p class="lgphil__kicker">The bridge connects our generations</p>
+      <blockquote class="lgphil__quote"><p>Setiap generasi memiliki zamannya sendiri. Setiap individu memiliki jalannya sendiri. Namun semuanya tetap terhubung oleh satu almamater yang sama.</p><footer>The road carries our legacy forward</footer></blockquote>
+    </aside>
     <div>
       <p class="eyebrow" data-reveal>01 · Filosofi</p>
       <h2 class="display h-xl" id="judul-filosofi" data-split>Satu bentang, tujuh puluh tahun</h2>
@@ -70,8 +112,7 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
             ?><p><?= nl2br(h($p)) ?></p><?php
                                             endforeach; ?></div>
 <?php else : ?>
-      <blockquote class="lgphil__quote" data-reveal><p><?= h(Site::TAGLINE) ?></p><footer>Tema rangkaian Goes to 70th</footer></blockquote>
-      <p class="lgphil__text" data-reveal>Visualisasi 70 tahun keeratan alumni Teknik Sipil ITS dalam membangun individu, institusi, dan bangsa.</p>
+      <p class="lgphil__text" data-reveal><?= h(Site::TAGLINE) ?>: visualisasi 70 tahun keterhubungan alumni Teknik Sipil ITS.</p>
 <?php endif; ?>
 <?php if ($winner !== null) : ?>
       <p class="lgphil__credit" data-reveal><?= $this->Icon->i('sparkle') ?><span>Karya <strong><?= h($winner['name']) ?></strong><?= $winner['credit'] !== '' ? ' · ' . h($winner['credit']) : '' ?></span></p>
@@ -82,19 +123,21 @@ $toc = ['filosofi' => 'Filosofi', 'anatomi' => 'Anatomi', 'warna' => 'Warna', 't
 
 <section class="section section--ivory" id="anatomi" aria-labelledby="judul-anatomi">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow" data-reveal>02 · Anatomi</p><h2 class="display h-xl" id="judul-anatomi" data-split>Enam elemen pembentuk</h2></div><p class="lead" data-reveal>Nomor pada gambar sesuai dengan uraian di sampingnya.</p></div>
+    <div class="shead"><div><p class="eyebrow" data-reveal>02 · Konsep &amp; anatomi</p><h2 class="display h-xl" id="judul-anatomi" data-split>Empat gagasan, tujuh elemen</h2></div><p class="lead" data-reveal>Nomor pada gambar sesuai dengan uraian di sampingnya.</p></div>
     <div class="anat">
       <figure class="anat__fig" data-reveal>
         <img src="/logo/logo-color.svg" alt="Logo 70 dengan penanda nomor elemen" width="560" height="527" loading="lazy">
-        <?php for ($i = 1; $i <= 6; $i++) :
+        <?php $nEl = count(LogoContent::ELEMENTS);
+        for ($i = 1; $i <= $nEl; $i++) :
             ?><span class="anat__pin anat__pin--<?= $i ?>" aria-hidden="true"><?= $i ?></span><?php
         endfor; ?>
       </figure>
       <ol class="anat__list">
 <?php $i = 0;
-foreach (LogoContent::ELEMENTS as $k => $label) :
-    $i++; ?>
-        <li data-reveal><span class="anat__no" aria-hidden="true"><?= $i ?></span><div><h3><?= h($label) ?></h3><p><?= h($shape[$k]) ?></p>
+foreach (array_keys(LogoContent::ELEMENTS) as $k) :
+    $i++;
+    [$title, $concept] = $titles[$k]; ?>
+        <li data-reveal><span class="anat__no" aria-hidden="true"><?= $i ?></span><div><p class="anat__concept"><?= h($concept) ?></p><h3><?= h($title) ?></h3><p><?= h($shape[$k]) ?></p>
     <?php if (!empty($elements[$k])) : ?>
           <p class="anat__mean"><b>Makna:</b> <?= nl2br(h((string)$elements[$k])) ?></p>
     <?php endif; ?>
@@ -105,23 +148,58 @@ foreach (LogoContent::ELEMENTS as $k => $label) :
   </div>
 </section>
 
+<section class="section" id="tema" aria-labelledby="judul-tema">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>03 · Keterkaitan dengan tema</p><h2 class="display h-xl" id="judul-tema" data-split>Sambung Rasa Sambang Kampus</h2></div><p class="lead" data-reveal>Setiap elemen logo membawa tiga pesan tema peringatan 70 tahun.</p></div>
+    <ul class="lgthemes">
+<?php foreach ($themes as [$name, $desc, $icon]) : ?>
+      <li data-reveal><span class="lgthemes__ico" aria-hidden="true"><?= $this->Icon->i($icon) ?></span><h3><?= h($name) ?></h3><p><?= h($desc) ?></p></li>
+<?php endforeach; ?>
+    </ul>
+    <div class="tablewrap lgmatrix" tabindex="0" role="region" aria-label="Tabel keterkaitan elemen logo dengan tema (geser ke samping bila perlu)" data-reveal>
+      <table>
+        <caption class="visually-hidden">Makna setiap elemen logo menurut tiga pesan tema</caption>
+        <thead><tr><th scope="col">Elemen logo</th><?php foreach ($themes as [$name]) :
+            ?><th scope="col"><?= h($name) ?></th><?php
+                                                   endforeach; ?></tr></thead>
+        <tbody>
+<?php foreach ($matrix as $row) : ?>
+          <tr><th scope="row"><?= h($row[0]) ?></th><td><?= h($row[1]) ?></td><td><?= h($row[2]) ?></td><td><?= h($row[3]) ?></td></tr>
+<?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--ivory" id="proses" aria-labelledby="judul-proses">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>04 · Proses perancangan</p><h2 class="display h-xl" id="judul-proses" data-split>Dari sketsa ke vektor</h2></div><p class="lead" data-reveal>Empat tahap perancangan, dari sketsa tangan sampai logo akhir.</p></div>
+    <ol class="lgsteps">
+<?php foreach ($steps as $n => [$name, $desc, $src, $alt]) : ?>
+      <li data-reveal><figure class="lgsteps__img"><img src="<?= h($src) ?>" alt="<?= h($alt) ?>" width="900" height="660" loading="lazy" decoding="async"></figure><p class="lgsteps__no"><?= str_pad((string)($n + 1), 2, '0', STR_PAD_LEFT) ?></p><h3><?= h($name) ?></h3><p><?= h($desc) ?></p></li>
+<?php endforeach; ?>
+    </ol>
+  </div>
+</section>
+
 <section class="section" id="warna" aria-labelledby="judul-warna">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow" data-reveal>03 · Warna</p><h2 class="display h-xl" id="judul-warna" data-split>Palet dari logo</h2></div><p class="lead" data-reveal>Empat biru diukur langsung dari berkas logo. Batang di bawah menunjukkan porsi luas tiap warna pada logo berwarna.</p></div>
-    <div class="ratio" role="img" aria-label="Porsi warna pada logo: Navy 61,5 persen, Biru 27,9 persen, Biru lengkung 10,3 persen, Biru muda 0,3 persen">
-      <?php foreach ($colors as [$cls, $name, , , $pct]) :
+    <div class="shead"><div><p class="eyebrow" data-reveal>05 · Warna</p><h2 class="display h-xl" id="judul-warna" data-split>Tiga biru resmi</h2></div><p class="lead" data-reveal>Palet resmi dari desainer. Batang di bawah menunjukkan porsi luas tiap warna pada logo berwarna.</p></div>
+    <div class="ratio" role="img" aria-label="Porsi warna pada logo: Biru ITS 63,9 persen, Biru Sekunder 29,4 persen, Biru Highlight 6,7 persen">
+      <?php foreach ($colors as [$cls, $name, , , , $pct]) :
             ?><span class="ratio__seg ratio__seg--<?= h($cls) ?>"><b><?= number_format($pct, 1, ',', '') ?>%</b><small><?= h($name) ?></small></span><?php
       endforeach; ?>
     </div>
-    <ul class="lgcolors">
-<?php foreach ($colors as [$cls, $name, $hex, $rgb, $pct, $use]) : ?>
-      <li data-reveal><span class="lgcolors__chip lgcolors__chip--<?= h($cls) ?>" aria-hidden="true"></span><div><h3><?= h($name) ?></h3><dl><div><dt>HEX</dt><dd><code><?= h($hex) ?></code></dd></div><div><dt>RGB</dt><dd><?= h($rgb) ?></dd></div><div><dt>Porsi</dt><dd><?= number_format($pct, 1, ',', '') ?>%</dd></div></dl><p><?= h($use) ?></p></div></li>
+    <ul class="lgcolors lgcolors--3">
+<?php foreach ($colors as [$cls, $name, $hex, $rgb, $cmyk, $pct, $use]) : ?>
+      <li data-reveal><span class="lgcolors__chip lgcolors__chip--<?= h($cls) ?>" aria-hidden="true"></span><div><h3><?= h($name) ?></h3><dl><div><dt>HEX</dt><dd><code><?= h($hex) ?></code></dd></div><div><dt>RGB</dt><dd><?= h($rgb) ?></dd></div><div><dt>CMYK</dt><dd><?= h($cmyk) ?></dd></div><div><dt>Porsi</dt><dd><?= number_format($pct, 1, ',', '') ?>%</dd></div></dl><p><?= h($use) ?></p></div></li>
 <?php endforeach; ?>
     </ul>
     <div class="lgsupport">
       <h3>Warna pendukung situs &amp; materi acara</h3>
       <ul>
-        <li><span class="swatch swatch--gold" aria-hidden="true"></span><b>Emas</b><code>#C9A24F</code><small>Aksen tipis: garis, label, tombol utama. Bukan bagian logo.</small></li>
+        <li><span class="swatch swatch--gold" aria-hidden="true"></span><b>Emas</b><code>#C9A24F</code><small>Aksen tipis situs: garis, label, tombol utama. Bukan bagian logo.</small></li>
         <li><span class="swatch swatch--ivory" aria-hidden="true"></span><b>Gading</b><code>#FAF6EC</code><small>Latar terang yang hangat.</small></li>
         <li><span class="swatch swatch--white" aria-hidden="true"></span><b>Putih</b><code>#FFFFFF</code><small>Latar utama logo berwarna.</small></li>
       </ul>
@@ -131,10 +209,14 @@ foreach (LogoContent::ELEMENTS as $k => $label) :
 
 <section class="section section--dark on-dark" id="tipografi" aria-labelledby="judul-tipo">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow eyebrow--light" data-reveal>04 · Tipografi</p><h2 class="display h-xl" id="judul-tipo" data-split>Huruf pendamping</h2></div><p class="lead" data-reveal>Tiga keluarga huruf bebas lisensi (Google Fonts) untuk situs dan materi acara. Montserrat dipilih sebagai padanan bentuk huruf tebal pada logo.</p></div>
+    <div class="shead"><div><p class="eyebrow eyebrow--light" data-reveal>06 · Tipografi</p><h2 class="display h-xl" id="judul-tipo" data-split>Huruf logo &amp; pendamping</h2></div><p class="lead" data-reveal>Logo memakai keluarga huruf Inter. Situs dan materi acara memakai tiga huruf bebas lisensi sebagai pendamping.</p></div>
+    <article class="tlogo" data-reveal>
+      <div><p class="tspec__role">Huruf pada logo</p><h3>Inter</h3><p class="tlogo__note">Inter Black untuk nama dan tahun; Inter Medium Italic untuk tema.</p></div>
+      <div class="tlogo__sample"><p class="tlogo__black">TEKNIK SIPIL ITS<br>1957 - 2027</p><p class="tlogo__italic">SAMBUNG RASA SAMBANG KAMPUS</p></div>
+    </article>
     <div class="tspec">
       <article class="tspec__card tspec__card--brand" data-reveal>
-        <p class="tspec__role">Judul &amp; label</p>
+        <p class="tspec__role">Judul &amp; label situs</p>
         <p class="tspec__big">TEKNIK SIPIL ITS</p>
         <p class="tspec__glyphs">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>0123456789</p>
         <p class="tspec__weights"><span class="w4">Regular</span><span class="w6">SemiBold</span><span class="w8">ExtraBold</span></p>
@@ -158,7 +240,7 @@ foreach (LogoContent::ELEMENTS as $k => $label) :
 
 <section class="section" id="panduan" aria-labelledby="judul-panduan">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow" data-reveal>05 · Panduan</p><h2 class="display h-xl" id="judul-panduan" data-split>Pakai dengan benar</h2></div><p class="lead" data-reveal>Selalu gunakan berkas resmi di bawah. Jangan menggambar ulang atau mengetik ulang teks logo.</p></div>
+    <div class="shead"><div><p class="eyebrow" data-reveal>07 · Panduan</p><h2 class="display h-xl" id="judul-panduan" data-split>Pakai dengan benar</h2></div><p class="lead" data-reveal>Selalu gunakan berkas resmi di bawah. Jangan menggambar ulang atau mengetik ulang teks logo.</p></div>
     <h3 class="dodont__head dodont__head--do"><?= $this->Icon->i('check') ?>Boleh</h3>
     <ul class="dodont">
       <li data-reveal><div class="dodont__plate"><img src="/logo/logo-color.svg" alt="" width="160" height="151" loading="lazy"></div><p>Logo berwarna di atas latar putih atau gading.</p></li>
@@ -193,9 +275,20 @@ foreach (LogoContent::ELEMENTS as $k => $label) :
   </div>
 </section>
 
+<section class="section" id="penerapan" aria-labelledby="judul-penerapan">
+  <div class="wrap">
+    <div class="shead"><div><p class="eyebrow" data-reveal>08 · Penerapan</p><h2 class="display h-xl" id="judul-penerapan" data-split>Logo di dunia nyata</h2></div><p class="lead" data-reveal>Contoh penerapan dari desainer (ilustrasi mockup) untuk booth, billboard, dan merchandise.</p></div>
+    <ul class="lgapps">
+<?php foreach ($applications as [$file, $label, $w, $h, $size]) : ?>
+      <li class="lgapps__item<?= $size === 'wide' ? ' lgapps__item--wide' : '' ?>" data-reveal><figure><img src="/photo/logo/terapan-<?= h($file) ?>.webp" alt="Contoh penerapan logo 70 pada <?= h(mb_strtolower($label)) ?>" width="<?= $w ?>" height="<?= $h ?>" loading="lazy" decoding="async"><figcaption><?= h($label) ?></figcaption></figure></li>
+<?php endforeach; ?>
+    </ul>
+  </div>
+</section>
+
 <section class="section section--ivory" id="unduh" aria-labelledby="judul-unduh">
   <div class="wrap">
-    <div class="shead"><div><p class="eyebrow" data-reveal>06 · Unduh</p><h2 class="display h-xl" id="judul-unduh" data-split>Empat varian resmi</h2></div><p class="lead" data-reveal>SVG (vektor, untuk cetak &amp; desain) atau PNG transparan (untuk dokumen &amp; media sosial).</p></div>
+    <div class="shead"><div><p class="eyebrow" data-reveal>09 · Unduh</p><h2 class="display h-xl" id="judul-unduh" data-split>Varian resmi</h2></div><p class="lead" data-reveal>Versi utama, inverse, dan monokrom sesuai pedoman desainer, ditambah ikon 70. SVG (vektor, untuk cetak &amp; desain) atau PNG transparan (untuk dokumen &amp; media sosial).</p></div>
     <div class="variants">
       <?php foreach ($v as [$k, $cls, $file, $alt, $cap, $dl]) : ?>
       <figure class="variant" data-reveal><div class="plate <?= h($cls) ?>"><img src="/logo/<?= h($file) ?>" alt="<?= h($alt) ?>" width="<?= $k === 'D' ? 160 : 300 ?>" height="<?= $k === 'D' ? 100 : 282 ?>" loading="lazy"><i aria-hidden="true"></i></div>

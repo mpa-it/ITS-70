@@ -240,10 +240,20 @@ class PreFaseFTest extends AppTestCase
     {
         $this->get('/identitas-logo');
         $this->assertResponseOk();
-        foreach (['id="filosofi"', 'id="anatomi"', 'id="warna"', 'id="tipografi"', 'id="panduan"', 'id="unduh"', 'anat__pin--6', '61,5%', '#013880', 'Montserrat', 'Jangan'] as $needle) {
+        foreach (
+            [
+                'id="filosofi"', 'id="anatomi"', 'id="tema"', 'id="proses"', 'id="warna"', 'id="tipografi"', 'id="panduan"',
+                'id="penerapan"', 'id="unduh"', 'anat__pin--7', 'Irisan 7 dan 0', 'Bridging Generation, Building Nation',
+                '63,9%', '#013880', '#045CAE', '#49AFF7', 'C100 M56 Y0 K50', 'Inter Black', 'Montserrat', 'Jangan',
+                'Hubungan kampus–alumni', '/photo/logo/proses-1-eksplorasi.webp', '/photo/logo/terapan-booth.webp',
+            ] as $needle
+        ) {
             $this->assertResponseContains($needle);
         }
-        $this->assertResponseNotContains('Makna:</b>', 'tanpa isian admin, tidak ada tafsir makna');
+        $this->assertResponseNotContains('Makna:</b>', 'tanpa isian (pengaturan kosong), tidak ada tafsir makna');
+        foreach (['/photo/logo/proses-1-eksplorasi.webp', '/photo/logo/terapan-booth.webp', '/photo/logo/terapan-idcard.webp'] as $img) {
+            $this->assertFileExists(WWW_ROOT . ltrim($img, '/'));
+        }
         $this->assertResponseNotContains('Ruang bebas:');
 
         $this->loginFully('admin');

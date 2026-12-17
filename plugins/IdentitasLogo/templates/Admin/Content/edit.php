@@ -11,7 +11,7 @@ use IdentitasLogo\LogoContent;
 $this->assign('title', 'Identitas Logo');
 ?>
 <header class="ph"><div><p class="ph__crumb">Media &amp; Konten</p><h1>Identitas Logo</h1>
-<p class="ph__sub">Teks di bawah tampil di halaman publik Identitas Logo hanya bila diisi. Isi setelah disetujui panitia; sistem tidak membuat tafsir sendiri.</p></div>
+<p class="ph__sub">Teks di bawah tampil di halaman publik Identitas Logo. Makna logo dan makna elemen 1–4 sudah diisi awal dengan teks resmi dari dokumen desainer "The Connecting Span"; ubah hanya bila ada revisi resmi dari panitia.</p></div>
 <div class="ph__actions"><a class="btn btn--ghost" href="/identitas-logo" rel="noopener"><?= $this->Icon->i('eye') ?>Lihat halaman</a></div></header>
 <?php if ($errors !== []) : ?>
 <div class="flash flash--error" role="alert"><ul><?php foreach ($errors as $e) :
@@ -25,7 +25,7 @@ $this->assign('title', 'Identitas Logo');
   <div class="fgrid"><div class="field full"><label for="logo_meaning">Makna logo</label><textarea id="logo_meaning" name="logo_meaning" rows="8" maxlength="4000"><?= h($values['logo.meaning']) ?></textarea><span class="hint">Maks. 4.000 karakter.</span></div></div>
 </section>
 <section class="fsec">
-  <div class="fsec__intro"><h2>Makna tiap elemen</h2><p>Tampil di bagian "Anatomi logo" pada nomor elemen yang sama. Kosongkan bila belum ada penjelasan resmi; pengunjung hanya melihat uraian bentuk.</p></div>
+  <div class="fsec__intro"><h2>Makna tiap elemen</h2><p>Tampil di bagian "Anatomi logo" pada nomor elemen yang sama. Kosongkan bila belum ada penjelasan resmi; pengunjung hanya melihat uraian bentuk. Elemen 5–7 (nama, tahun, tema) tidak memiliki makna terpisah di dokumen desainer.</p></div>
   <div class="fgrid">
 <?php $n = 0;
 foreach (LogoContent::ELEMENTS as $k => $label) :

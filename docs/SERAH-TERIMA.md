@@ -47,7 +47,7 @@ Calon Sponsor (status pipeline) → Etalase Sponsor (logo tayang di beranda/agen
 "Sembunyikan" = turun sementara; "Hapus" = permanen dengan mengetik ulang nama sponsor.
 
 ### Identitas Logo
-Admin › Identitas Logo: isi **makna resmi** logo & 6 elemennya setelah disetujui panitia (sampai diisi, halaman hanya menampilkan uraian bentuk).
+Admin › Identitas Logo: **makna resmi** logo dan makna elemen 1–4 (angka 7, angka 0, irisan, dua lengkungan) sudah diisi awal dari dokumen desainer "The Connecting Span" lewat migrasi `20261224000001` (hanya mengisi yang kosong; isian admin tidak ditimpa). Ubah hanya bila ada revisi resmi. Kredit pencipta logo tampil bila "Kredit pencipta logo" dinyalakan di Pengaturan dan nama diisi.
 
 ### Pengaturan (saklar fitur)
 Kredit pencipta logo · Aturan ruang bebas logo · **Pendaftaran Civil Bukber di situs** · **Efek kedalaman** (kaca/neumorfik/3D; matikan = tampilan sebelumnya) · Verifikasi sertifikat (biarkan mati).
@@ -142,7 +142,7 @@ login Google dengan kredensial asli, pengiriman email nyata (SMTP belum ada).
 | # | Hal | Siapa |
 |---|---|---|
 | 1 | Waktu & lokasi pasti tiap agenda (saat ini "Diumumkan panitia"); lokasi Sayembara Logo perlu dikonfirmasi | Panitia |
-| 2 | Makna resmi logo & 6 elemennya (Admin › Identitas Logo) | Panitia/desainer |
+| 2 | Selesai: makna resmi logo dari dokumen desainer. Sisa: konfirmasi kredit pencipta (nama & keterangan) sebelum dinyalakan | Panitia |
 | 3 | Gelar 6 anggota panitia yang belum lengkap | Sekretariat |
 | 4 | Telaah hukum teks Kebijakan Privasi (sudah mencakup undangan Bukber & login Google staf) | Panitia/hukum |
 | 5 | Unggah PDF proposal sponsorship (Admin › Proposal) | Super Admin |
