@@ -20,14 +20,16 @@ Sponsorship (+formulir), Susunan Panitia, Kebijakan Privasi, undangan pribadi `/
 
 **Panel admin** `/admin` (tombol kunci di header situs):
 
-| Peran | Akses | 2FA |
+| Peran | Akses | 2FA (bila saklar menyala) |
 |---|---|---|
 | Super Admin | semua, termasuk Akun Staf, Proposal, Audit Log, nilai rekening | wajib |
 | Admin | agenda, undangan Bukber & pemindai, panitia, konten, berita/galeri, identitas logo, sponsorship, pengaturan | wajib |
 | Medkom | Kalender Konten, Berita & Galeri (berita masuk "Siap ditinjau") | tidak |
 | Petugas Check-in | **hanya** layar Pindai QR (tanpa no. WA/email tamu) | tidak |
 
-Masuk: email + kata sandi, atau **Masuk dengan Google** (hanya email staf terdaftar; 2FA tetap diminta).
+Masuk: email + kata sandi, atau **Masuk dengan Google** (hanya email staf terdaftar).
+
+**Verifikasi dua langkah (autentikator) dimatikan secara bawaan** sejak 18 Des 2026 atas keputusan panitia. Super Admin dapat menyalakannya kembali di Admin › Pengaturan › "Verifikasi dua langkah (autentikator) saat masuk admin". Admin biasa tidak bisa mengubah saklar ini. Data autentikator yang sudah terdaftar tetap tersimpan, jadi staf yang pernah mendaftar tidak perlu mendaftar ulang. Rekomendasi: nyalakan lagi sebelum pindah ke domain akhir.
 
 ---
 

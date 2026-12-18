@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Middleware;
 
 use App\Model\Entity\User;
+use App\Service\Settings;
 use Cake\Http\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -13,6 +14,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * Peran yang wajib 2FA tidak boleh menyentuh halaman admin apa pun (selain halaman 2FA dan keluar)
  * sebelum sesi ditandai terverifikasi. Berjalan setelah Authentication, sebelum Authorization.
+ * Hanya berlaku bila saklar "feature.two_factor" menyala (bawaan: mati).
  */
 final class TwoFactorMiddleware implements MiddlewareInterface
 {
@@ -27,7 +29,10 @@ final class TwoFactorMiddleware implements MiddlewareInterface
             $user = $identity->getOriginalData();
             /** @var \Cake\Http\Session $session */
             $session = $request->getAttribute('session');
-            if ($user instanceof User && $user->requiresTwoFactor() && $session->read(self::SESSION_KEY) !== $user->id) {
+            if (
+                $user instanceof User && $user->requiresTwoFactor()
+                && $session->read(self::SESSION_KEY) !== $user->id && Settings::twoFactorOn()
+            ) {
                 return (new Response())->withStatus(302)->withHeader('Location', '/admin/2fa');
             }
         }

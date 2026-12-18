@@ -28,7 +28,7 @@ Membangun ulang situs resmi peringatan 70 tahun Teknik Sipil ITS untuk panitia: 
 - **Tidak ada fitur sayembara.** Sayembara Logo dan Soft Launching hanya tampil sebagai agenda riwayat berstatus "Selesai".
 
 ### Keamanan & data
-- Standar: OWASP/ASVS L2, Argon2id, 2FA TOTP untuk Super Admin/Admin, RBAC *deny-by-default*, CSRF, `_accessible` ketat, CSP tanpa inline style/script, audit log tak bisa diubah, dan migrasi idempoten yang **tidak pernah menghapus data**.
+- Standar: OWASP/ASVS L2, Argon2id, 2FA TOTP untuk Super Admin/Admin (kini di balik saklar `feature.two_factor`, bawaan mati sejak 18 Des 2026 atas keputusan pengguna), RBAC *deny-by-default*, CSRF, `_accessible` ketat, CSP tanpa inline style/script, audit log tak bisa diubah, dan migrasi idempoten yang **tidak pernah menghapus data**.
 - **Jangan pernah meng-commit rahasia** (`.env`, `app_local.php`, API key), data pribadi (KTP, rekening, daftar peserta), atau dump DB.
 - Pengguna **tidak boleh mengirim isi `.env` atau secret Google ke chat**.
 - Data sayembara (KTP, rekening, catatan juri) **tidak dimigrasikan**.

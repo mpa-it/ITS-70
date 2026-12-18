@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace App\Test\TestCase\Controller;
 
 use App\Service\AuditLogger;
+use App\Service\Settings;
 use App\Test\TestCase\AppTestCase;
 use OTPHP\TOTP as Otp;
 
@@ -64,8 +65,46 @@ class AuthFlowTest extends AppTestCase
         }
     }
 
+    public function testTwoFactorIsOffByDefaultAndAdminGoesStraightIn(): void
+    {
+        $this->assertFalse(Settings::twoFactorOn(), 'bawaan: verifikasi autentikator mati');
+        $u = $this->makeUser('super_admin');
+        $this->loginAs($u);
+        $this->assertRedirect('/admin');
+        $this->get('/admin/pengguna');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('<th>2FA</th>');
+        $this->get('/admin/2fa');
+        $this->assertRedirect('/admin', 'halaman 2FA tidak dipakai saat saklar mati');
+        $this->get('/admin/akun');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('Verifikasi dua langkah');
+    }
+
+    public function testOnlySuperAdminMayToggleTwoFactor(): void
+    {
+        $this->loginFully('admin');
+        $this->get('/admin/pengaturan');
+        $this->assertResponseOk();
+        $this->assertResponseNotContains('value="feature.two_factor"', 'Admin tidak mendapat tombol saklar 2FA');
+        $this->post('/admin/pengaturan/fitur', ['flag' => 'feature.two_factor', 'value' => '1']);
+        $this->assertResponseCode(403);
+        $this->assertFalse(Settings::twoFactorOn());
+
+        $this->post('/admin/keluar');
+        $this->loginFully('super_admin');
+        $this->get('/admin/pengaturan');
+        $this->assertResponseContains('value="feature.two_factor"');
+        $this->post('/admin/pengaturan/fitur', ['flag' => 'feature.two_factor', 'value' => '1']);
+        $this->assertRedirect('/admin/pengaturan');
+        $this->assertTrue(Settings::twoFactorOn());
+        $this->get('/admin/pengaturan');
+        $this->assertRedirect('/admin/2fa', 'sesi yang belum terverifikasi langsung diminta kode setelah saklar dinyalakan');
+    }
+
     public function testAdminMustPassTwoFactorBeforeAnything(): void
     {
+        $this->enableTwoFactor();
         $u = $this->makeUser('admin');
         $this->loginAs($u);
         $this->get('/admin');
@@ -79,6 +118,7 @@ class AuthFlowTest extends AppTestCase
 
     public function testTwoFactorEnrollmentThenAccessAndNoReplay(): void
     {
+        $this->enableTwoFactor();
         $u = $this->makeUser('super_admin');
         $this->loginAs($u);
         $this->get('/admin/2fa');

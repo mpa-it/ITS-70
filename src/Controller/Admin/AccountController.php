@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 use App\Service\AuditLogger;
 use App\Service\BackupCodes;
 use App\Service\SecretBox;
+use App\Service\Settings;
 use App\Service\Totp;
 use Cake\Http\Response;
 
@@ -15,7 +16,10 @@ class AccountController extends AppController
     public function index(): void
     {
         $user = $this->users()->getLive($this->currentUser()->id);
-        $this->set(['user' => $user, 'remaining' => (new BackupCodes())->remaining($user->id)]);
+        $this->set([
+            'user' => $user, 'remaining' => (new BackupCodes())->remaining($user->id),
+            'twoFactorOn' => Settings::twoFactorOn(),
+        ]);
     }
 
     /** Tampilkan kode yang baru dibuat (sekali; dihapus dari sesi setelah dibaca). */

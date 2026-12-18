@@ -105,7 +105,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
         <li><a href="/admin/konten/ekspor"><?= $this->Icon->i('download') ?>Ekspor konten</a></li>
 <?php endif; ?>
         <li><a href="/" rel="noopener"><?= $this->Icon->i('external') ?>Lihat situs</a></li>
-        <li><a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya &amp; 2FA</a></li>
+        <li><a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya</a></li>
       </ul>
     </div>
 

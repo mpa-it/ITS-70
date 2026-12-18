@@ -73,6 +73,7 @@ class GoogleLoginTest extends AppTestCase
 
     public function testValidLoginBindsAccountAndStillRequiresTwoFactor(): void
     {
+        $this->enableTwoFactor();
         $u = $this->makeUser('admin', 'Admin@Example.Test');
         $this->get('/admin/masuk');
         $this->assertResponseContains('Masuk dengan Google');

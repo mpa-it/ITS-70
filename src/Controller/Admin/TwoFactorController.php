@@ -9,6 +9,7 @@ use App\Service\BackupCodes;
 use App\Service\Clock;
 use App\Service\LoginThrottle;
 use App\Service\SecretBox;
+use App\Service\Settings;
 use App\Service\Totp;
 use Cake\Http\Response;
 
@@ -27,7 +28,7 @@ class TwoFactorController extends AppController
         $throttle = new LoginThrottle(5, 20, 900);
         $key = '2fa:' . $user->id;
 
-        if (!$user->requiresTwoFactor() || $session->read(TwoFactorMiddleware::SESSION_KEY) === $user->id) {
+        if (!Settings::twoFactorOn() || !$user->requiresTwoFactor() || $session->read(TwoFactorMiddleware::SESSION_KEY) === $user->id) {
             return $this->redirect('/admin');
         }
         $enroll = !$user->hasTwoFactor();

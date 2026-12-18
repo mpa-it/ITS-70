@@ -44,14 +44,14 @@ php bin/cake.php sponsor_seed
 php bin/cake.php panitia_seed
 php bin/cake.php create_super_admin EMAIL_ANDA "Nama Lengkap"
 ```
-Perintah pertama sampai keempat aman diulang (tidak menghapus data). Perintah terakhir meminta kata sandi (min. 12 karakter) lewat prompt; 2FA wajib diaktifkan saat login pertama. Bila `php` di SSH versinya lama, pakai `php8.2`/`php8.3` atau jalur `/opt/alt/php82/usr/bin/php`.
+Perintah pertama sampai keempat aman diulang (tidak menghapus data). Perintah terakhir meminta kata sandi (min. 12 karakter) lewat prompt. 2FA diminta saat login pertama hanya bila saklar "Verifikasi dua langkah" di Pengaturan menyala (bawaan: mati). Bila `php` di SSH versinya lama, pakai `php8.2`/`php8.3` atau jalur `/opt/alt/php82/usr/bin/php`.
 Tanpa SSH: migrasi/seeder bisa dijalankan lewat **Cron Job** satu kali, tetapi pembuatan Super Admin butuh prompt; hubungi saya untuk jalur alternatif.
 
 ## 7. Izin tulis
 Folder `its70/logs`, `its70/tmp` (dan isinya) dan `its70/storage` harus bisa ditulis (izin 755/775 pada Hostinger umumnya sudah cukup).
 
 ## 8. Uji asap
-Buka dan cek: `https://stagits.multipowerabadi.co.id/health` (200), `/`, `/agenda/civilrun`, `/sponsorship`, `/panitia`, `/identitas-logo`, `/privasi` (semua tampil), `/logo` (pindah ke `/identitas-logo`), `/admin` (diarahkan ke login), `/.env` dan `/config/app.php` (harus **tidak** terbuka). Lalu login admin, aktifkan 2FA, kirim satu formulir sponsor uji dan hapus datanya. Di staging, `view-source` harus memuat `<meta name="robots" content="noindex, nofollow">` dan `/robots.txt` berisi `Disallow: /`.
+Buka dan cek: `https://stagits.multipowerabadi.co.id/health` (200), `/`, `/agenda/civilrun`, `/sponsorship`, `/panitia`, `/identitas-logo`, `/privasi` (semua tampil), `/logo` (pindah ke `/identitas-logo`), `/admin` (diarahkan ke login), `/.env` dan `/config/app.php` (harus **tidak** terbuka). Lalu login admin (aktifkan 2FA bila saklarnya dinyalakan), kirim satu formulir sponsor uji dan hapus datanya. Di staging, `view-source` harus memuat `<meta name="robots" content="noindex, nofollow">` dan `/robots.txt` berisi `Disallow: /`.
 Opsional dari komputer Anda: `BASE=https://stagits.multipowerabadi.co.id node e2e/run.js` (butuh Node + Playwright).
 
 ## 9. Cron (setelah SMTP siap)
