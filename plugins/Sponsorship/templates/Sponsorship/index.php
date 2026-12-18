@@ -36,11 +36,7 @@ $err = static function (string $k) use ($errors): string {
       <p class="sphead__lead">Bergabunglah sebagai sponsor rangkaian <strong><?= h(Site::NAME) ?></strong> bertema <em><?= h(Site::TAGLINE) ?></em>. Satu sponsorship, banyak momen bersama keluarga besar Teknik Sipil ITS.</p>
       <p class="btn-row"><a class="btn btn--light" href="#minat">Ajukan minat sponsorship</a><a class="btn btn--ghost" href="#paket">Lihat paket &amp; benefit</a></p>
     </div>
-    <dl class="spfacts">
-      <div><dt>Agenda</dt><dd><b class="num-accent"><?= count($agendas) ?></b><span>yang akan datang, hingga November 2027</span></dd></div>
-      <div><dt>Paket</dt><dd><b class="num-accent"><?= count($packages) ?></b><span>Mulai Rp 5 jt · nilai dapat dinegosiasikan</span></dd></div>
-      <div><dt>Sejak</dt><dd><b class="num-accent">1957</b><span>Alumni lintas generasi Teknik Sipil ITS</span></dd></div>
-    </dl>
+    <div class="spmark" data-reveal><img src="/logo/logo-white.svg" alt="Logo 70 Tahun Teknik Sipil ITS, 1957 - 2027, Sambung Rasa Sambang Kampus" width="420" height="395" loading="eager"></div>
   </div>
 </section>
 
