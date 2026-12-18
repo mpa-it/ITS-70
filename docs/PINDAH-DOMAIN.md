@@ -10,7 +10,8 @@ situs yang sedang tayang, jadi lakukan berurutan dan jangan melompati tahap uji.
 | `tekniksipilits70th.com` (apex) | A ke Vercel, dialihkan 308 ke `www` |
 | `www.tekniksipilits70th.com` | A ke Vercel (situs lama, ber-`noindex`) |
 | MX | `10 receive-apne1.forge.rmta.net` → **ada email masuk di domain ini; JANGAN diubah/dihapus** |
-| TTL record A | 1800 detik (30 menit); apex dan `www` masing-masing 2 record A milik Vercel |
+| Record DNS (dari dashboard Vercel, 18 Des 2026) | **apex = ALIAS** `741dfb9d98cc3416.vercel-dns-017.com`; **`*` (wildcard) = ALIAS** `cname.vercel-dns-016.com` (keduanya terkunci "Vercel automatically managed"); `MX` 10 `receive-apne1.forge.rmta.net`; `_dmarc` TXT; `send` & `rsend` CNAME; `resend._domainkey` TXT (DKIM); 3 `CAA` (`pki.goog`, `sectigo.com`, `letsencrypt.org`). TTL semua 60 detik (resolver bisa menyimpan jawaban hingga ±30 menit) |
+| Cara termudah | `www` tercakup wildcard `*`; **record eksplisit `www` mengalahkan wildcard**, jadi cukup menambah satu record **A `www` → IP hosting**. Apex dibiarkan di Vercel (sudah mengalihkan 308 ke `www`) |
 | HSTS situs lama | `max-age=63072000; includeSubDomains` (2 tahun): peramban yang pernah membuka domain ini **menolak sertifikat yang belum valid tanpa tombol "lanjutkan"** |
 | Situs baru | `stagits.multipowerabadi.co.id` (Hostinger, PHP 8.2). IP hosting menurut hPanel: **145.79.28.6** (terverifikasi menjawab aplikasi ini) |
 
@@ -24,7 +25,7 @@ Yang mengubah DNS = pemilik akun Vercel DNS domain itu (akun yang tersambung ke 
 
 ## Tahap 0: Persiapan (H-3 s.d. H-2, tanpa risiko ke situs yang tayang)
 1. **Catat semua record DNS** di Vercel DNS (tangkapan layar/ekspor): A, AAAA, CNAME, MX, TXT. Ini bahan rollback.
-2. **Turunkan TTL** record A `www` dan apex ke 60–300 detik; tunggu ≥ 1 jam (TTL lama 1800 detik) sebelum cutover.
+2. TTL record sudah 60 detik (tidak perlu diturunkan). Beri jeda ±30 menit setelah perubahan DNS karena resolver dapat menyimpan jawaban lama.
 3. **Hostinger**: Domain → tambahkan `tekniksipilits70th.com` ke paket hosting yang sama; *document root* diarahkan ke folder publik situs
    (`public_html/stagits`, yaitu folder yang sama dengan staging). Catat **alamat IP hosting** (hPanel → Websites → Dashboard → IP address).
 4. **Google Cloud Console** → OAuth client → tambah *Authorized redirect URI*:
@@ -50,7 +51,9 @@ Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus 
    - **hapus** baris `APP_STAGING=...`
    - tambah `APP_ALIAS_HOSTS=stagits.multipowerabadi.co.id`
 2. Hapus cache: `rm -rf ~/its70/stagits-its70/tmp/cache/views/* ~/its70/stagits-its70/tmp/cache/persistent/*`
-3. Di **Vercel DNS**: untuk `www` dan apex, **hapus kedua record A milik Vercel** lalu **tambah satu record A** ke `<IP-HOSTING>` (TTL 60–300). **Jangan menyentuh MX dan TXT.**
+3. Di **Vercel DNS** (Domains → tekniksipilits70th.com → DNS Records → Add record): Name `www`, Type `A`, Value `<IP-HOSTING>`, TTL `60`.
+   **Jangan menyentuh record lain** (ALIAS terkunci, MX, TXT, CNAME, CAA). Apex tetap dilayani Vercel yang mengalihkannya ke `www`;
+   **jangan menghapus domain dari proyek Vercel lama** selama apex masih dibutuhkan (menghapusnya mematikan alihan apex).
 4. Di Hostinger pasang/terbitkan **SSL** untuk `tekniksipilits70th.com` dan `www` (hPanel → Security → SSL; baru bisa setelah DNS terdeteksi, biasanya 5–30 menit).
    **Selama sertifikat belum terbit, pengunjung yang pernah membuka situs lama melihat galat sertifikat tanpa tombol lanjut (HSTS).** Karena itu lakukan cutover di jam sepi dan pantau sampai SSL aktif. Rollback (bagian bawah) tetap tersedia.
 5. Uji dari jaringan seluler (bukan jaringan yang sama dengan komputer Anda): `/health`, `/`, `/agenda/civilrun`, `/sponsorship`, `/identitas-logo`,
@@ -64,7 +67,7 @@ Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus 
 - Hapus redirect URI staging di Google Cloud Console bila tidak dipakai lagi.
 
 ## Rollback (bila ada masalah serius)
-1. Kembalikan record DNS `www`/apex ke nilai yang dicatat di Tahap 0 (situs lama kembali tayang dalam hitungan menit karena TTL rendah).
+1. **Hapus record A `www`** yang ditambahkan; wildcard ALIAS Vercel otomatis melayani `www` lagi (situs lama kembali dalam hitungan menit).
 2. Di `config/.env` boleh dibiarkan; atau kembalikan `APP_FULL_BASE_URL` ke alamat staging dan tambahkan lagi `APP_STAGING=true`.
 3. Database tidak perlu dipulihkan kecuali ada perubahan data yang salah; gunakan cadangan Tahap 0 poin 5.
 
@@ -72,3 +75,11 @@ Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus 
 Basis data staging berisi data percobaan: undangan/pindaian Bukber uji, calon sponsor uji, akun uji, entri audit log. Sebelum domain akhir dibuka,
 tentukan mana yang dihapus (usul: semua undangan & pindaian uji, calon sponsor uji, berita/galeri contoh; **pertahankan** akun Super Admin asli,
 agenda, panitia, pengaturan). Audit log tidak dihapus (jejak tak boleh diubah).
+
+## Kontingensi
+- **SSL Hostinger gagal/tertunda:** Hostinger biasanya meminta sertifikat untuk domain *dan* `www`; bila apex belum menunjuk ke Hostinger, penerbitan bisa
+  gagal. Kirim tangkapan layar galatnya. Opsi lanjutan: pindahkan apex juga (hapus domain dari proyek Vercel lama, lalu record A apex ke IP hosting).
+  CAA yang ada mengizinkan `letsencrypt.org`, `sectigo.com`, `pki.goog`; bila Hostinger memakai CA lain, tambah record CAA yang sesuai.
+- **Vercel menolak menambah record `www`:** kirim tangkapan layar; alternatifnya memindahkan apex+www sekaligus (lihat di atas).
+- **Email:** MX/DMARC/DKIM/`send`/`rsend` di domain ini menandakan domain sudah disiapkan untuk layanan email (Resend). Biarkan utuh. Bila ingin
+  mengirim email situs dari `@tekniksipilits70th.com`, itu keputusan terpisah (SMTP Resend + ubah `EMAIL_FROM`).
