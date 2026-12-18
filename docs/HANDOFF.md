@@ -1,7 +1,8 @@
 # HANDOFF: Website "Goes to 70th Teknik Sipil ITS" (1957–2027)
 
-> Ringkasan untuk melanjutkan di chat baru. Status per **18 Des 2026**.
-> Seluruh kode ada di GitHub `mpa-it/ITS-70`. Dokumen lengkap ada di `docs/SERAH-TERIMA.md` (baca file itu dulu bila butuh detail).
+> Ringkasan untuk melanjutkan di chat baru. Status per **18 Des 2026 (sore WIB)**.
+> Seluruh kode ada di GitHub `mpa-it/ITS-70`; `main` = produksi (commit `211b4ae`, PR #21, CI hijau).
+> Dokumen lengkap: `docs/SERAH-TERIMA.md` (operasional), `docs/PINDAH-DOMAIN.md` (runbook & hasil cutover), `docs/PANDUAN-HOSTINGER-STAGING.md` (Hostinger, naik ke PHP 8.3).
 
 ---
 
@@ -10,8 +11,8 @@
 Membangun ulang situs resmi peringatan 70 tahun Teknik Sipil ITS untuk panitia: profesional, aman, cepat, dan mudah dikelola.
 
 - **Stack:** CakePHP 5.4 + MySQL/MariaDB di **Hostinger shared hosting**. Hanya `webroot/` yang publik. Tidak memakai Node/Prisma/Supabase di produksi.
-- **Produksi (sejak 18 Des 2026):** `https://www.tekniksipilits70th.com`. `https://stagits.multipowerabadi.co.id` hanya mengalihkan ke produksi.
-- **Domain akhir (nanti):** `https://www.tekniksipilits70th.com`. Runbook pindah domain ada di `docs/SERAH-TERIMA.md` bagian 5.
+- **PRODUKSI (live sejak 18 Des 2026): `https://www.tekniksipilits70th.com`** (SSL aktif, PHP 8.3.38, HSTS aktif).
+- `https://stagits.multipowerabadi.co.id` kini **hanya mengalihkan (302)** ke produksi; apex `tekniksipilits70th.com` dialihkan 301 ke `www`.
 
 ---
 
@@ -20,33 +21,37 @@ Membangun ulang situs resmi peringatan 70 tahun Teknik Sipil ITS untuk panitia: 
 ### Bahasa & gaya
 - Semua teks situs dan semua jawaban dalam **Bahasa Indonesia** yang jelas, profesional, dan tidak bertele-tele.
 - Jawab seperti penasihat strategis CEO: data → akar masalah → risiko → rekomendasi → langkah konkret.
-- **Jujur soal hasil uji:** jangan pernah klaim lulus bila gagal, dan jangan klaim "tanpa bug".
-- **Jangan menebak data faktual** (gelar, tanggal, jam, nomor rekening, angka). Tandai TODO atau tanyakan.
+- **Jujur soal hasil uji:** jangan pernah klaim lulus bila gagal, dan jangan klaim "tanpa bug". Bila sebuah tes ternyata tidak valid (mis. dijalankan dari lingkungan yang salah), katakan itu.
+- **Jangan menebak data faktual** (gelar, tanggal, jam, nomor rekening, IP, angka). Tandai TODO atau tanyakan.
 
 ### Identitas visual
 - Teks logo harus identik di mana pun: **"TEKNIK SIPIL ITS"**, **"1957 - 2027"**, **"SAMBUNG RASA SAMBANG KAMPUS"**.
 - **Tidak ada fitur sayembara.** Sayembara Logo dan Soft Launching hanya tampil sebagai agenda riwayat berstatus "Selesai".
 
 ### Keamanan & data
-- Standar: OWASP/ASVS L2, Argon2id, 2FA TOTP untuk Super Admin/Admin (kini di balik saklar `feature.two_factor`, bawaan mati sejak 18 Des 2026 atas keputusan pengguna), RBAC *deny-by-default*, CSRF, `_accessible` ketat, CSP tanpa inline style/script, audit log tak bisa diubah, dan migrasi idempoten yang **tidak pernah menghapus data**.
+- Standar: OWASP/ASVS L2, Argon2id, RBAC *deny-by-default*, CSRF, `_accessible` ketat, CSP tanpa inline style/script, audit log tak bisa diubah, migrasi idempoten yang **tidak pernah menghapus data**.
+- **2FA TOTP** untuk Super Admin/Admin kini di balik saklar `feature.two_factor`, **bawaan MATI** (keputusan pengguna 18 Des 2026). Saran Claude: nyalakan sebelum situs dipromosikan.
 - **Jangan pernah meng-commit rahasia** (`.env`, `app_local.php`, API key), data pribadi (KTP, rekening, daftar peserta), atau dump DB.
 - Pengguna **tidak boleh mengirim isi `.env` atau secret Google ke chat**.
 - Data sayembara (KTP, rekening, catatan juri) **tidak dimigrasikan**.
 - Jangan menjalankan seeder di produksi, jangan memanggil endpoint cron produksi, dan jangan mengirim email massal otomatis.
+- **Claude tidak punya akses ke DNS Vercel maupun hPanel Hostinger dan tidak mengubahnya.** Perubahan di sana dikerjakan pengguna langkah demi langkah; Claude memverifikasi dari luar (DNS, HTTPS, header).
 
 ### Git & alur kerja
-- Kerja di cabang **`claude/stoic-allen-fowytd`**. **Jangan membuat PR dan jangan mengubah `main`** kecuali diminta. Pengguna sendiri yang merge lewat Create pull request → Merge.
+- Kerja di cabang **`claude/stoic-allen-fowytd`**. **Jangan membuat PR dan jangan mengubah `main`** kecuali diminta; pengguna sendiri yang merge lewat Create pull request → Merge. Setelah merge, sebelum kerja baru: `git fetch && git merge --ff-only origin/main` di cabang kerja.
 - Setelah push, buktikan remote = lokal (`git rev-parse HEAD FETCH_HEAD`). Bila push ditolak: fetch lalu merge, **jangan force-push**.
-- Commit diakhiri trailer `Co-Authored-By` dan `Claude-Session` (lihat contoh di `git log`).
+- Commit diakhiri trailer `Co-Authored-By` dan `Claude-Session` (lihat `git log`).
 - Berhenti dan minta persetujuan di setiap gerbang atau perubahan besar.
-- CI wajib hijau sebelum menyarankan merge: PHPCS **tanpa `-n`**, PHPStan **2.4.0** level 8, PHPUnit dengan cakupan baris **≥ 80%**, migrasi dua kali, E2E, gitleaks.
+- CI wajib hijau sebelum menyarankan merge: PHPCS **tanpa `-n`**, PHPStan **2.4.0** level 8, PHPUnit dengan cakupan baris **≥ 80%** (saat ini ±83%), migrasi dua kali, E2E, gitleaks.
+- Sesi lain dari akun yang sama bisa mendorong commit ke cabang yang sama (mis. commit 2FA `f148ed4`): selalu `git pull --ff-only` dan baca `git log` sebelum bekerja.
 
 ### Deploy ke Hostinger (WAJIB lewat SSH, JANGAN "replace folder" di File Manager)
 
 Penggantian folder lewat File Manager pernah menyebabkan error 500 karena `src/` dan `config/.env` ikut terhapus.
 
-- Aplikasi: `~/its70/stagits-its70/` (rahasia di `config/.env`)
-- Folder publik AKTIF: `~/domains/tekniksipilits70th.com/public_html/` (folder `stagits` lama = arsip, jangan diisi pembaruan)
+- **Aplikasi (privat, satu untuk semua):** `~/its70/stagits-its70/` (kode, `config/.env`, `logs/`, `tmp/`, database sama).
+- **Folder publik AKTIF:** `~/domains/tekniksipilits70th.com/public_html/` (salinan isi `webroot/` + `app-root.txt` yang menunjuk ke folder aplikasi).
+- Folder lama `~/domains/multipowerabadi.co.id/public_html/stagits/` = **arsip**, jangan diisi pembaruan.
 
 ```bash
 cd ~/its70/stagits-its70 && unzip -o -q NAMA-app.zip && rm NAMA-app.zip
@@ -60,39 +65,40 @@ cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q NAMA-web.zip && r
 cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*
 ```
 
+Setelah memasang paket, verifikasi dari luar (CSS `?v=<md5 10 huruf>` harus cocok dengan berkas di repo, isi halaman, `/health`).
+
+### Jebakan yang pernah terjadi (jangan diulang)
+- **Chat mengubah teks berawalan `www.` menjadi tautan markdown** saat pengguna menyalin perintah SSH (`[www…](https://…)`), sehingga perintah salah. Pecah nama domain lewat variabel: `D=tekniksipilits70th; h=www.$D.com`.
+- **Ketik ulang IP dengan teliti:** pernah salah `149.79.28.6` (benar `145.79.28.6`). Verifikasi DNS dari luar setelah setiap perubahan.
+- **Ekstensi PHP diatur per website** di Hostinger: website baru awalnya **tanpa `sodium`** (wajib untuk 2FA/SecretBox); sudah dicentang. Selalu cek **Info Sistem** setelah mengubah PHP/ekstensi.
+- **Lingkungan sandbox Claude:** proxy mengabaikan `curl --resolve`, dan Vercel memberi 403 "Security Checkpoint" (anti-bot) ke klien non-browser. Uji yang butuh IP tertentu harus dijalankan pengguna di SSH.
+
 ---
 
 ## 3. Yang sudah selesai (ringkas)
 
-- **Gerbang 1–7 dan Fase A–F** selesai: fondasi, desain, fitur publik dan admin, keamanan, deploy staging, dan gerbang mutu akhir. Fase F mencapai Lighthouse mobile A11y/BP/SEO 100 dan Performance 90–96.
-- **Halaman publik:** Beranda (video kampus di balik selubung putih), Agenda (status selesai/berlangsung/berikutnya, banner, progress), Berita, Galeri, Identitas Logo, Sponsorship, Panitia, Privasi.
-- **Admin:**
-  - Agenda, Konten, Berita/Galeri, Panitia, Sponsorship (calon sponsor, etalase, proposal, outbox), Pengaturan (saklar fitur), Akun staf, Audit log.
-  - **Info Sistem** (`/admin/sistem`, khusus Super Admin): versi PHP web, ekstensi, migrasi.
-- **Login Google** untuk staf (OIDC + PKCE). Kredensial masih kosong di `.env`.
-- **Civil Bukber:**
-  - Undangan QR individu/kelompok dengan kuota.
-  - Pemindai kamera untuk banyak petugas, check-in atomik dan idempoten.
-  - Peran **petugas** yang tidak melihat data kontak.
-  - RSVP publik dimatikan secara bawaan.
+- **Gerbang 1–7 dan Fase A–F:** fondasi, desain, fitur publik dan admin, keamanan, deploy, gerbang mutu akhir (Lighthouse mobile A11y/BP/SEO 100, Performance 90–96).
+- **Halaman publik:** Beranda (video kampus di balik selubung putih), Agenda (status selesai/berlangsung/berikutnya, banner, progress), Berita & Galeri (**muncul otomatis; 404 bila belum ada isi terbit**), Identitas Logo, Sponsorship, Panitia, Privasi.
+- **Admin:** Agenda, Konten, Berita/Galeri, Panitia, Sponsorship (calon sponsor, etalase, proposal, outbox), Pengaturan (saklar fitur), Akun staf, Audit log, **Info Sistem** (`/admin/sistem`, Super Admin: versi PHP web, ekstensi, migrasi).
+- **Login Google** untuk staf (OIDC + PKCE); kredensial terpasang di `.env`; redirect URI staging dan produksi terdaftar; app Google masih berstatus **Testing** (hanya akun di *Test users* yang bisa masuk).
+- **Civil Bukber:** undangan QR individu/kelompok dengan kuota, pemindai kamera untuk banyak petugas (check-in atomik & idempoten), peran petugas tanpa akses data kontak, RSVP publik mati secara bawaan.
 - **Efek kedalaman** (glass/neumorphic/3D) di balik saklar `feature.depth`, dengan zip cadangan tampilan.
-- **CI dirapikan:** cakupan 83%, PHPStan dinaikkan ke 2.4.0 (versi 2.1.17 keliru membaca CakePHP 5.4), Dependabot mengabaikan `laminas-diactoros` 3.10+.
-- **Hero beranda:** selubung putih ditipiskan di bagian tepi. Kontras teks diukur pada 16 frame video asli, semua ≥ 4,5:1. Di tablet (≤1020px) tetap memakai selubung lama.
-- **Identitas Logo** memakai konten resmi desainer "The Connecting Span":
-  - Filosofi dan makna elemen diisi lewat migrasi `20261224000001`, yang hanya mengisi kolom kosong.
-  - 7 elemen, termasuk "Irisan 7 dan 0".
-  - Tabel keterkaitan tema, sketsa proses perancangan, dan mockup penerapan.
-  - Palet resmi: Biru ITS `#013880`, Sekunder `#045CAE`, Highlight `#49AFF7`, lengkap dengan CMYK. Porsi pada logo 63,9 / 29,4 / 6,7%.
-  - Huruf logo: **Inter** (Black dan Medium Italic). Situs memakai Montserrat, Inter, dan Cinzel.
-- **Peta lokasi:**
-  - Peta Google asli tersemat dengan kueri **"Departemen Teknik Sipil FTSPK ITS"**. Kueri alamat panjang ternyata tidak menemukan satu titik pasti.
-  - CSP `frame-src` hanya `www.google.com` dan `maps.google.com`.
-  - Kebijakan privasi sudah diperbarui. Keputusan ini mengubah Gerbang 2/7 atas permintaan panitia.
+- **CI:** cakupan ±83%, PHPStan 2.4.0, Dependabot mengabaikan `laminas-diactoros` 3.10+.
+- **Hero beranda:** selubung putih ditipiskan di tepi; kontras teks diukur pada 16 frame video asli (semua ≥ 4,5:1); tablet (≤1020px) memakai selubung lama.
+- **Identitas Logo** memakai konten resmi desainer "The Connecting Span" (filosofi & makna elemen diisi lewat migrasi `20261224000001` yang hanya mengisi kolom kosong; 7 elemen; tabel keterkaitan tema; sketsa proses; mockup penerapan; palet resmi Biru ITS `#013880`, Sekunder `#045CAE`, Highlight `#49AFF7`; huruf logo Inter).
+- **Peta lokasi:** peta Google tersemat dengan kueri "Departemen Teknik Sipil FTSPK ITS"; CSP `frame-src` hanya `www.google.com` dan `maps.google.com`; privasi diperbarui.
+- **PINDAH DOMAIN SELESAI (18 Des 2026, ±16.00 WIB):**
+  - `HostHeaderMiddleware`: apex → `www` (301), host di `APP_ALIAS_HOSTS` (mis. staging lama) → domain kanonik (302), host asing 400. Tujuan selalu `APP_FULL_BASE_URL` (bukan open redirect). Teruji.
+  - `.env` produksi: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com`, `APP_ALIAS_HOSTS=stagits.multipowerabadi.co.id`, **tanpa** `APP_STAGING` (situs boleh diindeks). Cadangan: `config/.env.sebelum-cutover`.
+  - Hostinger: `tekniksipilits70th.com` = **website addon terpisah** (parked domain ditolak karena `stagits` adalah vhost subdomain; docroot tidak bisa dibagi dua website). Folder publik disalin dari `stagits`; aplikasi, `.env`, dan database tetap satu.
+  - PHP: website baru **8.3.38**, ekstensi wajib aktif termasuk `sodium`. Website `stagits` lama tetap 8.2 (tidak lagi dipakai).
+  - DNS di **Vercel DNS** (nameserver tetap di Vercel): record **A apex** dan **A www** → `145.79.28.6` (TTL 60). Record email (MX, `send`, `rsend`, `resend._domainkey`, `_dmarc`) dan CAA **tidak diubah**. Apex dilepas dari proyek Vercel `sambang70`.
+  - Hasil uji pasca-cutover: semua halaman publik 200, aset ber-cache panjang, robots tanpa `Disallow: /`, sitemap/canonical memakai domain baru, `/logo`→`/identitas-logo`, login admin dan Google berhasil (dikonfirmasi pengguna).
 
 ### Status repo & server terakhir
-- `main` sudah memuat semuanya sampai commit `acb7352` (lewat PR #19). CI hijau.
-- Staging sudah terpasang dan terverifikasi sampai `acb7352`: peta, privasi, Identitas Logo, dan migrasi teks logo.
-- Server: PHP web **8.2.36** (LiteSpeed), MariaDB 12.3.4, 9/9 ekstensi aktif, 16 migrasi mutakhir.
+- `main` = `211b4ae` (PR #21) memuat semua pekerjaan di atas; CI hijau. Cabang kerja identik dengan `main`.
+- Server: LiteSpeed, MariaDB 12.3.4, 16 migrasi mutakhir; PHP web produksi 8.3.38.
+- Vercel: proyek **`sambang70`** (situs Next.js lama) **jangan dihapus**: masih melayani alihan `teknikcivilits70th.com`/`www.teknikcivilits70th.com` → `www.tekniksipilits70th.com` (baris `www` di proyek dibiarkan, status "Invalid Configuration" wajar) dan dibutuhkan untuk rollback.
 
 ---
 
@@ -103,41 +109,44 @@ cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations m
 | Login Google | Hanya untuk staf admin (bukan pengunjung) |
 | QR Bukber | Individu dan kelompok, dikirim lewat WhatsApp dan email, data dari impor XLSX/CSV maupun input manual |
 | Ambang cakupan CI | Tetap 80%; tidak diturunkan, ditambah tes |
-| `laminas-diactoros` | Tetap `<3.10` karena versi 3.10 butuh PHP 8.3, sedangkan server masih 8.2 |
 | Peta | Peta Google asli langsung tampil (bukan klik-untuk-memuat) |
 | Teks resmi logo | Disimpan di tabel `settings` sehingga admin bisa merevisi; migrasi tidak menimpa isian admin |
+| 2FA admin | Dimatikan secara bawaan atas keputusan pengguna (saklar `feature.two_factor`); disarankan dinyalakan lagi |
+| Arsitektur domain | Website addon terpisah + salin `webroot`; aplikasi/`.env`/DB satu. DNS tetap di Vercel (jangan pindah nameserver ke Hostinger: record email akan hilang) |
+| Domain produksi | `www` kanonik; apex dialihkan ke `www` oleh aplikasi |
+| Cutover | Dikerjakan sore hari (lalu lintas situs kecil); jam sepi tidak kritis, yang penting ada waktu 1,5 jam tanpa terburu-buru |
 
 ---
 
-## 5. Pekerjaan terbuka / langkah berikutnya
+## 5. Rollback cutover (bila perlu, masih berlaku)
 
-1. **Kredit desainer logo:** menunggu persetujuan untuk menampilkan "Karya Ari Anggia Ritonga" beserta keterangannya (misalnya angkatan). Cara menampilkan: isi nama di Admin › Identitas Logo, lalu nyalakan "Kredit pencipta logo" di Pengaturan.
-2. **Upgrade PHP ke 8.3** sebelum 31 Des 2026 (dukungan keamanan PHP 8.2 berakhir):
-   - Pengaturan berlaku untuk **semua website di paket hosting**, termasuk situs perusahaan.
-   - Turun versi hanya bisa dilakukan dalam sesi login yang sama.
-   - Cek hasilnya di **Admin › Info Sistem** sebelum logout.
-   - Setelah berhasil: naikkan `laminas-diactoros` ke 3.10.x, lalu hapus batas `<3.10` di `composer.json` dan aturan di `.github/dependabot.yml`.
-   - Prosedur lengkap ada di `docs/PANDUAN-HOSTINGER-STAGING.md` bagian "Naik ke PHP 8.3".
-3. Mockup booth dari desainer bertuliskan "EXIBITION" (ejaan benar: *Exhibition*). Minta revisi ke desainer bila gambar itu dipakai untuk cetak.
-4. Data yang masih TODO:
-   - Jam dan lokasi tiap agenda.
-   - Gelar panitia.
-   - Unggah PDF proposal.
-   - SMTP dan cron `outbox_send`.
-   - Kredensial Google OAuth.
-   - Perintah pembersihan data sesuai retensi 2 tahun.
-   - Halaman `/verifikasi` sertifikat.
-   - Gambar Civil Run resolusi tinggi (≥1600px).
-   - Tinjauan hukum teks privasi.
-   - Uji di perangkat nyata (Safari/Firefox).
-   - Pindah domain dan pembersihan data uji.
-
-**Langkah terakhir yang sedang dikerjakan:** semua permintaan sudah selesai dan terpasang di staging. Yang menunggu hanya keputusan pengguna soal **kredit desainer** (poin 1) dan pelaksanaan **upgrade PHP 8.3** (poin 2).
+1. Vercel DNS: hapus dua record A (apex dan `www`).
+2. Proyek `sambang70` → Settings → Domains → **Add Existing** `tekniksipilits70th.com` → *Redirect to* `www.tekniksipilits70th.com` (308); ALIAS apex dibuat ulang otomatis.
+3. SSH: `cp -p ~/its70/stagits-its70/config/.env.sebelum-cutover ~/its70/stagits-its70/config/.env`, lalu hapus cache.
 
 ---
 
-## 6. Cara memulai di chat baru
+## 6. Pekerjaan terbuka / langkah berikutnya (urut prioritas)
+
+1. **Putuskan 2FA admin** (saran: nyalakan di Admin › Pengaturan sebelum situs dipromosikan). Pastikan semua email staf yang memakai login Google ada di Google Cloud › Audience › Test users.
+2. **Bersihkan data uji** sebelum undangan Bukber asli dikirim: undangan/pindaian uji, calon sponsor uji, berita/galeri contoh. Pertahankan akun Super Admin asli, agenda, panitia, pengaturan; audit log tidak dihapus. Daftar spesifik harus disetujui pengguna dulu.
+3. **Kredit desainer logo:** menunggu persetujuan menampilkan "Karya Ari Anggia Ritonga" + keterangan (mis. angkatan). Caranya: isi nama di Admin › Identitas Logo, nyalakan "Kredit pencipta logo" di Pengaturan.
+4. **Google Search Console:** daftarkan `https://www.tekniksipilits70th.com` + `sitemap.xml`.
+5. **Setelah stabil ±1 minggu:**
+   - hapus `config/.env.sebelum-cutover` di server dan salinan `env` + dump SQL di komputer pengguna (berisi rahasia);
+   - hapus redirect URI staging di Google Cloud;
+   - naikkan TTL DNS ke 3600;
+   - karena produksi sudah PHP 8.3: naikkan `laminas-diactoros` ke 3.10.x, hapus batas `<3.10` di `composer.json` dan aturan di `.github/dependabot.yml`; pasang lewat paket (`composer install` di build), jalankan CI.
+6. Data yang masih TODO: jam dan lokasi tiap agenda; gelar panitia; unggah PDF proposal; SMTP dan cron `outbox_send`; perintah pembersihan data sesuai retensi 2 tahun; halaman `/verifikasi` sertifikat (URL lama situs Next.js; kini 404); gambar Civil Run resolusi tinggi (≥1600px); tinjauan hukum teks privasi; uji di perangkat nyata (Safari/Firefox); atur SPF/DKIM bila situs mengirim email dari domain ini.
+7. Mockup booth dari desainer bertuliskan "EXIBITION" (benar: *Exhibition*): minta revisi bila dipakai untuk cetak.
+8. Opsional: unggah pembaruan hanya ke folder publik baru; hapus berkas `default.php.hostinger-asli` dan `default.php.bak` di folder publik baru bila ingin rapi (tidak berbahaya).
+
+**Langkah terakhir yang sedang dikerjakan:** pindah domain selesai, terverifikasi, dan sudah di-merge ke `main`. Yang menunggu hanya keputusan pengguna: **2FA admin**, **pembersihan data uji**, dan **kredit desainer**.
+
+---
+
+## 7. Cara memulai di chat baru
 
 Tempel isi file ini, lalu tulis permintaan baru. Contoh:
 
-> "Lanjutkan proyek ITS-70 sesuai handoff.md. Repo `mpa-it/ITS-70`, cabang `claude/stoic-allen-fowytd`. Tugas berikutnya: …"
+> "Lanjutkan proyek ITS-70 sesuai handoff.md. Repo `mpa-it/ITS-70`, cabang `claude/stoic-allen-fowytd` (sinkronkan dulu dengan `origin/main`). Produksi: www.tekniksipilits70th.com. Tugas berikutnya: …"
