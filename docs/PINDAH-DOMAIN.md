@@ -10,7 +10,9 @@ situs yang sedang tayang, jadi lakukan berurutan dan jangan melompati tahap uji.
 | `tekniksipilits70th.com` (apex) | A ke Vercel, dialihkan 308 ke `www` |
 | `www.tekniksipilits70th.com` | A ke Vercel (situs lama, ber-`noindex`) |
 | MX | `10 receive-apne1.forge.rmta.net` → **ada email masuk di domain ini; JANGAN diubah/dihapus** |
-| Situs baru | `stagits.multipowerabadi.co.id` (Hostinger, PHP 8.2) |
+| TTL record A | 1800 detik (30 menit); apex dan `www` masing-masing 2 record A milik Vercel |
+| HSTS situs lama | `max-age=63072000; includeSubDomains` (2 tahun): peramban yang pernah membuka domain ini **menolak sertifikat yang belum valid tanpa tombol "lanjutkan"** |
+| Situs baru | `stagits.multipowerabadi.co.id` (Hostinger, PHP 8.2). IP hosting menurut hPanel: **145.79.28.6** (terverifikasi menjawab aplikasi ini) |
 
 Yang mengubah DNS = pemilik akun Vercel DNS domain itu (akun yang tersambung ke sesi Claude **tidak punya akses**; Claude tidak mengubah DNS).
 
@@ -22,7 +24,7 @@ Yang mengubah DNS = pemilik akun Vercel DNS domain itu (akun yang tersambung ke 
 
 ## Tahap 0: Persiapan (H-3 s.d. H-2, tanpa risiko ke situs yang tayang)
 1. **Catat semua record DNS** di Vercel DNS (tangkapan layar/ekspor): A, AAAA, CNAME, MX, TXT. Ini bahan rollback.
-2. **Turunkan TTL** record A/CNAME `www` dan apex serendah yang diizinkan (60–300 detik); tunggu TTL lama habis (≥ 1 hari).
+2. **Turunkan TTL** record A `www` dan apex ke 60–300 detik; tunggu ≥ 1 jam (TTL lama 1800 detik) sebelum cutover.
 3. **Hostinger**: Domain → tambahkan `tekniksipilits70th.com` ke paket hosting yang sama; *document root* diarahkan ke folder publik situs
    (`public_html/stagits`, yaitu folder yang sama dengan staging). Catat **alamat IP hosting** (hPanel → Websites → Dashboard → IP address).
 4. **Google Cloud Console** → OAuth client → tambah *Authorized redirect URI*:
@@ -35,6 +37,7 @@ Di komputer Anda, tambahkan baris ke berkas *hosts* (Windows: `C:\Windows\System
 ```
 <IP-HOSTING>  www.tekniksipilits70th.com
 ```
+**Gunakan jendela Incognito/Private** (HSTS situs lama tersimpan per profil peramban; Incognito tidak membawanya sehingga peringatan sertifikat bisa dilewati). Atau uji dengan `curl.exe -k --resolve www.tekniksipilits70th.com:443:<IP-HOSTING> https://www.tekniksipilits70th.com/health`.
 Lalu di server ubah `config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com` dan hapus `APP_STAGING` (**jangan** menambah `APP_ALIAS_HOSTS` dulu),
 hapus cache, lalu buka `https://www.tekniksipilits70th.com`. Peramban akan memperingatkan sertifikat (belum terbit sebelum DNS pindah): itu wajar untuk dry-run.
 Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus baris hosts setelah selesai.**
@@ -47,9 +50,9 @@ Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus 
    - **hapus** baris `APP_STAGING=...`
    - tambah `APP_ALIAS_HOSTS=stagits.multipowerabadi.co.id`
 2. Hapus cache: `rm -rf ~/its70/stagits-its70/tmp/cache/views/* ~/its70/stagits-its70/tmp/cache/persistent/*`
-3. Di **Vercel DNS** ubah hanya record `www` dan apex (A ke `<IP-HOSTING>`); **jangan menyentuh MX dan TXT**.
-   Bila apex di Vercel berupa ALIAS/redirect, ganti dengan A ke `<IP-HOSTING>`.
-4. Di Hostinger pasang/terbitkan **SSL** untuk `tekniksipilits70th.com` dan `www` (otomatis setelah DNS terdeteksi; bisa beberapa menit).
+3. Di **Vercel DNS**: untuk `www` dan apex, **hapus kedua record A milik Vercel** lalu **tambah satu record A** ke `<IP-HOSTING>` (TTL 60–300). **Jangan menyentuh MX dan TXT.**
+4. Di Hostinger pasang/terbitkan **SSL** untuk `tekniksipilits70th.com` dan `www` (hPanel → Security → SSL; baru bisa setelah DNS terdeteksi, biasanya 5–30 menit).
+   **Selama sertifikat belum terbit, pengunjung yang pernah membuka situs lama melihat galat sertifikat tanpa tombol lanjut (HSTS).** Karena itu lakukan cutover di jam sepi dan pantau sampai SSL aktif. Rollback (bagian bawah) tetap tersedia.
 5. Uji dari jaringan seluler (bukan jaringan yang sama dengan komputer Anda): `/health`, `/`, `/agenda/civilrun`, `/sponsorship`, `/identitas-logo`,
    `https://tekniksipilits70th.com` (harus 301 ke www), `/admin/masuk` + login Google, `/robots.txt` (tidak lagi `Disallow: /`), `/sitemap.xml` (berisi domain baru).
 
