@@ -13,7 +13,7 @@ use Cake\Console\ConsoleOptionParser;
 
 /**
  * Membuat Super Admin pertama. Kata sandi dibaca dari prompt interaktif (tidak lewat argumen/env/riwayat shell).
- * Idempoten: jika e-mail sudah ada, tidak mengubah apa pun. Wajib 2FA saat login pertama.
+ * Idempoten: jika e-mail sudah ada, tidak mengubah apa pun. 2FA diminta saat login pertama bila saklarnya menyala.
  */
 class CreateSuperAdminCommand extends Command
 {
@@ -62,7 +62,7 @@ class CreateSuperAdminCommand extends Command
         $user->set('is_active', true);
         $users->saveOrFail($user);
         (new AuditLogger())->log('user.created', null, 'Users', $user->get('id'), ['role' => User::ROLE_SUPER_ADMIN, 'via' => 'cli']);
-        $io->success('Super Admin dibuat. 2FA wajib diaktifkan saat login pertama.');
+        $io->success('Super Admin dibuat. Silakan masuk di /admin/masuk.');
 
         return self::CODE_SUCCESS;
     }

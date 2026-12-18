@@ -1,7 +1,7 @@
 # Serah Terima · Situs Goes to 70th Teknik Sipil ITS
 
 Dokumen pegangan panitia & pengelola teknis. Status per **16 Desember 2026** (Fase F, gerbang mutu akhir).
-Staging: `https://stagits.multipowerabadi.co.id` · Domain akhir: `https://www.tekniksipilits70th.com` (belum dipindah).
+**Produksi: `https://www.tekniksipilits70th.com`** (dipindah 18 Des 2026). Alamat lama `https://stagits.multipowerabadi.co.id` kini hanya mengalihkan (302) ke domain produksi.
 
 ---
 
@@ -11,7 +11,7 @@ Staging: `https://stagits.multipowerabadi.co.id` · Domain akhir: `https://www.t
 |---|---|
 | Teknologi | CakePHP 5 + MySQL/MariaDB di Hostinger (shared hosting), PHP 8.2+ |
 | Folder aplikasi (privat) | `~/its70/stagits-its70/` (kode, `config/.env`, `logs/`, `tmp/`) |
-| Folder publik | `~/domains/multipowerabadi.co.id/public_html/stagits/` (css, js, gambar, `index.php`, `.htaccess`) |
+| Folder publik (AKTIF) | `~/domains/tekniksipilits70th.com/public_html/` (css, js, gambar, `index.php`, `.htaccess`, `app-root.txt`). Folder lama `~/domains/multipowerabadi.co.id/public_html/stagits/` hanya arsip: **jangan unggah pembaruan ke sana** |
 | Rahasia | **hanya** di `config/.env` di server (tidak pernah di repo/zip) |
 | Repo | `mpa-it/ITS-70`, cabang kerja `claude/stoic-allen-fowytd` |
 
@@ -20,14 +20,16 @@ Sponsorship (+formulir), Susunan Panitia, Kebijakan Privasi, undangan pribadi `/
 
 **Panel admin** `/admin` (tombol kunci di header situs):
 
-| Peran | Akses | 2FA |
+| Peran | Akses | 2FA (bila saklar menyala) |
 |---|---|---|
 | Super Admin | semua, termasuk Akun Staf, Proposal, Audit Log, nilai rekening | wajib |
 | Admin | agenda, undangan Bukber & pemindai, panitia, konten, berita/galeri, identitas logo, sponsorship, pengaturan | wajib |
 | Medkom | Kalender Konten, Berita & Galeri (berita masuk "Siap ditinjau") | tidak |
 | Petugas Check-in | **hanya** layar Pindai QR (tanpa no. WA/email tamu) | tidak |
 
-Masuk: email + kata sandi, atau **Masuk dengan Google** (hanya email staf terdaftar; 2FA tetap diminta).
+Masuk: email + kata sandi, atau **Masuk dengan Google** (hanya email staf terdaftar).
+
+**Verifikasi dua langkah (autentikator) dimatikan secara bawaan** sejak 18 Des 2026 atas keputusan panitia. Super Admin dapat menyalakannya kembali di Admin › Pengaturan › "Verifikasi dua langkah (autentikator) saat masuk admin". Admin biasa tidak bisa mengubah saklar ini. Data autentikator yang sudah terdaftar tetap tersimpan, jadi staf yang pernah mendaftar tidak perlu mendaftar ulang. Rekomendasi: nyalakan lagi sebelum pindah ke domain akhir.
 
 ---
 
@@ -87,7 +89,7 @@ Kredit pencipta logo · Aturan ruang bebas logo · **Pendaftaran Civil Bukber di
 Jangan pernah mengganti folder lewat File Manager ("replace folder" menghapus berkas lain dan pernah menyebabkan error 500).
 ```
 cd ~/its70/stagits-its70 && unzip -o -q PAKET-app.zip && rm PAKET-app.zip
-cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q PAKET-web.zip && rm PAKET-web.zip
+cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q PAKET-web.zip && rm PAKET-web.zip
 cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*
 ```
 Migrasi aman diulang dan tidak pernah menghapus data. `schema_cache clear` **wajib** setelah migrasi.
@@ -120,15 +122,11 @@ Isi `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` di `config/.env`. Tanpa keduanya
 
 ---
 
-## 5. Pindah ke `https://www.tekniksipilits70th.com` (runbook)
-1. **H-2**: turunkan TTL DNS domain ke 300 detik; catat semua record DNS lama (untuk kembali bila perlu).
-2. hPanel: tambahkan domain, arahkan *document root* ke folder publik situs, pasang SSL.
-3. `config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com`, **hapus** `APP_STAGING` (agar bisa diindeks).
-4. Hapus cache (`rm -rf tmp/cache/*`), uji `/health`, beranda, `/agenda`, `/admin/masuk`, login Google, satu undangan `/u/...`.
-5. Ubah DNS dari penyedia lama (Vercel) ke Hostinger; pantau 24 jam. Rollback = kembalikan record DNS lama.
-6. Setelah stabil: bersihkan data uji (undangan/pindaian uji, calon sponsor uji), daftarkan sitemap di Google Search Console,
-   atur SPF/DKIM untuk domain pengirim email.
-Catatan: tautan undangan memakai alamat situs saat dibuat/ditampilkan; kirim undangan **setelah** pindah domain agar tautannya domain akhir.
+## 5. Pindah ke `https://www.tekniksipilits70th.com`
+Runbook lengkap bertahap (dengan dry-run, cutover, pemantauan, rollback): **`docs/PINDAH-DOMAIN.md`**. Ringkas:
+DNS domain dikelola di **Vercel DNS** dan domain itu **masih melayani situs lama**; ada record **MX** yang tidak boleh diubah. Di server
+`config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com`, hapus `APP_STAGING`, tambah `APP_ALIAS_HOSTS=stagits.multipowerabadi.co.id`
+(apex dialihkan otomatis ke www). Tambahkan redirect URI baru di Google Cloud Console. Kirim undangan Bukber **setelah** pindah domain.
 
 ---
 

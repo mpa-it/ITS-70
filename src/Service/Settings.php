@@ -20,7 +20,11 @@ final class Settings
         'feature.verifikasi' => false, // /verifikasi hanya-baca; MATI sampai kunci publik & format token tersedia
         'feature.bukber_rsvp' => false, // formulir publik pendaftaran Civil Bukber (/bukber/daftar)
         'feature.depth' => true, // efek kedalaman situs publik (kaca, neumorfik, 3D); matikan = tampilan sebelumnya
+        'feature.two_factor' => false, // verifikasi autentikator (TOTP) saat masuk admin; dimatikan atas keputusan panitia
     ];
+
+    /** Bendera keamanan: hanya Super Admin yang boleh mengubahnya. */
+    public const SUPER_ADMIN_FLAGS = ['feature.two_factor'];
 
     /** Label & penjelasan bendera untuk layar Pengaturan. */
     public const FLAG_INFO = [
@@ -43,6 +47,12 @@ final class Settings
             'Pendaftaran Civil Bukber di situs',
             'Membuka formulir /bukber/daftar. Pendaftar masuk status "Menunggu" dan baru mendapat QR '
                 . 'setelah disetujui panitia di menu Undangan Bukber.',
+        ],
+        'feature.two_factor' => [
+            'Verifikasi dua langkah (autentikator) saat masuk admin',
+            'Bila menyala, Super Admin dan Admin wajib memasukkan kode dari aplikasi autentikator setelah '
+                . 'kata sandi. Bila mati, cukup email dan kata sandi (atau Google). Data autentikator yang '
+                . 'sudah terdaftar tetap disimpan dan dipakai lagi bila dinyalakan. Hanya Super Admin yang dapat mengubah.',
         ],
         'feature.verifikasi' => [
             'Halaman verifikasi sertifikat',
@@ -84,6 +94,12 @@ final class Settings
         $v = $this->get($name);
 
         return $v === null ? self::FLAGS[$name] : $v === '1';
+    }
+
+    /** Apakah verifikasi autentikator (2FA) diwajibkan saat masuk admin. */
+    public static function twoFactorOn(): bool
+    {
+        return (new self())->flag('feature.two_factor');
     }
 
     public function setFlag(string $name, bool $on, ?int $userId = null): void

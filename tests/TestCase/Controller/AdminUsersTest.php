@@ -14,9 +14,11 @@ class AdminUsersTest extends AppTestCase
     {
         $u = $this->makeUser('super_admin');
         $this->loginAs($u);
-        $this->get('/admin/2fa');
-        $secret = $_SESSION['Auth2fa']['pending'] ?? null;
-        $this->post('/admin/2fa', ['code' => Otp::createFromSecret($secret)->now()]);
+        if (Settings::twoFactorOn()) {
+            $this->get('/admin/2fa');
+            $secret = $_SESSION['Auth2fa']['pending'] ?? null;
+            $this->post('/admin/2fa', ['code' => Otp::createFromSecret($secret)->now()]);
+        }
 
         return $u;
     }

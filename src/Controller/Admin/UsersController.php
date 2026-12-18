@@ -7,6 +7,7 @@ use App\Model\Entity\User;
 use App\Model\Table\UsersTable;
 use App\Service\AuditLogger;
 use App\Service\BackupCodes;
+use App\Service\Settings;
 use Cake\Datasource\Exception\RecordNotFoundException;
 use Cake\Http\Response;
 
@@ -18,6 +19,7 @@ class UsersController extends AppController
         $this->set([
             'users' => $this->users()->find()->orderBy(['is_active' => 'DESC', 'role' => 'ASC', 'name' => 'ASC'])->all(),
             'user' => $this->users()->newEmptyEntity(), 'roles' => User::ROLES, 'me' => $this->actorId(),
+            'twoFactorOn' => Settings::twoFactorOn(),
         ]);
     }
 

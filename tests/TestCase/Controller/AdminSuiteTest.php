@@ -42,6 +42,7 @@ class AdminSuiteTest extends AppTestCase
 
     public function testBackupCodesShownOnceThenSingleUse(): void
     {
+        $this->enableTwoFactor();
         $u = $this->loginFully('admin');
         $this->assertRedirect('/admin/akun/kode-cadangan');
         $this->get('/admin/akun/kode-cadangan');
@@ -60,6 +61,7 @@ class AdminSuiteTest extends AppTestCase
 
     public function testSuperAdminResetsAnotherUsersTwoFactor(): void
     {
+        $this->enableTwoFactor();
         $this->makeUser('admin', 'lain@example.test');
         $other = $this->getTableLocator()->get('Users')->find()->where(['email' => 'lain@example.test'])->firstOrFail();
         $other->patch(['totp_secret_enc' => 'x', 'totp_confirmed_at' => '2026-12-01 00:00:00'], ['guard' => false]);

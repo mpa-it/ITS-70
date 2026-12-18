@@ -6,6 +6,7 @@ namespace App\Middleware;
 use Cake\Core\Configure;
 use Cake\Http\Exception\BadRequestException;
 use Cake\Http\Exception\InternalErrorException;
+use Cake\Http\Response;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -48,11 +49,47 @@ class HostHeaderMiddleware implements MiddlewareInterface
         $requestHost = $request->getUri()->getHost();
 
         if ($configuredHost && $requestHost && strtolower($configuredHost) !== strtolower($requestHost)) {
+            $redirect = $this->canonicalRedirect(strtolower($requestHost), strtolower($configuredHost), (string)$fullBaseUrl, $request);
+            if ($redirect !== null) {
+                return $redirect;
+            }
+
             throw new BadRequestException(
                 'Invalid Host header. Request host does not match configured application host.',
             );
         }
 
         return $handler->handle($request);
+    }
+
+    /**
+     * Alihkan host yang sah-tapi-bukan-kanonik ke alamat kanonik; host lain tetap ditolak (400).
+     * Hanya dua jenis host: varian tanpa "www." dari host kanonik (301, permanen) dan host pada daftar
+     * APP_ALIAS_HOSTS, mis. staging lama (302, sementara). Tujuan SELALU APP_FULL_BASE_URL + path + query;
+     * tidak ada bagian dari header Host yang dipakai membentuk tujuan, jadi bukan open redirect.
+     */
+    private function canonicalRedirect(string $requestHost, string $configuredHost, string $fullBaseUrl, ServerRequestInterface $request): ?Response
+    {
+        $status = null;
+        if (str_starts_with($configuredHost, 'www.') && $requestHost === substr($configuredHost, 4)) {
+            $status = 301;
+        } else {
+            $aliases = array_filter(array_map(
+                static fn(string $h): string => strtolower(trim($h)),
+                explode(',', (string)env('APP_ALIAS_HOSTS', '')),
+            ));
+            if (in_array($requestHost, $aliases, true)) {
+                $status = 302;
+            }
+        }
+        if ($status === null) {
+            return null;
+        }
+        $uri = $request->getUri();
+        $path = $uri->getPath();
+        $target = rtrim($fullBaseUrl, '/') . ($path === '' || $path[0] !== '/' ? '/' . $path : $path)
+            . ($uri->getQuery() !== '' ? '?' . $uri->getQuery() : '');
+
+        return (new Response(['status' => $status]))->withHeader('Location', $target)->withHeader('Cache-Control', 'no-store');
     }
 }

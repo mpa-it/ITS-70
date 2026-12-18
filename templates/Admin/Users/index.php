@@ -20,14 +20,14 @@ $active = count(array_filter($list, static fn($u): bool => $u->is_active && $u->
 <div>
   <div class="card card--flush">
     <div class="tablewrap" tabindex="0" role="region" aria-label="Tabel data (geser ke samping bila perlu)"><table>
-      <thead><tr><th>Nama &amp; email</th><th>Peran</th><th>2FA</th><th>Masuk terakhir</th><th>Status</th><th><span class="visually-hidden">Aksi</span></th></tr></thead>
+      <thead><tr><th>Nama &amp; email</th><th>Peran</th><?= $twoFactorOn ? '<th>2FA</th>' : '' ?><th>Masuk terakhir</th><th>Status</th><th><span class="visually-hidden">Aksi</span></th></tr></thead>
       <tbody>
       <?php foreach ($list as $u) :
             $on = $u->is_active && $u->deleted === null; ?>
         <tr<?= $on ? '' : ' class="row-off"' ?>>
           <td class="cell-title"><?= h($u->name) ?><?= $u->id === $me ? ' <span class="cell-sub">(Anda)</span>' : '' ?><span class="cell-sub"><?= h($u->email) ?></span></td>
           <td><?= h($roleLabel[$u->role] ?? $u->role) ?></td>
-          <td><?= $u->hasTwoFactor() ? '<span class="st st--published">Aktif</span>' : ($u->requiresTwoFactor() ? '<span class="st st--review">Belum daftar</span>' : '<span class="muted">–</span>') ?></td>
+          <?php if ($twoFactorOn) : ?><td><?= $u->hasTwoFactor() ? '<span class="st st--published">Aktif</span>' : ($u->requiresTwoFactor() ? '<span class="st st--review">Belum daftar</span>' : '<span class="muted">–</span>') ?></td><?php endif; ?>
           <td class="nowrap"><?= $u->last_login_at ? h($u->last_login_at->setTimezone('Asia/Jakarta')->format('d-m-Y H:i')) . '<span class="cell-sub">WIB</span>' : '<span class="muted">Belum pernah</span>' ?></td>
           <td><?= $on ? '<span class="st st--published">Aktif</span>' : '<span class="st st--postponed">Nonaktif</span>' ?></td>
           <td class="rowact">

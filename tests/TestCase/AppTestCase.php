@@ -6,6 +6,7 @@ namespace App\Test\TestCase;
 use App\Model\Entity\User;
 use App\Model\Table\UsersTable;
 use App\Service\Clock;
+use App\Service\Settings;
 use Cake\Datasource\ConnectionManager;
 use Cake\TestSuite\IntegrationTestTrait;
 use Cake\TestSuite\TestCase;
@@ -55,12 +56,18 @@ abstract class AppTestCase extends TestCase
         return $t->saveOrFail($u);
     }
 
-    /** Login penuh termasuk 2FA (Super Admin/Admin wajib TOTP). */
+    /** Nyalakan saklar verifikasi autentikator (bawaan mati) untuk tes alur 2FA. */
+    protected function enableTwoFactor(): void
+    {
+        (new Settings())->setFlag('feature.two_factor', true);
+    }
+
+    /** Login penuh, termasuk 2FA bila saklarnya menyala (Super Admin/Admin wajib TOTP). */
     protected function loginFully(string $role): User
     {
         $u = $this->makeUser($role);
         $this->loginAs($u);
-        if (in_array($role, User::TWO_FACTOR_ROLES, true)) {
+        if (in_array($role, User::TWO_FACTOR_ROLES, true) && Settings::twoFactorOn()) {
             $this->get('/admin/2fa');
             $secret = $_SESSION['Auth2fa']['pending'] ?? null;
             $this->post('/admin/2fa', ['code' => TOTP::createFromSecret($secret)->now()]);

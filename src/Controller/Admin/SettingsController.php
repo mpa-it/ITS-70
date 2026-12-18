@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 use App\Service\AuditLogger;
 use App\Service\Settings;
 use Cake\Http\Exception\BadRequestException;
+use Cake\Http\Exception\ForbiddenException;
 use Cake\Http\Response;
 
 class SettingsController extends AppController
@@ -55,6 +56,9 @@ class SettingsController extends AppController
         $on = (string)$this->request->getData('value') === '1';
         if (!array_key_exists($name, Settings::FLAGS)) {
             throw new BadRequestException('Bendera tidak dikenal.');
+        }
+        if (in_array($name, Settings::SUPER_ADMIN_FLAGS, true) && $this->currentUser()->role !== 'super_admin') {
+            throw new ForbiddenException('Hanya Super Admin yang dapat mengubah pengaturan ini.');
         }
         $uid = $this->currentUser()->id;
         (new Settings())->setFlag($name, $on, $uid);

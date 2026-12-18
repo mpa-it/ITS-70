@@ -71,7 +71,7 @@ class AuthController extends AppController
         return $this->redirect((new GoogleOAuth())->authorizationUrl($this->request->getSession()));
     }
 
-    /** Kembali dari Google: validasi, cocokkan dengan akun staf aktif, lalu proses yang sama dengan masuk biasa (2FA tetap wajib). */
+    /** Kembali dari Google: validasi, cocokkan dengan akun staf aktif, lalu proses yang sama dengan masuk biasa (2FA bila saklarnya menyala). */
     public function googleCallback(): ?Response
     {
         if (!GoogleOAuth::enabled()) {

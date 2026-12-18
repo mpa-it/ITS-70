@@ -18,10 +18,14 @@ $this->assign('title', 'Pengaturan');
     [$label, $desc] = Settings::FLAG_INFO[$name] ?? [$name, '']; ?>
       <li>
         <span class="switches__txt"><strong><?= h($label) ?></strong><small><?= h($desc) ?></small></span>
+<?php if (!$isSa && in_array($name, Settings::SUPER_ADMIN_FLAGS, true)) : ?>
+        <span class="st <?= $on ? 'st--published' : 'st--todo' ?>"><?= $on ? 'Aktif' : 'Mati' ?></span>
+<?php else : ?>
         <?= $this->Form->create(null, ['url' => '/admin/pengaturan/fitur']) ?>
           <input type="hidden" name="flag" value="<?= h($name) ?>"><input type="hidden" name="value" value="<?= $on ? '0' : '1' ?>">
           <button class="switch<?= $on ? ' is-on' : '' ?>" type="submit" role="switch" aria-checked="<?= $on ? 'true' : 'false' ?>"><span class="visually-hidden"><?= h($label) ?>: <?= $on ? 'aktif, klik untuk mematikan' : 'mati, klik untuk menyalakan' ?></span></button>
         <?= $this->Form->end() ?>
+<?php endif; ?>
       </li>
 <?php endforeach; ?>
     </ul>

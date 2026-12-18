@@ -3,6 +3,7 @@
  * @var \App\View\AppView $this
  * @var \App\Model\Entity\User $user
  * @var int $remaining
+ * @var bool $twoFactorOn
  */
 $this->assign('title', 'Akun saya');
 $roleLabel = \App\Model\Entity\User::ROLE_LABELS;
@@ -22,7 +23,7 @@ $roleLabel = \App\Model\Entity\User::ROLE_LABELS;
   <div class="card">
     <div class="card__head"><h2>Masuk dengan Google</h2><p><?= $user->google_sub ? '<span class="st st--published">Terhubung</span>' : '<span class="st st--todo">Belum terhubung</span>' ?></p></div>
 <?php if ($user->google_sub) : ?>
-    <p>Akun ini dapat masuk lewat tombol "Masuk dengan Google" memakai akun Google beremail sama. Verifikasi dua langkah tetap diminta.</p>
+    <p>Akun ini dapat masuk lewat tombol "Masuk dengan Google" memakai akun Google beremail sama.<?= $twoFactorOn ? ' Verifikasi dua langkah tetap diminta.' : '' ?></p>
     <?= $this->Form->create(null, ['url' => '/admin/akun/google/putus', 'data-confirm' => 'Putuskan hubungan dengan akun Google? Anda tetap bisa masuk dengan email & kata sandi.']) ?>
       <button class="btn btn--ghost" type="submit"><?= $this->Icon->i('close') ?>Putuskan akun Google</button>
     <?= $this->Form->end() ?>
@@ -30,6 +31,7 @@ $roleLabel = \App\Model\Entity\User::ROLE_LABELS;
     <p class="muted">Terhubung otomatis saat pertama kali masuk dengan akun Google yang emailnya sama dengan email login di atas.</p>
 <?php endif; ?>
   </div>
+<?php if ($twoFactorOn) : ?>
   <div>
     <div class="card">
       <div class="card__head"><h2>Verifikasi dua langkah</h2><p><?= $user->hasTwoFactor() ? '<span class="st st--published">Aktif</span>' : '<span class="st st--todo">Belum aktif</span>' ?></p></div>
@@ -49,4 +51,5 @@ $roleLabel = \App\Model\Entity\User::ROLE_LABELS;
     <div class="card"><div class="card__head"><h2>Bila kehilangan akses</h2></div>
       <p class="muted">Bila ponsel hilang dan kode cadangan habis, minta pengelola server menjalankan <code>bin/cake.php reset_2fa email-anda</code>. Anda akan diminta mendaftarkan autentikator lagi saat masuk.</p></div>
   </div>
+<?php endif; ?>
 </div>

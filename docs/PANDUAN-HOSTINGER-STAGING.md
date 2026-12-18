@@ -44,21 +44,21 @@ php bin/cake.php sponsor_seed
 php bin/cake.php panitia_seed
 php bin/cake.php create_super_admin EMAIL_ANDA "Nama Lengkap"
 ```
-Perintah pertama sampai keempat aman diulang (tidak menghapus data). Perintah terakhir meminta kata sandi (min. 12 karakter) lewat prompt; 2FA wajib diaktifkan saat login pertama. Bila `php` di SSH versinya lama, pakai `php8.2`/`php8.3` atau jalur `/opt/alt/php82/usr/bin/php`.
+Perintah pertama sampai keempat aman diulang (tidak menghapus data). Perintah terakhir meminta kata sandi (min. 12 karakter) lewat prompt. 2FA diminta saat login pertama hanya bila saklar "Verifikasi dua langkah" di Pengaturan menyala (bawaan: mati). Bila `php` di SSH versinya lama, pakai `php8.2`/`php8.3` atau jalur `/opt/alt/php82/usr/bin/php`.
 Tanpa SSH: migrasi/seeder bisa dijalankan lewat **Cron Job** satu kali, tetapi pembuatan Super Admin butuh prompt; hubungi saya untuk jalur alternatif.
 
 ## 7. Izin tulis
 Folder `its70/logs`, `its70/tmp` (dan isinya) dan `its70/storage` harus bisa ditulis (izin 755/775 pada Hostinger umumnya sudah cukup).
 
 ## 8. Uji asap
-Buka dan cek: `https://stagits.multipowerabadi.co.id/health` (200), `/`, `/agenda/civilrun`, `/sponsorship`, `/panitia`, `/identitas-logo`, `/privasi` (semua tampil), `/logo` (pindah ke `/identitas-logo`), `/admin` (diarahkan ke login), `/.env` dan `/config/app.php` (harus **tidak** terbuka). Lalu login admin, aktifkan 2FA, kirim satu formulir sponsor uji dan hapus datanya. Di staging, `view-source` harus memuat `<meta name="robots" content="noindex, nofollow">` dan `/robots.txt` berisi `Disallow: /`.
+Buka dan cek: `https://stagits.multipowerabadi.co.id/health` (200), `/`, `/agenda/civilrun`, `/sponsorship`, `/panitia`, `/identitas-logo`, `/privasi` (semua tampil), `/logo` (pindah ke `/identitas-logo`), `/admin` (diarahkan ke login), `/.env` dan `/config/app.php` (harus **tidak** terbuka). Lalu login admin (aktifkan 2FA bila saklarnya dinyalakan), kirim satu formulir sponsor uji dan hapus datanya. Di staging, `view-source` harus memuat `<meta name="robots" content="noindex, nofollow">` dan `/robots.txt` berisi `Disallow: /`.
 Opsional dari komputer Anda: `BASE=https://stagits.multipowerabadi.co.id node e2e/run.js` (butuh Node + Playwright).
 
 ## 9. Cron (setelah SMTP siap)
 hPanel → **Lanjutan → Cron Job**, tiap 10 menit: `php /home/u987619344/its70/bin/cake.php outbox_send`. Hanya ini yang tersedia; belum ada perintah pembersihan retensi otomatis (jadwalkan penghapusan manual atau minta dibuatkan sebelum produksi).
 
-## 10. Pindah ke https://www.tekniksipilits70th.com (nanti)
-Tidak perlu hosting ulang. Di hPanel tambahkan domain itu sebagai domain tambahan/situs yang folder dokumennya sama (`its70/webroot`), pasang SSL, ubah DNS dari Vercel ke Hostinger (turunkan TTL sehari sebelumnya; simpan catatan DNS lama untuk rollback). Di `config/.env`: ubah `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com` dan **hapus baris `APP_STAGING`** (atau set `false`) supaya situs bisa diindeks. Bersihkan data uji. Jangan menunggu sampai hari-H untuk email: atur SPF/DKIM untuk domain pengirim.
+## 10. Pindah ke https://www.tekniksipilits70th.com
+Lihat runbook lengkap: `docs/PINDAH-DOMAIN.md` (DNS ada di Vercel DNS; jangan mengubah MX).
 
 ## Naik ke PHP 8.3 (disarankan)
 
@@ -82,7 +82,7 @@ Pengaturan **Konfigurasi PHP** di hPanel berlaku untuk **semua website dalam pak
 yang sama (Des 2026 menyebabkan error 500 karena `src/` dan `config/.env` ikut terhapus).
 1. Unggah `*-app.zip` ke `~/its70/stagits-its70/` dan `*-web.zip` ke folder publik situs.
 2. `cd ~/its70/stagits-its70 && unzip -o -q NAMA-app.zip && rm NAMA-app.zip`
-3. `cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q NAMA-web.zip && rm NAMA-web.zip`
+3. `cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q NAMA-web.zip && rm NAMA-web.zip` (sejak 18 Des 2026 folder publik produksi ada di sini, bukan di `stagits`)
 4. `cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*`
 5. Migrasi aman diulang dan tidak menghapus data. `config/.env` tidak pernah ada di dalam zip.
 

@@ -106,7 +106,7 @@ if ($user) {
       <summary><span class="visually-hidden">Menu akun</span><span class="adm-user__av" aria-hidden="true"><?= h($initials) ?></span><span class="adm-user__id"><b><?= h($user->name) ?></b><small><?= h($roleLabel[$user->role] ?? $user->role) ?></small></span><?= $this->Icon->i('chev-down') ?></summary>
       <div class="adm-user__menu">
         <p class="adm-user__mail"><?= h($user->email) ?></p>
-        <a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya &amp; 2FA</a>
+        <a href="/admin/akun"><?= $this->Icon->i('key') ?>Akun saya</a>
         <a href="/" rel="noopener"><?= $this->Icon->i('external') ?>Lihat situs publik</a>
         <?= $this->Form->create(null, ['url' => '/admin/keluar', 'class' => 'adm-user__out']) ?>
         <button type="submit"><?= $this->Icon->i('logout') ?>Keluar</button>
