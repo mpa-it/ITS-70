@@ -57,8 +57,8 @@ Opsional dari komputer Anda: `BASE=https://stagits.multipowerabadi.co.id node e2
 ## 9. Cron (setelah SMTP siap)
 hPanel → **Lanjutan → Cron Job**, tiap 10 menit: `php /home/u987619344/its70/bin/cake.php outbox_send`. Hanya ini yang tersedia; belum ada perintah pembersihan retensi otomatis (jadwalkan penghapusan manual atau minta dibuatkan sebelum produksi).
 
-## 10. Pindah ke https://www.tekniksipilits70th.com (nanti)
-Tidak perlu hosting ulang. Di hPanel tambahkan domain itu sebagai domain tambahan/situs yang folder dokumennya sama (`its70/webroot`), pasang SSL, ubah DNS dari Vercel ke Hostinger (turunkan TTL sehari sebelumnya; simpan catatan DNS lama untuk rollback). Di `config/.env`: ubah `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com` dan **hapus baris `APP_STAGING`** (atau set `false`) supaya situs bisa diindeks. Bersihkan data uji. Jangan menunggu sampai hari-H untuk email: atur SPF/DKIM untuk domain pengirim.
+## 10. Pindah ke https://www.tekniksipilits70th.com
+Lihat runbook lengkap: `docs/PINDAH-DOMAIN.md` (DNS ada di Vercel DNS; jangan mengubah MX).
 
 ## Naik ke PHP 8.3 (disarankan)
 

@@ -122,15 +122,11 @@ Isi `GOOGLE_CLIENT_ID` & `GOOGLE_CLIENT_SECRET` di `config/.env`. Tanpa keduanya
 
 ---
 
-## 5. Pindah ke `https://www.tekniksipilits70th.com` (runbook)
-1. **H-2**: turunkan TTL DNS domain ke 300 detik; catat semua record DNS lama (untuk kembali bila perlu).
-2. hPanel: tambahkan domain, arahkan *document root* ke folder publik situs, pasang SSL.
-3. `config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com`, **hapus** `APP_STAGING` (agar bisa diindeks).
-4. Hapus cache (`rm -rf tmp/cache/*`), uji `/health`, beranda, `/agenda`, `/admin/masuk`, login Google, satu undangan `/u/...`.
-5. Ubah DNS dari penyedia lama (Vercel) ke Hostinger; pantau 24 jam. Rollback = kembalikan record DNS lama.
-6. Setelah stabil: bersihkan data uji (undangan/pindaian uji, calon sponsor uji), daftarkan sitemap di Google Search Console,
-   atur SPF/DKIM untuk domain pengirim email.
-Catatan: tautan undangan memakai alamat situs saat dibuat/ditampilkan; kirim undangan **setelah** pindah domain agar tautannya domain akhir.
+## 5. Pindah ke `https://www.tekniksipilits70th.com`
+Runbook lengkap bertahap (dengan dry-run, cutover, pemantauan, rollback): **`docs/PINDAH-DOMAIN.md`**. Ringkas:
+DNS domain dikelola di **Vercel DNS** dan domain itu **masih melayani situs lama**; ada record **MX** yang tidak boleh diubah. Di server
+`config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com`, hapus `APP_STAGING`, tambah `APP_ALIAS_HOSTS=stagits.multipowerabadi.co.id`
+(apex dialihkan otomatis ke www). Tambahkan redirect URI baru di Google Cloud Console. Kirim undangan Bukber **setelah** pindah domain.
 
 ---
 
