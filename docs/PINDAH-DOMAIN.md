@@ -7,8 +7,8 @@ situs yang sedang tayang, jadi lakukan berurutan dan jangan melompati tahap uji.
 | Hal | Nilai |
 |---|---|
 | Nameserver | `ns1.vercel-dns.com`, `ns2.vercel-dns.com` → DNS dikelola di **Vercel DNS** (bukan Hostinger) |
-| `tekniksipilits70th.com` (apex) | A ke Vercel, dialihkan 308 ke `www` |
-| `www.tekniksipilits70th.com` | A ke Vercel (situs lama, ber-`noindex`) |
+| `tekniksipilits70th.com` (apex) | ALIAS ke Vercel, dialihkan 308 ke `www` |
+| `www.tekniksipilits70th.com` | ikut wildcard ALIAS ke Vercel (situs lama, ber-`noindex`) |
 | MX | `10 receive-apne1.forge.rmta.net` → **ada email masuk di domain ini; JANGAN diubah/dihapus** |
 | Record DNS (dari dashboard Vercel, 18 Des 2026) | **apex = ALIAS** `741dfb9d98cc3416.vercel-dns-017.com`; **`*` (wildcard) = ALIAS** `cname.vercel-dns-016.com` (keduanya terkunci "Vercel automatically managed"); `MX` 10 `receive-apne1.forge.rmta.net`; `_dmarc` TXT; `send` & `rsend` CNAME; `resend._domainkey` TXT (DKIM); 3 `CAA` (`pki.goog`, `sectigo.com`, `letsencrypt.org`). TTL semua 60 detik (resolver bisa menyimpan jawaban hingga ±30 menit) |
 | Cara termudah | `www` tercakup wildcard `*`; **record eksplisit `www` mengalahkan wildcard**, jadi cukup menambah satu record **A `www` → IP hosting**. Apex dibiarkan di Vercel (sudah mengalihkan 308 ke `www`) |
@@ -27,7 +27,7 @@ Yang mengubah DNS = pemilik akun Vercel DNS domain itu (akun yang tersambung ke 
 1. **Catat semua record DNS** di Vercel DNS (tangkapan layar/ekspor): A, AAAA, CNAME, MX, TXT. Ini bahan rollback.
 2. TTL record sudah 60 detik (tidak perlu diturunkan). Beri jeda ±30 menit setelah perubahan DNS karena resolver dapat menyimpan jawaban lama.
 3. **Hostinger**: Domain → tambahkan `tekniksipilits70th.com` ke paket hosting yang sama; *document root* diarahkan ke folder publik situs
-   (`public_html/stagits`, yaitu folder yang sama dengan staging). Catat **alamat IP hosting** (hPanel → Websites → Dashboard → IP address).
+   (`public_html/stagits`, yaitu folder yang sama dengan staging). **Jangan mengubah nameserver domain ke Hostinger** (record email di Vercel DNS akan tidak berlaku). Catat **alamat IP hosting** (hPanel → Websites → Dashboard → IP address).
 4. **Google Cloud Console** → OAuth client → tambah *Authorized redirect URI*:
    `https://www.tekniksipilits70th.com/admin/masuk/google/kembali` (URI staging dibiarkan sampai selesai).
 5. **Bersihkan data uji** (lihat bagian "Data uji" di bawah) dan **cadangkan database** (hPanel → Databases → Export/Backup).
@@ -61,7 +61,7 @@ Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus 
 
 ## Tahap 3: Pemantauan 24 jam & penyelesaian
 - Pantau `/health`, `logs/error.log`, dan Info Sistem (Admin → Sistem).
-- Setelah stabil: naikkan kembali TTL (mis. 3600), daftarkan `https://www.tekniksipilits70th.com` + sitemap di Google Search Console,
+- Setelah stabil: daftarkan `https://www.tekniksipilits70th.com` + sitemap di Google Search Console,
   atur SPF/DKIM bila situs mengirim email dari domain ini (saat ini `EMAIL_FROM` memakai `multipowerabadi.co.id`).
 - **Kirim undangan Bukber SETELAH cutover** agar tautan QR memakai domain akhir.
 - Hapus redirect URI staging di Google Cloud Console bila tidak dipakai lagi.
