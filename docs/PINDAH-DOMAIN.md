@@ -26,29 +26,24 @@ Yang mengubah DNS = pemilik akun Vercel DNS domain itu (akun yang tersambung ke 
 ## Tahap 0: Persiapan (H-3 s.d. H-2, tanpa risiko ke situs yang tayang)
 1. **Catat semua record DNS** di Vercel DNS (tangkapan layar/ekspor): A, AAAA, CNAME, MX, TXT. Ini bahan rollback.
 2. TTL record sudah 60 detik (tidak perlu diturunkan). Beri jeda ±30 menit setelah perubahan DNS karena resolver dapat menyimpan jawaban lama.
-3. **Hostinger (jawaban support, 18 Des 2026):** `stagits` adalah **vhost subdomain** (docroot `/home/u987619344/domains/multipowerabadi.co.id/public_html/stagits`);
-   Hostinger **tidak mengizinkan parked domain** di vhost jenis itu (itu penyebab galat "Parked domain cannot be created for this domain").
-   Jalur yang benar: tambahkan `tekniksipilits70th.com` sebagai **addon domain** pada paket `multipowerabadi.co.id` (hPanel → Websites → Add website → domain yang sudah dimiliki,
-   atau Domains → Add domain) dengan **document root = folder yang sama** (`public_html/stagits`), **jangan membuat folder baru**. Bila hPanel tidak menawarkan pilihan folder,
-   minta support menetapkannya. **Coba dulu tanpa mengubah DNS** (aman); bila hPanel menolak sebelum DNS mengarah, ikuti Tahap 2 poin 3 lebih dulu.
-   **Jangan mengubah nameserver domain ke Hostinger** (record email di Vercel DNS akan tidak berlaku). IP hosting: **145.79.28.6**.
-   Setelah addon jadi, cek **PHP di addon itu** (Info Sistem): harus 8.2/8.3 dengan 9 ekstensi aktif.
+3. **Hostinger (kondisi aktual, 18 Des 2026):** `stagits` adalah vhost subdomain; Hostinger menolak parked domain di sana, dan **document root tidak bisa dipakai bersama
+   dua website**. Yang dikerjakan: `tekniksipilits70th.com` dibuat sebagai **website addon terpisah** (hPanel → Tambah website → hubungkan domain eksternal → "Buat website kosong"),
+   foldernya `~/domains/tekniksipilits70th.com/public_html`. **Aplikasi, `.env`, dan database tetap satu** (`~/its70/stagits-its70`); folder publik baru hanya salinan isi
+   folder publik `stagits` (`cp -a …/stagits/. …/tekniksipilits70th.com/public_html/`), berkas `app-root.txt` menunjuk ke folder aplikasi, dan `default.php` bawaan Hostinger diganti nama.
+   **Jangan mengubah nameserver domain ke Hostinger.** IP hosting: **145.79.28.6**. Setelah cutover, berkas publik (`*-web.zip`) diunggah ke **folder baru ini**; folder `stagits` menjadi arsip.
+   PHP diatur **per website**: set PHP 8.3 + 9 ekstensi di website baru (hPanel → Tingkat Lanjut → Konfigurasi PHP).
 4. **Google Cloud Console** → OAuth client → tambah *Authorized redirect URI*:
    `https://www.tekniksipilits70th.com/admin/masuk/google/kembali` (URI staging dibiarkan sampai selesai).
 5. **Bersihkan data uji** (lihat bagian "Data uji" di bawah) dan **cadangkan database** (hPanel → Databases → Export/Backup).
 6. Backup `config/.env` ke tempat aman milik Anda (bukan repo, bukan chat).
 
-## Tahap 1: Uji di domain baru SEBELUM DNS diubah (dry-run, tanpa memengaruhi pengunjung)
-Di komputer Anda, tambahkan baris ke berkas *hosts* (Windows: `C:\Windows\System32\drivers\etc\hosts`; perlu Admin):
-```
-<IP-HOSTING>  www.tekniksipilits70th.com
-```
-**Gunakan jendela Incognito/Private** (HSTS situs lama tersimpan per profil peramban; Incognito tidak membawanya sehingga peringatan sertifikat bisa dilewati). Atau uji dengan `curl.exe -k --resolve www.tekniksipilits70th.com:443:<IP-HOSTING> https://www.tekniksipilits70th.com/health`.
-Lalu di server ubah `config/.env`: `APP_FULL_BASE_URL=https://www.tekniksipilits70th.com` dan hapus `APP_STAGING` (**jangan** menambah `APP_ALIAS_HOSTS` dulu),
-hapus cache, lalu buka `https://www.tekniksipilits70th.com`. Peramban akan memperingatkan sertifikat (belum terbit sebelum DNS pindah): itu wajar untuk dry-run.
-Cek `/health`, beranda, `/agenda`, `/admin/masuk` (+2FA), login Google. **Hapus baris hosts setelah selesai.**
-> **Dampak:** selama `.env` memakai domain baru, `stagits...` menjawab 400 (host tidak cocok) sampai cutover. Jadi lakukan dry-run singkat dan lanjutkan
-> ke Tahap 2 pada sesi yang sama. Bila dibatalkan: kembalikan `APP_FULL_BASE_URL` ke alamat staging, tambahkan lagi `APP_STAGING=true`, hapus cache.
+## Tahap 1: Uji di domain baru SEBELUM DNS diubah (dry-run di server)
+Sebelum SSL ada, HTTPS untuk domain baru gagal total (`tlsv1 alert internal error`) dan "Paksa HTTPS" milik Hostinger mengalihkan HTTP, jadi uji lewat peramban/curl dari luar
+**tidak mungkin**. Gantinya: jalankan aplikasi **sekali jalan lewat PHP CLI** di server (tanpa server HTTP; server HTTP sementara di port lokal ditolak oleh hosting) dengan variabel
+lingkungan domain baru. Pemuat `.env` hanya membaca variabel yang belum ada, jadi `.env` dan staging tidak tersentuh. Skrip uji (di luar folder publik) membuat satu permintaan GET tiruan lewat
+`Cake\Http\Server::run()` dan mencetak status. Hasil 18 Des 2026 (PHP 8.3 CLI): `/health`, `/`, `/agenda`, `/agenda/civilrun`, `/identitas-logo`, `/sponsorship`, `/panitia`, `/privasi`,
+`/admin/masuk`, `/robots.txt`, `/sitemap.xml` semuanya **200**; apex → **301** ke `www`; `robots.txt` tanpa `Disallow: /`; sitemap berisi `https://www…`; host asing → **400**.
+Yang baru bisa diuji setelah cutover: TLS, login + 2FA, login Google di peramban.
 
 ## Tahap 2: Cutover (pilih jam sepi)
 1. SSH, edit `~/its70/stagits-its70/config/.env`:
