@@ -1,5 +1,12 @@
 # Runbook pindah domain: stagits.multipowerabadi.co.id → https://www.tekniksipilits70th.com
 
+> **STATUS: SELESAI 18 Des 2026 (±16.00 WIB).** Yang dilakukan: `.env` (APP_FULL_BASE_URL baru, APP_STAGING dihapus, APP_ALIAS_HOSTS=stagits…); domain apex dilepas dari proyek Vercel `sambang70`
+> (alihan `teknikcivilits70th.com` ke www tetap karena `www` dibiarkan di proyek); Vercel DNS: record **A apex** dan **A www** → `145.79.28.6` (TTL 60; sempat salah ketik `149…`, diperbaiki);
+> SSL Hostinger terbit otomatis setelah DNS. Hasil uji pasca-cutover: HTTPS 200 (PHP 8.3.38, HSTS aktif), apex 301→www, stagits 302→www, `/logo`→`/identitas-logo`, robots/sitemap/canonical memakai domain baru,
+> peta Google tersemat, tombol login Google tampil. `/berita` dan `/galeri` 404 karena belum ada isi terbit (perilaku yang dirancang). Pembaruan berikutnya diunggah ke
+> `~/domains/tekniksipilits70th.com/public_html`. Rollback tetap berlaku (hapus kedua record A; tambahkan lagi apex ke proyek Vercel dengan alihan ke www; pulihkan `config/.env.sebelum-cutover`).
+
+
 Dibuat 18 Des 2026. **Domain tujuan saat ini masih melayani situs lama (Next.js di Vercel).** Pemindahan ini menggantikan
 situs yang sedang tayang, jadi lakukan berurutan dan jangan melompati tahap uji.
 

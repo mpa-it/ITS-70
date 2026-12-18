@@ -10,7 +10,7 @@
 Membangun ulang situs resmi peringatan 70 tahun Teknik Sipil ITS untuk panitia: profesional, aman, cepat, dan mudah dikelola.
 
 - **Stack:** CakePHP 5.4 + MySQL/MariaDB di **Hostinger shared hosting**. Hanya `webroot/` yang publik. Tidak memakai Node/Prisma/Supabase di produksi.
-- **Staging aktif:** `https://stagits.multipowerabadi.co.id`
+- **Produksi (sejak 18 Des 2026):** `https://www.tekniksipilits70th.com`. `https://stagits.multipowerabadi.co.id` hanya mengalihkan ke produksi.
 - **Domain akhir (nanti):** `https://www.tekniksipilits70th.com`. Runbook pindah domain ada di `docs/SERAH-TERIMA.md` bagian 5.
 
 ---
@@ -46,14 +46,14 @@ Membangun ulang situs resmi peringatan 70 tahun Teknik Sipil ITS untuk panitia: 
 Penggantian folder lewat File Manager pernah menyebabkan error 500 karena `src/` dan `config/.env` ikut terhapus.
 
 - Aplikasi: `~/its70/stagits-its70/` (rahasia di `config/.env`)
-- Folder publik: `~/domains/multipowerabadi.co.id/public_html/stagits/`
+- Folder publik AKTIF: `~/domains/tekniksipilits70th.com/public_html/` (folder `stagits` lama = arsip, jangan diisi pembaruan)
 
 ```bash
 cd ~/its70/stagits-its70 && unzip -o -q NAMA-app.zip && rm NAMA-app.zip
 ```
 
 ```bash
-cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q NAMA-web.zip && rm NAMA-web.zip
+cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q NAMA-web.zip && rm NAMA-web.zip
 ```
 
 ```bash

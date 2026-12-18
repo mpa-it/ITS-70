@@ -82,7 +82,7 @@ Pengaturan **Konfigurasi PHP** di hPanel berlaku untuk **semua website dalam pak
 yang sama (Des 2026 menyebabkan error 500 karena `src/` dan `config/.env` ikut terhapus).
 1. Unggah `*-app.zip` ke `~/its70/stagits-its70/` dan `*-web.zip` ke folder publik situs.
 2. `cd ~/its70/stagits-its70 && unzip -o -q NAMA-app.zip && rm NAMA-app.zip`
-3. `cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q NAMA-web.zip && rm NAMA-web.zip`
+3. `cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q NAMA-web.zip && rm NAMA-web.zip` (sejak 18 Des 2026 folder publik produksi ada di sini, bukan di `stagits`)
 4. `cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*`
 5. Migrasi aman diulang dan tidak menghapus data. `config/.env` tidak pernah ada di dalam zip.
 

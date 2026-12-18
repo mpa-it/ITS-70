@@ -1,7 +1,7 @@
 # Serah Terima · Situs Goes to 70th Teknik Sipil ITS
 
 Dokumen pegangan panitia & pengelola teknis. Status per **16 Desember 2026** (Fase F, gerbang mutu akhir).
-Staging: `https://stagits.multipowerabadi.co.id` · Domain akhir: `https://www.tekniksipilits70th.com` (belum dipindah).
+**Produksi: `https://www.tekniksipilits70th.com`** (dipindah 18 Des 2026). Alamat lama `https://stagits.multipowerabadi.co.id` kini hanya mengalihkan (302) ke domain produksi.
 
 ---
 
@@ -11,7 +11,7 @@ Staging: `https://stagits.multipowerabadi.co.id` · Domain akhir: `https://www.t
 |---|---|
 | Teknologi | CakePHP 5 + MySQL/MariaDB di Hostinger (shared hosting), PHP 8.2+ |
 | Folder aplikasi (privat) | `~/its70/stagits-its70/` (kode, `config/.env`, `logs/`, `tmp/`) |
-| Folder publik | `~/domains/multipowerabadi.co.id/public_html/stagits/` (css, js, gambar, `index.php`, `.htaccess`) |
+| Folder publik (AKTIF) | `~/domains/tekniksipilits70th.com/public_html/` (css, js, gambar, `index.php`, `.htaccess`, `app-root.txt`). Folder lama `~/domains/multipowerabadi.co.id/public_html/stagits/` hanya arsip: **jangan unggah pembaruan ke sana** |
 | Rahasia | **hanya** di `config/.env` di server (tidak pernah di repo/zip) |
 | Repo | `mpa-it/ITS-70`, cabang kerja `claude/stoic-allen-fowytd` |
 
@@ -89,7 +89,7 @@ Kredit pencipta logo · Aturan ruang bebas logo · **Pendaftaran Civil Bukber di
 Jangan pernah mengganti folder lewat File Manager ("replace folder" menghapus berkas lain dan pernah menyebabkan error 500).
 ```
 cd ~/its70/stagits-its70 && unzip -o -q PAKET-app.zip && rm PAKET-app.zip
-cd ~/domains/multipowerabadi.co.id/public_html/stagits && unzip -o -q PAKET-web.zip && rm PAKET-web.zip
+cd ~/domains/tekniksipilits70th.com/public_html && unzip -o -q PAKET-web.zip && rm PAKET-web.zip
 cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations migrate && /opt/alt/php83/usr/bin/php bin/cake.php schema_cache clear && rm -rf tmp/cache/views/* tmp/cache/persistent/*
 ```
 Migrasi aman diulang dan tidak pernah menghapus data. `schema_cache clear` **wajib** setelah migrasi.
