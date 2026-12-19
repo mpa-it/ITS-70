@@ -25,7 +25,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
   <div><p class="tag">Ringkasan · <?= h(IdDate::weekday($today)) ?>, <?= h(IdDate::long($today)) ?></p><h1><?= h($greet) ?>, <?= h($user->name) ?></h1>
   <p><?= $nextAgenda ? 'Agenda berikutnya: <strong>' . h($nextAgenda->title) . '</strong> · ' . h(IdDate::long($nextAgenda->starts_on)) : 'Tidak ada agenda mendatang.' ?></p></div>
 <?php if ($nextAgenda) : ?>
-  <div class="hello__cd" aria-label="Hari menuju agenda berikutnya"><span><b><?= IdDate::daysUntil($nextAgenda->starts_on) ?></b>hari lagi</span><span><b><?= IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></b>ke puncak</span></div>
+  <div class="hello__cd" aria-label="Hitung mundur"><span title="Menuju agenda berikutnya: <?= h($nextAgenda->title) ?>"><b><?= IdDate::daysUntil($nextAgenda->starts_on) ?></b>hari ke agenda</span><span title="Menuju puncak acara 20 November 2027"><b><?= IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></b>hari ke puncak</span></div>
 <?php endif; ?>
 </section>
 

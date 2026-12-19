@@ -277,7 +277,7 @@ dl.kv dd { margin: 0; color: var(--ink-900); overflow-wrap: anywhere; }
 .hello .tag { color: var(--gold-300); }
 .hello .tag::before { background: linear-gradient(90deg, var(--sky-300), var(--gold-300)); }
 .hello__cd { display: flex; gap: .5rem; }
-.hello__cd span { display: grid; justify-items: center; min-width: 64px; padding: .55rem .5rem; border-radius: 10px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); font: 700 .56rem/1 var(--font-brand); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-300); }
+.hello__cd span { display: grid; justify-items: center; min-width: 64px; padding: .55rem .8rem; text-align: center; white-space: nowrap; border-radius: 10px; background: rgb(255 255 255 / .08); border: 1px solid rgb(255 255 255 / .14); font: 700 .56rem/1 var(--font-brand); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-300); }
 .hello__cd b { font: 600 1.5rem/1.1 var(--font-accent); color: #fff; }
 .dgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 @media (max-width: 1100px) { .dgrid { grid-template-columns: 1fr; } }
