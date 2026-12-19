@@ -1288,3 +1288,14 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .lgapps img[src*="terapan-idcard"] { object-fit: contain; background: #D2D4D6; }
 .place__frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
 @media (max-width: 640px) { .place__map { aspect-ratio: 4 / 3; } }
+
+/* Banner halaman dengan foto: gradasi mengikuti warna banner (navy untuk Sponsorship, putih-gading untuk Agenda dan Identitas Logo) */
+.sphead::before, .pagehead--agenda::before, .lghero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.sphead::before { background-image: linear-gradient(90deg, rgb(1 36 86 / .97) 0%, rgb(1 56 128 / .92) 42%, rgb(3 76 150 / .78) 74%, rgb(4 92 174 / .6) 100%), url("/img/banner-sponsorship.jpg"); }
+.pagehead--agenda::before { background-image: linear-gradient(90deg, rgb(255 255 255 / .98) 0%, rgb(247 250 253 / .94) 42%, rgb(234 244 254 / .72) 76%, rgb(206 230 252 / .5) 100%), url("/img/banner-agenda.jpg"); }
+.lghero::before { background-image: linear-gradient(90deg, rgb(255 255 255 / .98) 0%, rgb(247 250 253 / .93) 45%, rgb(236 245 254 / .9) 78%, rgb(228 241 254 / .82) 100%), url("/img/banner-identitas-logo.jpg"); }
+@media (max-width: 900px) {
+  .sphead::before { background-image: linear-gradient(180deg, rgb(1 36 86 / .96), rgb(1 56 128 / .9)), url("/img/banner-sponsorship.jpg"); }
+  .pagehead--agenda::before { background-image: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(240 247 253 / .92)), url("/img/banner-agenda.jpg"); }
+  .lghero::before { background-image: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(240 247 253 / .93)), url("/img/banner-identitas-logo.jpg"); }
+}
