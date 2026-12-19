@@ -41,6 +41,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <a class="btn btn--ghost" href="<?= h(str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null]))) ?>"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
 <?php if ($canManage) : ?>
     <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
+    <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
     <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>

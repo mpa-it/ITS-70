@@ -39,10 +39,12 @@ final class ContentImporter
 
     /**
      * Baca berkas menjadi rekaman siap simpan + catatan masalah. Tidak menyentuh basis data kecuali membaca.
+     * $includeExisting = true (dipakai Sinkronkan): baris yang kuncinya sudah ada tetap dikembalikan, tidak dilewati.
+     * 'columns' = nama field yang kolomnya ADA di berkas (Sinkronkan hanya membandingkan kolom yang ada).
      *
-     * @return array{records: list<array<string, mixed>>, invalid: list<array{0:int,1:string}>, warnings: list<array{0:int,1:string}>, existing: int, pillarsNew: list<string>, picsNew: list<string>, skippedHeaders: int}
+     * @return array{records: list<array<string, mixed>>, invalid: list<array{0:int,1:string}>, warnings: list<array{0:int,1:string}>, existing: int, pillarsNew: list<string>, picsNew: list<string>, skippedHeaders: int, columns: list<string>}
      */
-    public function parse(string $path, string $ext): array
+    public function parse(string $path, string $ext, bool $includeExisting = false): array
     {
         $rows = match ($ext) {
             'xlsx' => XlsxReader::rows($path, 'Kalender Konten'),
@@ -77,7 +79,10 @@ final class ContentImporter
         $items = $this->fetchTable('Konten.ContentItems');
         $pillarsKnown = array_map('mb_strtolower', $this->fetchTable('Konten.ContentPillars')->find()->all()->extract('name')->toList());
         $picsKnown = array_map('mb_strtolower', $this->fetchTable('Konten.ContentPics')->find()->all()->extract('name')->toList());
-        $out = ['records' => [], 'invalid' => [], 'warnings' => [], 'existing' => 0, 'pillarsNew' => [], 'picsNew' => [], 'skippedHeaders' => 0];
+        $out = [
+            'records' => [], 'invalid' => [], 'warnings' => [], 'existing' => 0, 'pillarsNew' => [], 'picsNew' => [], 'skippedHeaders' => 0,
+            'columns' => array_values(array_unique($map)),
+        ];
         $seen = [];
         for ($i = $start, $n = count($rows); $i < $n; $i++) {
             $line = $i + 1;
@@ -150,7 +155,7 @@ final class ContentImporter
                 continue;
             }
             $seen[$key] = true;
-            if ($items->find()->where(['import_key' => $key])->count() > 0) {
+            if (!$includeExisting && $items->find()->where(['import_key' => $key])->count() > 0) {
                 $out['existing']++;
 
                 continue;

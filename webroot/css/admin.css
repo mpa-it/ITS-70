@@ -556,3 +556,11 @@ dl.kv > div { display: contents; }
 .invqr .qr { justify-self: center; }
 .scan [hidden] { display: none !important; }
 .sysext td:first-child { white-space: nowrap; }
+
+/* Kalender Konten: Sinkronkan (diff nilai lama -> baru) */
+.sync-diff { list-style: none; margin: 0; padding: 0; display: grid; gap: .25rem; font-size: .85rem; }
+.sync-diff del { color: #8C1D18; text-decoration-thickness: 1px; }
+.sync-diff ins { color: #0B5D37; text-decoration: none; font-weight: 700; }
+.sync-tag { display: inline-block; margin-top: .25rem; padding: .15rem .5rem; border-radius: 999px; font: 700 .62rem/1.3 var(--font-brand); letter-spacing: .04em; }
+.sync-tag--info { color: var(--navy-900); background: var(--sky-50); }
+.sync-tag--risk { color: #8C1D18; background: #FCE4E1; }

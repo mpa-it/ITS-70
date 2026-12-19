@@ -17,6 +17,7 @@ $this->assign('title', 'Impor Kalender Konten');
 <div class="card">
     <?= $this->Form->create(null, ['url' => '/admin/konten/impor', 'type' => 'file']) ?>
     <div class="field"><label for="f-file">Berkas XLSX atau CSV <span class="req">*</span></label><input id="f-file" type="file" name="berkas" accept=".xlsx,.csv" required><span class="hint">Maksimal 2 MB. Kolom wajib: Tanggal dan Judul / brief.</span></div>
+    <p class="muted">Ingin <strong>memperbarui</strong> konten yang sudah ada (status, PIC, tautan, judul) atau membuat kalender sama dengan berkas? Gunakan <a href="/admin/konten/sinkron">Sinkronkan dengan berkas</a>.</p>
     <ul class="muted">
       <li>Konten yang sudah ada (tanggal dan judul sama) <strong>dilewati</strong>, tidak ditimpa. Impor ulang aman.</li>
       <li>Pilar dan PIC yang belum ada dibuat otomatis sesuai teks di berkas.</li>

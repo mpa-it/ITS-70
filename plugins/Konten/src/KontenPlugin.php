@@ -20,6 +20,8 @@ class KontenPlugin extends BasePlugin
             $b->connect('/konten/ekspor', $i + ['action' => 'export']);
             $b->connect('/konten/impor', $i + ['action' => 'import']);
             $b->connect('/konten/impor/simpan', $i + ['action' => 'importApply']);
+            $b->connect('/konten/sinkron', $i + ['action' => 'sync']);
+            $b->connect('/konten/sinkron/simpan', $i + ['action' => 'syncApply']);
             $b->connect('/konten/master', $i + ['action' => 'master']);
             $b->connect('/konten/{id}/status', $i + ['action' => 'status'], ['id' => '\d+', 'pass' => ['id']]);
             $b->connect('/konten/{id}/ubah', $i + ['action' => 'edit'], ['id' => '\d+', 'pass' => ['id']]);

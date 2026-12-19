@@ -40,6 +40,10 @@ Admin › Agenda › Ubah: judul, tanggal mulai/selesai, waktu, lokasi, uraian, 
 Status *Akan Datang / Sedang Berlangsung / Selesai* dan bar kemajuan dihitung otomatis dari tanggal (WIB).
 **Jangan menebak** waktu/lokasi: biarkan "Diumumkan panitia" sampai pasti.
 
+### Kalender Konten: impor vs sinkronkan
+- **Impor** (Admin › Kalender Konten › Impor) hanya **menambah** baris baru; baris dengan tanggal+judul sama dilewati, tidak ditimpa.
+- **Sinkronkan** (Admin › Kalender Konten › Sinkronkan; Super Admin dan Admin): unggah XLSX/CSV terbaru, lihat perbedaan (nilai lama → baru), centang yang diterapkan. Mencakup tambah, perbarui (status, PIC, tautan, dst.), **ubah judul** (satu baris berkas + satu konten panel yang tak berpasangan pada tanggal yang sama), dan **sembunyikan** konten yang tak ada di berkas (hapus-lunak, tidak dicentang sejak awal). Perubahan berisiko (mengosongkan isian, menurunkan status dari Terbit) juga tidak dicentang. Hanya kolom yang ada di berkas yang dibandingkan. Konten yang berubah sejak pratinjau dilewati. Tercatat di audit log (`konten.synced`, `konten.updated`, `konten.deleted`). **Ekspor cadangan database dulu** sebelum menerapkan banyak baris.
+
 ### Berita & Galeri
 Medkom menulis → Admin menerbitkan. Foto otomatis diperkecil dan **data lokasi (GPS) dihapus**.
 Pastikan ada izin dari orang yang terlihat jelas di foto (UU PDP).

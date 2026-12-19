@@ -16,6 +16,7 @@ use Konten\Model\Table\ContentItemsTable;
 use Konten\Model\Table\ContentPicsTable;
 use Konten\Model\Table\ContentPillarsTable;
 use Konten\Service\ContentImporter;
+use Konten\Service\ContentSync;
 use LogicException;
 use RuntimeException;
 
@@ -320,6 +321,95 @@ class ItemsController extends AppController
             $r['pillars'],
             $r['pics'],
         ));
+
+        return $this->redirect('/admin/konten?tampil=daftar');
+    }
+
+    /** Sinkronkan: unggah -> rencana perubahan (pratinjau, disimpan sementara & terikat pengguna) -> terapkan yang dipilih. */
+    public function sync(): ?Response
+    {
+        $plan = null;
+        $token = '';
+        if ($this->request->is('post')) {
+            $file = $this->request->getUploadedFile('berkas');
+            $ext = $file ? strtolower(pathinfo((string)$file->getClientFilename(), PATHINFO_EXTENSION)) : '';
+            if ($file === null || $file->getError() !== UPLOAD_ERR_OK) {
+                $this->Flash->error('Pilih berkas XLSX atau CSV terlebih dahulu.');
+            } elseif (!in_array($ext, ['xlsx', 'csv'], true)) {
+                $this->Flash->error('Format tidak didukung. Gunakan XLSX (ekspor kalender) atau CSV (ekspor panel ini).');
+            } elseif ((int)$file->getSize() > self::IMPORT_MAX) {
+                $this->Flash->error('Berkas terlalu besar (maksimal 2 MB).');
+            } else {
+                $tmp = $this->importDir() . bin2hex(random_bytes(8)) . '.' . $ext;
+                $file->moveTo($tmp);
+                try {
+                    $plan = (new ContentSync())->plan($tmp, $ext);
+                    $token = bin2hex(random_bytes(16));
+                    file_put_contents($this->importDir() . $token . '.json', json_encode([
+                        'kind' => 'sync', 'user' => $this->currentUser()->id, 'at' => time(), 'plan' => $plan,
+                        'file' => (string)$file->getClientFilename(),
+                    ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
+                } catch (RuntimeException $e) {
+                    $this->Flash->error($e->getMessage());
+                } finally {
+                    if (is_file($tmp)) {
+                        unlink($tmp);
+                    }
+                }
+            }
+        }
+        $this->set(['plan' => $plan, 'token' => $token]);
+
+        return null;
+    }
+
+    public function syncApply(): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $token = (string)$this->request->getData('token');
+        $path = $this->importDir() . $token . '.json';
+        if (!preg_match('/^[a-f0-9]{32}$/', $token) || !is_file($path)) {
+            $this->Flash->error('Pratinjau kedaluwarsa. Unggah ulang berkas.');
+
+            return $this->redirect('/admin/konten/sinkron');
+        }
+        $saved = json_decode((string)file_get_contents($path), true);
+        unlink($path);
+        if (
+            !is_array($saved) || ($saved['kind'] ?? '') !== 'sync' || (int)($saved['user'] ?? 0) !== $this->currentUser()->id
+            || time() - (int)($saved['at'] ?? 0) > 3600 || !is_array($saved['plan'] ?? null)
+        ) {
+            $this->Flash->error('Pratinjau kedaluwarsa. Unggah ulang berkas.');
+
+            return $this->redirect('/admin/konten/sinkron');
+        }
+        $picked = $this->request->getData('pilih');
+        $selected = is_array($picked)
+            ? array_values(array_filter(array_map('strval', $picked), static fn(string $v): bool => preg_match('/^[uad]\d{1,5}$/', $v) === 1))
+            : [];
+        if ($selected === []) {
+            $this->Flash->error('Tidak ada perubahan yang dipilih. Tidak ada yang disimpan.');
+
+            return $this->redirect('/admin/konten/sinkron');
+        }
+        $r = (new ContentSync())->apply($saved['plan'], $selected);
+        $audit = new AuditLogger();
+        $ip = $this->request->clientIp();
+        foreach ($r['events'] as [$action, $id, $meta]) {
+            $audit->log($action, $this->currentUser()->id, 'ContentItems', $id, $meta, $ip);
+        }
+        $audit->log('konten.synced', $this->currentUser()->id, 'ContentItems', null, [
+            'ditambah' => $r['added'], 'diperbarui' => $r['updated'], 'disembunyikan' => $r['deleted'],
+            'konflik' => count($r['conflicts']), 'gagal' => count($r['failed']), 'file' => (string)($saved['file'] ?? ''),
+        ], $ip);
+        $msg = sprintf('Sinkronisasi selesai: %d ditambah, %d diperbarui, %d disembunyikan.', $r['added'], $r['updated'], $r['deleted']);
+        if ($r['conflicts'] !== []) {
+            $msg .= ' Dilewati karena sudah berubah sejak pratinjau: ' . implode('; ', array_slice($r['conflicts'], 0, 5)) . '.';
+        }
+        if ($r['failed'] !== []) {
+            $msg .= ' Gagal disimpan: ' . implode('; ', array_slice($r['failed'], 0, 5)) . '.';
+        }
+        $this->Flash->{$r['conflicts'] === [] && $r['failed'] === [] ? 'success' : 'warning'}($msg);
 
         return $this->redirect('/admin/konten?tampil=daftar');
     }
