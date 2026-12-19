@@ -33,7 +33,7 @@ class KontenTest extends AppTestCase
         $this->assertRedirectContains('/admin/masuk');
     }
 
-    public function testMedkomCanViewEditAndDeleteButNotCreate(): void
+    public function testMedkomCanViewAndEditButNotCreateDeleteOrArchive(): void
     {
         $i = $this->item();
         $this->loginAs($this->makeUser('medkom'));
@@ -53,11 +53,14 @@ class KontenTest extends AppTestCase
         $this->assertSame(0, $this->getTableLocator()->get('Konten.ContentItems')->find()->where(['title' => 'Konten Baru'])->count());
         $this->get('/admin/konten/' . $i->id . '/ubah');
         $this->assertResponseOk();
-        $this->assertResponseContains('Hapus konten');
+        $this->assertResponseNotContains('Hapus konten');
+        $this->assertResponseNotContains('Arsipkan konten');
         $this->post('/admin/konten/' . $i->id . '/hapus', ['back' => '/admin/konten']);
-        $this->assertRedirect('/admin/konten');
-        $this->assertNotNull($this->getTableLocator()->get('Konten.ContentItems')->get($i->id)->deleted, 'Medkom boleh menghapus (hapus-lunak)');
-        $this->assertSame(1, $this->getTableLocator()->get('AuditLogs')->find()->where(['action' => 'konten.deleted'])->count());
+        $this->assertResponseCode(403);
+        $this->post('/admin/konten/' . $i->id . '/arsip', ['back' => '/admin/konten']);
+        $this->assertResponseCode(403);
+        $this->assertNull($this->getTableLocator()->get('Konten.ContentItems')->get($i->id)->deleted, 'Medkom tidak boleh menghapus');
+        $this->assertSame(0, $this->getTableLocator()->get('AuditLogs')->find()->where(['action' => 'konten.deleted'])->count());
     }
 
     public function testAdminCreatesValidatesAndSoftDeletes(): void
@@ -69,11 +72,11 @@ class KontenTest extends AppTestCase
         $this->assertResponseContains('Platform tidak valid');
         $this->assertResponseContains('Status tidak valid');
         $this->assertResponseContains('Tanggal tidak valid');
-        $this->post('/admin/konten/baru', $this->data(['title' => 'Mass', 'deleted' => '2020-01-01', 'version' => 9, 'id' => 77]));
+        $this->post('/admin/konten/baru', $this->data(['title' => 'Mass', 'deleted' => '2020-01-01', 'version' => 9, 'id' => 987654]));
         $m = $this->getTableLocator()->get('Konten.ContentItems')->find()->where(['title' => 'Mass'])->firstOrFail();
         $this->assertNull($m->get('deleted'));
         $this->assertSame(1, $m->version);
-        $this->assertNotSame(77, $m->id);
+        $this->assertNotSame(987654, $m->id);
         $this->get('/admin/konten/' . $m->id . '/hapus');
         $this->assertResponseCode(405);
         $this->post('/admin/konten/' . $m->id . '/hapus');
@@ -137,7 +140,7 @@ class KontenTest extends AppTestCase
         $this->assertResponseOk();
     }
 
-    public function testCalendarCardShowsStatusDotMatchingLegendAndRowHasDeleteForEveryone(): void
+    public function testCalendarCardShowsStatusDotMatchingLegendAndOnlyAdminSeesRowDelete(): void
     {
         $i = $this->item();
         $this->loginAs($this->makeUser('medkom'));
@@ -147,7 +150,16 @@ class KontenTest extends AppTestCase
         $this->assertMatchesRegularExpression('#class="chipc chipc--draft[^"]*"[^>]*><span class="chipc__k"><i class="dot dot--draft" aria-hidden="true"></i>#', $body);
         $this->assertStringContainsString('<p class="legend"', $body);
         $this->get('/admin/konten?tampil=daftar&bulan=2027-08');
+        $this->assertResponseNotContains('/admin/konten/' . $i->id . '/hapus');
+    }
+
+    public function testAdminRowHasArchiveAndDelete(): void
+    {
+        $i = $this->item();
+        $this->loginFully('admin');
+        $this->get('/admin/konten?tampil=daftar&bulan=2027-08');
         $this->assertResponseContains('/admin/konten/' . $i->id . '/hapus');
+        $this->assertResponseContains('/admin/konten/' . $i->id . '/arsip');
     }
 
     public function testMedkomCanPreviewAndApplyImport(): void

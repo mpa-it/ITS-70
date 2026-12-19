@@ -12,6 +12,9 @@
  * @var array<int, string> $pillars
  * @var array<int, string> $pics
  * @var bool $canManage
+ * @var bool $canImport
+ * @var bool $isIts
+ * @var list<string> $scopeNames
  */
 use App\Service\IdDate;
 use Cake\I18n\Date;
@@ -39,15 +42,22 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
   </div>
   <div class="ph__actions">
     <a class="btn btn--ghost" href="<?= h(str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null]))) ?>"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
+<?php if ($canImport) : ?>
     <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
     <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
+<?php endif; ?>
 <?php if ($canManage) : ?>
+    <a class="btn btn--ghost" href="/admin/konten/templat"><?= $this->Icon->i('download') ?>Templat Excel</a>
+    <a class="btn btn--ghost" href="/admin/konten/arsip"><?= $this->Icon->i('layers') ?>Arsip</a>
     <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>
   </div>
 </header>
 
+<?php if ($isIts) : ?>
+<div class="card"><p class="muted" style="margin:0"><?= $scopeNames ? 'Menampilkan hanya konten PIC: <strong>' . h(implode(', ', $scopeNames)) . '</strong>.' : '<strong>Akun Anda belum ditautkan ke PIC mana pun.</strong> Hubungi Admin untuk menautkan akun ini di Kalender Konten → Pilar &amp; PIC.' ?></p></div>
+<?php endif; ?>
 <div class="stats">
   <a class="stat" href="/admin/konten?tampil=daftar"><span class="stat__top">Total konten<span class="stat__ico"><?= $this->Icon->i('layers') ?></span></span><span class="stat__num"><?= (int)$stats['total'] ?></span><span class="stat__note">Seluruh jadwal</span></a>
   <a class="stat stat--ok" href="/admin/konten?tampil=daftar&amp;status=published"><span class="stat__top">Terbit<span class="stat__ico"><?= $this->Icon->i('check') ?></span></span><span class="stat__num"><?= (int)$stats['published'] ?></span><span class="stat__note"><?= $pct ?>% dari total</span></a>
@@ -67,9 +77,11 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
   <label><span class="visually-hidden">Kanal</span><select name="kanal"><option value="">Semua kanal</option><?php foreach (ContentItem::CHANNELS as $k => $n) :
         ?><option value="<?= h($k) ?>"<?= $f['kanal'] === $k ? ' selected' : '' ?>><?= h($n) ?></option><?php
                                                                                                              endforeach; ?></select></label>
+<?php if (!$isIts) : ?>
   <label><span class="visually-hidden">PIC</span><select name="pic"><option value="">Semua PIC</option><?php foreach ($pics as $id => $n) :
         ?><option value="<?= (int)$id ?>"<?= $f['pic'] === $id ? ' selected' : '' ?>><?= h($n) ?></option><?php
                                                                                                        endforeach; ?></select></label>
+<?php endif; ?>
   <button class="btn" type="submit"><?= $this->Icon->i('filter') ?>Terapkan</button>
 <?php if ($hasFilter) : ?>
   <a class="toolbar__reset" href="<?= h($url(['q' => null, 'pilar' => null, 'status' => null, 'kanal' => null, 'pic' => null, 'lewat' => null])) ?>">Hapus filter</a>
@@ -161,7 +173,10 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
         </td>
         <td class="rowact">
           <a href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>">Ubah</a>
-            <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Hapus "' . $i->title . '" dari Kalender Konten? Konten disembunyikan (hapus-lunak) dan tercatat di audit log.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Hapus</button><?= $this->Form->end() ?>
+            <?php if ($canManage) : ?>
+                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/arsip', 'data-confirm' => 'Arsipkan "' . $i->title . '"? Konten pindah ke Arsip dan bisa dikembalikan.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn" type="submit">Arsipkan</button><?= $this->Form->end() ?>
+                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Hapus "' . $i->title . '" dari Kalender Konten? Konten disembunyikan (hapus-lunak) dan tercatat di audit log.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Hapus</button><?= $this->Form->end() ?>
+            <?php endif; ?>
         </td>
       </tr>
         <?php endforeach; ?>

@@ -57,7 +57,7 @@ final class ContentSync
         /** @var array<string, \Konten\Model\Entity\ContentItem> $liveByKey */
         $liveByKey = [];
         $extraLive = [];
-        foreach ($items->find()->where(['deleted IS' => null])->orderBy(['id' => 'ASC'])->all() as $it) {
+        foreach ($items->find()->where(['deleted IS' => null, 'archived IS' => null])->orderBy(['id' => 'ASC'])->all() as $it) {
             if (!$it instanceof ContentItem) {
                 continue;
             }
@@ -197,7 +197,7 @@ final class ContentSync
                 $label = (string)$u['date'] . ' · ' . (string)$u['title'];
                 try {
                     $item = $items->get((int)$u['item_id']);
-                    if ($item->get('deleted') !== null || (int)$item->get('version') !== (int)$u['version']) {
+                    if ($item->get('deleted') !== null || $item->get('archived') !== null || (int)$item->get('version') !== (int)$u['version']) {
                         $res['conflicts'][] = $label;
 
                         continue;
@@ -239,7 +239,7 @@ final class ContentSync
                 $label = (string)$d['date'] . ' · ' . (string)$d['title'];
                 try {
                     $item = $items->get((int)$d['item_id']);
-                    if ($item->get('deleted') !== null || (int)$item->get('version') !== (int)$d['version']) {
+                    if ($item->get('deleted') !== null || $item->get('archived') !== null || (int)$item->get('version') !== (int)$d['version']) {
                         $res['conflicts'][] = $label;
 
                         continue;

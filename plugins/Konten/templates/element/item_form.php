@@ -64,7 +64,9 @@ endif; ?>
     </fieldset>
     <div class="field full"><label for="f-format">Detail kanal / format</label><input id="f-format" name="format_detail" type="text" maxlength="200" value="<?= $v($item->format_detail) ?>"><span class="hint">Mis. carousel 5 slide, reels 30 detik.</span></div>
     <fieldset class="field full"><legend class="lbl-like">PIC</legend>
-      <?php if ($picOpts === []) :
+      <?php if (!empty($lockPic)) :
+            ?><span class="hint">PIC: <?= h(implode(', ', array_map(static fn(int $pid): string => $allPics[$pid] ?? '', $chosenPic)) ?: '–') ?>. Perubahan PIC dilakukan oleh Admin.</span><?php
+      elseif ($picOpts === []) :
             ?><span class="hint">Belum ada PIC. Tambahkan di menu Pilar &amp; PIC.</span><?php
       else :
             ?><div class="picks"><?php foreach ($picOpts as $id => $n) :

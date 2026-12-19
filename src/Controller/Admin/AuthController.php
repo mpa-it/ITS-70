@@ -130,7 +130,11 @@ class AuthController extends AppController
         $users->saveOrFail($user);
         (new AuditLogger())->log('login.success', $user->id, 'Users', $user->id, ['method' => $method], $this->request->clientIp());
 
-        return $this->redirect($user->role === User::ROLE_SCANNER ? '/admin/bukber/pindai' : '/admin');
+        return $this->redirect(match ($user->role) {
+            User::ROLE_SCANNER => '/admin/bukber/pindai',
+            User::ROLE_MEDKOM_ITS => '/admin/konten',
+            default => '/admin',
+        });
     }
 
     public function logout(): ?Response

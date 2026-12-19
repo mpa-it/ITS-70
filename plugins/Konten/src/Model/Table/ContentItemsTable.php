@@ -101,9 +101,12 @@ class ContentItemsTable extends Table
         $entity->set('version', (int)$expected + 1);
     }
 
-    public function getLive(int $id): ContentItem
+    /** Konten aktif (tidak dihapus dan tidak diarsipkan); $archived = true untuk konten yang diarsipkan. */
+    public function getLive(int $id, bool $archived = false): ContentItem
     {
-        $i = $this->find()->where(['ContentItems.id' => $id, 'ContentItems.deleted IS' => null])->first();
+        $q = $this->find()->where(['ContentItems.id' => $id, 'ContentItems.deleted IS' => null]);
+        $q->where($archived ? ['ContentItems.archived IS NOT' => null] : ['ContentItems.archived IS' => null]);
+        $i = $q->first();
         if (!$i instanceof ContentItem) {
             throw new RecordNotFoundException('Konten tidak ditemukan.');
         }

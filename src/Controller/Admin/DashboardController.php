@@ -24,11 +24,14 @@ class DashboardController extends AppController
         if ($user->role === User::ROLE_SCANNER) {
             return $this->redirect('/admin/bukber/pindai');
         }
+        if ($user->role === User::ROLE_MEDKOM_ITS) {
+            return $this->redirect('/admin/konten');
+        }
         $mgr = in_array($user->role, ['super_admin', 'admin'], true);
         $sa = $user->role === 'super_admin';
         $today = new Date(Clock::now()->setTimezone('Asia/Jakarta')->format('Y-m-d'));
         $items = $this->fetchTable('Konten.ContentItems');
-        $live = $items->find()->where(['deleted IS' => null]);
+        $live = $items->find()->where(['deleted IS' => null, 'archived IS' => null]);
         $open = ['status NOT IN' => ['published', 'postponed']];
 
         $kpi = [

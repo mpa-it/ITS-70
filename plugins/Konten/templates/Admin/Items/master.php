@@ -3,9 +3,10 @@
  * @var \App\View\AppView $this
  * @var list<array{e:\Konten\Model\Entity\ContentPillar, n:int}> $pillars
  * @var list<array{e:\Konten\Model\Entity\ContentPic, n:int}> $pics
+ * @var array<int, string> $its
  */
 $this->assign('title', 'Pilar & PIC');
-$block = function (string $kind, string $title, string $desc, array $rows): void {
+$block = function (string $kind, string $title, string $desc, array $rows) use ($its): void {
     ?>
 <div class="card">
   <div class="card__head"><h2><?= h($title) ?></h2><p><?= h($desc) ?></p></div>
@@ -31,6 +32,16 @@ $block = function (string $kind, string $title, string $desc, array $rows): void
         <input type="hidden" name="jenis" value="<?= h($kind) ?>"><input type="hidden" name="id" value="<?= (int)$e->id ?>"><input type="hidden" name="active" value="<?= $e->active ? '0' : '1' ?>">
         <button class="linkbtn" type="submit"><?= $e->active ? 'Nonaktifkan' : 'Aktifkan' ?></button>
             <?= $this->Form->end() ?>
+            <?php if ($kind === 'pic') : ?>
+                <?= $this->Form->create(null, ['url' => '/admin/konten/master']) ?>
+        <input type="hidden" name="jenis" value="pic"><input type="hidden" name="id" value="<?= (int)$e->id ?>">
+        <label class="visually-hidden" for="u-<?= (int)$e->id ?>">Akun Medkom ITS untuk <?= h($e->name) ?></label>
+        <select id="u-<?= (int)$e->id ?>" name="user_id"><option value="0">Tanpa akun Medkom ITS</option><?php foreach ($its as $uid => $label) :
+            ?><option value="<?= (int)$uid ?>"<?= (int)$e->user_id === $uid ? ' selected' : '' ?>><?= h($label) ?></option><?php
+                      endforeach; ?></select>
+        <button class="btn btn--ghost btn--sm" type="submit">Tautkan</button>
+                <?= $this->Form->end() ?>
+            <?php endif; ?>
       <span class="mlist__n"><?= (int)$row['n'] ?> konten<?= $e->active ? '' : ' · nonaktif' ?></span>
     </li>
         <?php endforeach; ?>
@@ -46,5 +57,5 @@ $block = function (string $kind, string $title, string $desc, array $rows): void
 </header>
 <div class="dgrid">
   <?php $block('pilar', 'Pilar', 'Kategori konten (mis. Event Hype, #SambungRasa).', $pillars); ?>
-  <?php $block('pic', 'PIC', 'Penanggung jawab konten.', $pics); ?>
+  <?php $block('pic', 'PIC', 'Penanggung jawab konten. Akun berperan Medkom ITS hanya melihat konten PIC yang ditautkan ke akunnya.', $pics); ?>
 </div>
