@@ -21,8 +21,8 @@ use LogicException;
 use RuntimeException;
 
 /**
- * Kalender Konten. Super Admin + Admin: semua aksi. Medkom: lihat, ubah, ubah status, ekspor (RequestPolicy);
- * Medkom tidak dapat menambah, menghapus, mengimpor, atau mengelola pilar/PIC.
+ * Kalender Konten. Semua staf (termasuk Medkom): lihat, ubah, ubah status, hapus (sembunyikan), ekspor, impor, sinkronkan.
+ * Hanya Super Admin + Admin: menambah satu per satu dan mengelola pilar/PIC (RequestPolicy).
  */
 class ItemsController extends AppController
 {
@@ -173,7 +173,7 @@ class ItemsController extends AppController
         $item->setAccess('deleted', true);
         $t->saveOrFail($item);
         (new AuditLogger())->log('konten.deleted', $this->currentUser()->id, 'ContentItems', $item->id, [], $this->request->clientIp());
-        $this->Flash->success('Konten disembunyikan (hapus-lunak).');
+        $this->Flash->success('Konten dihapus dari kalender (hapus-lunak, tercatat di audit log).');
 
         return $this->redirect($this->backUrl());
     }

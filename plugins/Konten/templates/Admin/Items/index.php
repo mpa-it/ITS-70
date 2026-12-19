@@ -39,9 +39,9 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
   </div>
   <div class="ph__actions">
     <a class="btn btn--ghost" href="<?= h(str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null]))) ?>"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
-<?php if ($canManage) : ?>
     <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
     <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
+<?php if ($canManage) : ?>
     <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>
@@ -118,7 +118,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
         endif; ?></div>
         <?php foreach (array_slice($list, 0, 3) as $i) :
             $ch = $i->channelList(); ?>
-      <a class="chipc chipc--<?= h($i->status) ?><?= $i->isOverdue($today) ? ' chipc--overdue' : '' ?>" href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>" title="<?= h($i->title) ?> · <?= h(ContentItem::STATUSES[$i->status] ?? $i->status) ?>"><span class="chipc__k"><?= $ch ? '<span class="kn kn--' . h($ch[0]) . '">' . h($ch[0]) . '</span>' : '' ?><?= count($ch) > 1 ? '+' . (count($ch) - 1) . ' kanal' : '' ?></span><span class="chipc__t"><?= h($i->title) ?><span class="visually-hidden"> (<?= h(ContentItem::STATUSES[$i->status] ?? $i->status) ?>)</span></span></a>
+      <a class="chipc chipc--<?= h($i->status) ?><?= $i->isOverdue($today) ? ' chipc--overdue' : '' ?>" href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>" title="<?= h($i->title) ?> · <?= h(ContentItem::STATUSES[$i->status] ?? $i->status) ?>"><span class="chipc__k"><i class="dot dot--<?= h($i->status) ?>" aria-hidden="true"></i><?= $ch ? '<span class="kn kn--' . h($ch[0]) . '">' . h($ch[0]) . '</span>' : '' ?><?= count($ch) > 1 ? '+' . (count($ch) - 1) . ' kanal' : '' ?></span><span class="chipc__t"><?= h($i->title) ?><span class="visually-hidden"> (<?= h(ContentItem::STATUSES[$i->status] ?? $i->status) ?>)</span></span></a>
         <?php endforeach; ?>
         <?php if (count($list) > 3) :
             ?><a class="cal__more" href="<?= h($url(['tampil' => 'daftar', 'tanggal' => $key])) ?>">+<?= count($list) - 3 ?> lainnya</a><?php
@@ -161,9 +161,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
         </td>
         <td class="rowact">
           <a href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>">Ubah</a>
-            <?php if ($canManage) : ?>
-                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Sembunyikan "' . $i->title . '" dari kalender? Data tidak dihapus permanen.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?>
-            <?php endif; ?>
+            <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Hapus "' . $i->title . '" dari Kalender Konten? Konten disembunyikan (hapus-lunak) dan tercatat di audit log.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Hapus</button><?= $this->Form->end() ?>
         </td>
       </tr>
         <?php endforeach; ?>

@@ -564,3 +564,4 @@ dl.kv > div { display: contents; }
 .sync-tag { display: inline-block; margin-top: .25rem; padding: .15rem .5rem; border-radius: 999px; font: 700 .62rem/1.3 var(--font-brand); letter-spacing: .04em; }
 .sync-tag--info { color: var(--navy-900); background: var(--sky-50); }
 .sync-tag--risk { color: #8C1D18; background: #FCE4E1; }
+.chipc__k .dot { flex: none; }

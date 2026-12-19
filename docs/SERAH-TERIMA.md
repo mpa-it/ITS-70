@@ -24,7 +24,7 @@ Sponsorship (+formulir), Susunan Panitia, Kebijakan Privasi, undangan pribadi `/
 |---|---|---|
 | Super Admin | semua, termasuk Akun Staf, Proposal, Audit Log, nilai rekening | wajib |
 | Admin | agenda, undangan Bukber & pemindai, panitia, konten, berita/galeri, identitas logo, sponsorship, pengaturan | wajib |
-| Medkom | Kalender Konten, Berita & Galeri (berita masuk "Siap ditinjau") | tidak |
+| Medkom | Kalender Konten (lihat, ubah, ubah status, hapus, ekspor, impor, sinkronkan; **tidak** menambah satu per satu dan tidak mengelola Pilar & PIC), Berita & Galeri (berita masuk "Siap ditinjau") | tidak |
 | Petugas Check-in | **hanya** layar Pindai QR (tanpa no. WA/email tamu) | tidak |
 
 Masuk: email + kata sandi, atau **Masuk dengan Google** (hanya email staf terdaftar).
@@ -42,7 +42,7 @@ Status *Akan Datang / Sedang Berlangsung / Selesai* dan bar kemajuan dihitung ot
 
 ### Kalender Konten: impor vs sinkronkan
 - **Impor** (Admin › Kalender Konten › Impor) hanya **menambah** baris baru; baris dengan tanggal+judul sama dilewati, tidak ditimpa.
-- **Sinkronkan** (Admin › Kalender Konten › Sinkronkan; Super Admin dan Admin): unggah XLSX/CSV terbaru, lihat perbedaan (nilai lama → baru), centang yang diterapkan. Mencakup tambah, perbarui (status, PIC, tautan, dst.), **ubah judul** (satu baris berkas + satu konten panel yang tak berpasangan pada tanggal yang sama), dan **sembunyikan** konten yang tak ada di berkas (hapus-lunak, tidak dicentang sejak awal). Perubahan berisiko (mengosongkan isian, menurunkan status dari Terbit) juga tidak dicentang. Hanya kolom yang ada di berkas yang dibandingkan. Konten yang berubah sejak pratinjau dilewati. Tercatat di audit log (`konten.synced`, `konten.updated`, `konten.deleted`). **Ekspor cadangan database dulu** sebelum menerapkan banyak baris.
+- **Sinkronkan** (Admin › Kalender Konten › Sinkronkan; semua staf termasuk Medkom): unggah XLSX/CSV terbaru, lihat perbedaan (nilai lama → baru), centang yang diterapkan. Mencakup tambah, perbarui (status, PIC, tautan, dst.), **ubah judul** (satu baris berkas + satu konten panel yang tak berpasangan pada tanggal yang sama), dan **sembunyikan** konten yang tak ada di berkas (hapus-lunak, tidak dicentang sejak awal). Perubahan berisiko (mengosongkan isian, menurunkan status dari Terbit) juga tidak dicentang. Hanya kolom yang ada di berkas yang dibandingkan. Konten yang berubah sejak pratinjau dilewati. Tercatat di audit log (`konten.synced`, `konten.updated`, `konten.deleted`). **Ekspor cadangan database dulu** sebelum menerapkan banyak baris.
 
 ### Berita & Galeri
 Medkom menulis → Admin menerbitkan. Foto otomatis diperkecil dan **data lokasi (GPS) dihapus**.

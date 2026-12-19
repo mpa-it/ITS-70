@@ -13,3 +13,13 @@ $this->assign('title', 'Ubah konten');
   endif; ?></div>
 </header>
 <div class="card"><?= $this->Form->create($item, ['url' => '/admin/konten/' . (int)$item->id . '/ubah']) ?><?= $this->element('Konten.item_form', ['item' => $item]) ?><?= $this->Form->end() ?></div>
+<?php if (!$item->isNew()) : ?>
+<div class="card">
+  <h2>Hapus konten</h2>
+  <p class="muted">Konten hilang dari kalender dan daftar. Datanya tidak dihapus permanen (hapus-lunak) dan tercatat di audit log.</p>
+    <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$item->id . '/hapus', 'data-confirm' => 'Hapus "' . $item->title . '" dari Kalender Konten?']) ?>
+  <input type="hidden" name="back" value="<?= h($back) ?>">
+  <button class="btn btn--danger" type="submit"><?= $this->Icon->i('trash') ?>Hapus konten</button>
+    <?= $this->Form->end() ?>
+</div>
+<?php endif; ?>

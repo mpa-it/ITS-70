@@ -47,9 +47,8 @@ final class RequestPolicy implements RequestPolicyInterface
         'Admin/Content' => ['edit' => [self::SA, self::AD]],
         'Admin/Items' => [
             'index' => self::AUTH, 'edit' => self::AUTH, 'status' => self::AUTH, 'export' => self::AUTH,
-            'add' => [self::SA, self::AD], 'delete' => [self::SA, self::AD],
-            'import' => [self::SA, self::AD], 'importApply' => [self::SA, self::AD], 'master' => [self::SA, self::AD],
-            'sync' => [self::SA, self::AD], 'syncApply' => [self::SA, self::AD],
+            'add' => [self::SA, self::AD], 'master' => [self::SA, self::AD],
+            'delete' => self::AUTH, 'import' => self::AUTH, 'importApply' => self::AUTH, 'sync' => self::AUTH, 'syncApply' => self::AUTH,
         ],
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::ANY, 'google' => self::PUBLIC, 'googleCallback' => self::PUBLIC],

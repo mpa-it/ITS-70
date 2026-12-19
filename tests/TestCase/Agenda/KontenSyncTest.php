@@ -191,12 +191,14 @@ class KontenSyncTest extends AppTestCase
         $this->assertCount(0, array_filter($p['updates'], static fn(array $u): bool => $u['date'] === '2026-12-25'), 'catatan/CTA tidak dikosongkan karena kolomnya tidak ada');
     }
 
-    public function testHttpFlowRequiresAdminAndWritesAudit(): void
+    public function testHttpFlowRequiresLoginAndMedkomMayUseItAndWritesAudit(): void
     {
         $this->seed();
+        $this->get('/admin/konten/sinkron');
+        $this->assertRedirectContains('/admin/masuk');
         $this->loginAs($this->makeUser('medkom'));
         $this->get('/admin/konten/sinkron');
-        $this->assertResponseCode(403);
+        $this->assertResponseOk();
 
         $this->_session = [];
         $_SESSION = [];

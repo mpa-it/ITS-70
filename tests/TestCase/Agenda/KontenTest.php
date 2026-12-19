@@ -6,6 +6,7 @@ namespace App\Test\TestCase\Agenda;
 use App\Test\TestCase\AppTestCase;
 use Konten\Model\Entity\ContentItem;
 use Konten\Service\ContentImporter;
+use Laminas\Diactoros\UploadedFile;
 
 class KontenTest extends AppTestCase
 {
@@ -32,7 +33,7 @@ class KontenTest extends AppTestCase
         $this->assertRedirectContains('/admin/masuk');
     }
 
-    public function testMedkomCanViewAndEditButNotCreateOrDelete(): void
+    public function testMedkomCanViewEditAndDeleteButNotCreate(): void
     {
         $i = $this->item();
         $this->loginAs($this->makeUser('medkom'));
@@ -44,14 +45,19 @@ class KontenTest extends AppTestCase
         $this->assertResponseCode(403);
         $this->post('/admin/konten/baru', $this->data());
         $this->assertResponseCode(403);
-        $this->post('/admin/konten/' . $i->id . '/hapus');
-        $this->assertResponseCode(403);
         $this->post('/admin/konten/' . $i->id . '/ubah', $this->data(['title' => 'Diubah Medkom', 'status' => 'review', 'version' => $i->version]));
         $this->assertRedirect('/admin/konten');
         $row = $this->getTableLocator()->get('Konten.ContentItems')->get($i->id);
         $this->assertSame('Diubah Medkom', $row->title);
         $this->assertSame('review', $row->status);
         $this->assertSame(0, $this->getTableLocator()->get('Konten.ContentItems')->find()->where(['title' => 'Konten Baru'])->count());
+        $this->get('/admin/konten/' . $i->id . '/ubah');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Hapus konten');
+        $this->post('/admin/konten/' . $i->id . '/hapus', ['back' => '/admin/konten']);
+        $this->assertRedirect('/admin/konten');
+        $this->assertNotNull($this->getTableLocator()->get('Konten.ContentItems')->get($i->id)->deleted, 'Medkom boleh menghapus (hapus-lunak)');
+        $this->assertSame(1, $this->getTableLocator()->get('AuditLogs')->find()->where(['action' => 'konten.deleted'])->count());
     }
 
     public function testAdminCreatesValidatesAndSoftDeletes(): void
@@ -112,7 +118,7 @@ class KontenTest extends AppTestCase
         $this->assertResponseContains('Pilih minimal satu kanal');
     }
 
-    public function testMedkomCanChangeStatusButNotImportOrManageMaster(): void
+    public function testMedkomCanChangeStatusAndImportButNotManageMaster(): void
     {
         $i = $this->item();
         $this->loginAs($this->makeUser('medkom'));
@@ -121,12 +127,46 @@ class KontenTest extends AppTestCase
         $this->assertSame('published', $this->getTableLocator()->get('Konten.ContentItems')->get($i->id)->status);
         $this->post('/admin/konten/' . $i->id . '/status', ['status' => 'review', 'version' => $i->version]);
         $this->assertSame('published', $this->getTableLocator()->get('Konten.ContentItems')->get($i->id)->status, 'versi basi ditolak');
-        foreach (['/admin/konten/impor', '/admin/konten/master'] as $u) {
+        $this->get('/admin/konten/master');
+        $this->assertResponseCode(403);
+        foreach (['/admin/konten/impor', '/admin/konten/sinkron'] as $u) {
             $this->get($u);
-            $this->assertResponseCode(403);
+            $this->assertResponseOk();
         }
         $this->get('/admin/konten/ekspor');
         $this->assertResponseOk();
+    }
+
+    public function testCalendarCardShowsStatusDotMatchingLegendAndRowHasDeleteForEveryone(): void
+    {
+        $i = $this->item();
+        $this->loginAs($this->makeUser('medkom'));
+        $this->get('/admin/konten?bulan=2027-08');
+        $this->assertResponseOk();
+        $body = (string)$this->_response->getBody();
+        $this->assertMatchesRegularExpression('#class="chipc chipc--draft[^"]*"[^>]*><span class="chipc__k"><i class="dot dot--draft" aria-hidden="true"></i>#', $body);
+        $this->assertStringContainsString('<p class="legend"', $body);
+        $this->get('/admin/konten?tampil=daftar&bulan=2027-08');
+        $this->assertResponseContains('/admin/konten/' . $i->id . '/hapus');
+    }
+
+    public function testMedkomCanPreviewAndApplyImport(): void
+    {
+        $csv = TMP . 'uji-medkom-impor.csv';
+        file_put_contents($csv, "Tanggal,Judul / brief,Status\n2027-09-05,Konten dari Medkom,Belum Mulai\n");
+        $this->loginAs($this->makeUser('medkom'));
+        $this->configRequest(['files' => ['berkas' => new UploadedFile($csv, (int)filesize($csv), UPLOAD_ERR_OK, 'm.csv', 'text/csv')]]);
+        $this->post('/admin/konten/impor');
+        $this->assertResponseOk();
+        preg_match('/name="token" value="([a-f0-9]{32})"/', (string)$this->_response->getBody(), $m);
+        $this->assertNotEmpty($m);
+        $this->replaceRequest([]);
+        $this->post('/admin/konten/impor/simpan', ['token' => $m[1]]);
+        $this->assertRedirectContains('/admin/konten');
+        $this->assertSame(1, $this->getTableLocator()->get('Konten.ContentItems')->find()->where(['title' => 'Konten dari Medkom'])->count());
+        if (is_file($csv)) {
+            unlink($csv);
+        }
     }
 
     public function testExportIsCsvWithBomAndNeutralisesFormulas(): void
