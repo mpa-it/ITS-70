@@ -67,6 +67,15 @@ cd ~/its70/stagits-its70 && /opt/alt/php83/usr/bin/php bin/cake.php migrations m
 
 Setelah memasang paket, verifikasi dari luar (CSS `?v=<md5 10 huruf>` harus cocok dengan berkas di repo, isi halaman, `/health`).
 
+### Konektor Hostinger (bila tersedia di sesi: alat `Hostinger_Connector`)
+Dipakai 19 Des 2026 untuk memasang pembaruan Kalender Konten langsung ke server. Cara yang terbukti aman:
+1. **Baca dulu:** `hosting_websites_list`, `hosting_files_info`, `hosting_files_list` (domain `tekniksipilits70th.com`; jalur relatif terhadap home `~`).
+2. **Bandingkan hash** berkas server dengan commit sebelumnya lewat `hosting_shell_run` (`sha256sum`). Bila identik, pembaruan dipasang sebagai **tambalan** (`git diff <lama> HEAD`).
+3. **Cadangkan** berkas yang akan diubah ke `~/its70/cadangan-rilis/<tanggal>-<nama>/` (di luar folder publik).
+4. Kirim tambalan dengan `hosting_files_write` ke folder cadangan itu, jalankan `patch -p1 --dry-run`, baru `patch -p1`; CSS publik ditambal terpisah (`~/domains/tekniksipilits70th.com/public_html/css/`).
+5. **Verifikasi hash akhir = hash repo**, `php -l`, bersihkan `tmp/cache/views` dan `tmp/cache/persistent`, lalu uji dari luar (`/health`, halaman publik, `/admin/konten` mengalihkan ke login).
+Aturan: akun Hostinger ini juga menampung website lain (`multipowerabadi.co.id`, `sigaptest`...), **jangan menyentuhnya**; jangan menyentuh `config/.env`, `uploads`, atau data; jangan memakai `hostinger up`/`hosting_deploy` (menimpa isi situs); berkas > 5 MB lewat `hosting_files_start-upload`. Perubahan skema tetap lewat `migrations migrate` (SSH/`hosting_shell_run`).
+
 ### Jebakan yang pernah terjadi (jangan diulang)
 - **Chat mengubah teks berawalan `www.` menjadi tautan markdown** saat pengguna menyalin perintah SSH (`[www…](https://…)`), sehingga perintah salah. Pecah nama domain lewat variabel: `D=tekniksipilits70th; h=www.$D.com`.
 - **Ketik ulang IP dengan teliti:** pernah salah `149.79.28.6` (benar `145.79.28.6`). Verifikasi DNS dari luar setelah setiap perubahan.
