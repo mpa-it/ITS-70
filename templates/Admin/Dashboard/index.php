@@ -57,7 +57,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
     </div>
 
     <div class="card">
-      <div class="card__head"><h2>Sebaran konten per bulan</h2><p><span class="dot dot--published"></span> terbit · <span class="dot dot--draft"></span> lainnya · <span class="dot dot--postponed"></span> ditunda</p></div>
+      <div class="card__head"><h2>Sebaran konten per bulan</h2><p><i class="chartkey chartkey--pub"></i>terbit · <i class="chartkey chartkey--rest"></i>lainnya · <i class="chartkey chartkey--post"></i>ditunda</p></div>
 <?php if ($chart === []) : ?>
       <p class="muted">Belum ada konten.</p>
 <?php else : ?>
