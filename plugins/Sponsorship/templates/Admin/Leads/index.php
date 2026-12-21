@@ -31,8 +31,10 @@ $deal = ($counts['deal'] ?? 0) + ($counts['paid'] ?? 0);
   <div><p class="ph__crumb">Sponsorship</p><h1>Calon Sponsor</h1>
   <p class="ph__sub">Masuk dari formulir di halaman Sponsorship. Narahubung menindaklanjuti setiap calon sponsor, lalu memperbarui statusnya. Membuka detail tercatat di audit log.</p></div>
   <div class="ph__actions">
-    <a class="btn btn--ghost" href="/sponsorship" rel="noopener"><?= $this->Icon->i('external') ?>Halaman Sponsorship</a>
-    <a class="btn btn--ghost" href="/admin/sponsor/ekspor"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
+<?= $this->element('admin/menu', ['label' => 'Lainnya', 'icon' => 'layers', 'items' => [
+    ['label' => 'Ekspor CSV', 'url' => '/admin/sponsor/ekspor', 'icon' => 'download', 'hint' => 'Unduh daftar calon sponsor'],
+    ['label' => 'Lihat halaman Sponsorship', 'url' => '/sponsorship', 'icon' => 'external', 'hint' => 'Tampilan publik di situs'],
+]]) ?>
     <a class="btn btn--gold" href="/admin/etalase"><?= $this->Icon->i('sparkle') ?>Etalase sponsor</a>
   </div>
 </header>

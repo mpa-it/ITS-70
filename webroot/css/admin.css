@@ -572,3 +572,45 @@ dl.kv > div { display: contents; }
 .sync-tag--info { color: var(--navy-900); background: var(--sky-50); }
 .sync-tag--risk { color: #8C1D18; background: #FCE4E1; }
 .chipc__k .dot { flex: none; width: 11px; height: 11px; box-shadow: 0 0 0 2px #fff; }
+
+/* ---------- Menu tarik-turun di kepala halaman (aksi dikelompokkan; satu aksi utama tetap emas) ---------- */
+.menu { position: relative; }
+.menu > summary { list-style: none; user-select: none; }
+.menu > summary::-webkit-details-marker { display: none; }
+.menu[open] > summary { background: var(--sky-50); border-color: var(--blue-600); }
+.menu > summary .ico-svg:last-child { width: 15px; height: 15px; transition: transform .2s; }
+.menu[open] > summary .ico-svg:last-child { transform: rotate(180deg); }
+.menu__list { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; display: grid; gap: .15rem; min-width: 260px; max-width: min(340px, calc(100vw - 2rem)); padding: .4rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow-2); }
+.menu__item { display: flex; align-items: flex-start; gap: .7rem; min-height: 44px; padding: .55rem .65rem; border-radius: 8px; color: var(--navy-900); text-decoration: none; }
+.menu__item .ico-svg { flex: none; width: 18px; height: 18px; margin-top: .1rem; color: var(--blue-600); }
+.menu__item span { display: grid; gap: .1rem; }
+.menu__item b { font: 700 .82rem/1.25 var(--font-brand); }
+.menu__item small { font-size: .74rem; line-height: 1.35; color: var(--ink-500); }
+.menu__item:hover, .menu__item:focus-visible { background: var(--sky-50); outline: none; }
+.menu__item:focus-visible { box-shadow: inset 0 0 0 2px var(--blue-600); }
+.menu__item--danger, .menu__item--danger .ico-svg { color: #B3261E; }
+.btn--ghost-danger { color: #B3261E; border-color: #E8B4B0; }
+.btn--ghost-danger:hover { color: #8E1B14; background: #FDF1F0; }
+/* Pada layar sempit: aksi utama dulu dan selebar baris, aksi lain berbagi baris; menu selebar kolom. */
+@media (max-width: 640px) {
+  .ph__actions { position: relative; width: 100%; }
+  .ph__actions > .btn, .ph__actions > .menu { flex: 1 1 auto; }
+  .ph__actions > .btn--gold { order: -1; flex: 1 1 100%; }
+  .ph__actions > .menu { position: static; }
+  .ph__actions > .menu > summary { width: 100%; }
+  .menu__list { left: 0; right: 0; max-width: none; min-width: 0; }
+}
+
+/* ---------- Aksi per baris: tombol utama + menu "Lainnya" (menu melayang agar tidak terpotong tabel) ---------- */
+td.cell-act { width: 1%; white-space: nowrap; text-align: right; }
+.rowact { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: .4rem; min-width: 0; }
+.rowact .rowact__form { margin: 0; }
+.rowact .btn--sm { min-height: 34px; }
+.menu--float .menu__list { min-width: 230px; }
+.menu__list form { margin: 0; }
+.menu__list button.menu__item { width: 100%; text-align: left; border: 0; background: none; font: inherit; cursor: pointer; }
+.menu__list button.menu__item:hover, .menu__list button.menu__item:focus-visible { background: var(--sky-50); }
+.menu__list button.menu__item--danger:hover, .menu__list button.menu__item--danger:focus-visible { background: #FDF1F0; }
+.menu__item--danger:hover { background: #FDF1F0; }
+.mlist li > .rowact { margin-left: auto; }
+@media (max-width: 640px) { .rowact { flex-wrap: wrap; } }

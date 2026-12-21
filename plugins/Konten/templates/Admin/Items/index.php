@@ -41,15 +41,33 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <p class="ph__sub">Rencana unggahan tim Media 70th: jadwal, pilar, kanal, PIC, dan status. Klik konten untuk mengubah<?= $canManage ? ', atau klik tanggal untuk menambah' : '' ?>.</p>
   </div>
   <div class="ph__actions">
-    <a class="btn btn--ghost" href="<?= h(str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null]))) ?>"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
-<?php if ($canImport) : ?>
-    <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
-    <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
-<?php endif; ?>
+<?php
+$exUrl = static fn(string $fmt): string => str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null, 'format' => $fmt]));
+echo $this->element('admin/menu', ['label' => 'Ekspor', 'icon' => 'download', 'items' => [
+    ['label' => 'Excel (.xlsx)', 'url' => $exUrl('xlsx'), 'icon' => 'file', 'hint' => 'Untuk diolah atau dibagikan ke tim'],
+    ['label' => 'PDF', 'url' => $exUrl('pdf'), 'icon' => 'file', 'hint' => 'Siap cetak, rapi untuk rapat'],
+    ['label' => 'CSV', 'url' => $exUrl('csv'), 'icon' => 'list', 'hint' => 'Data mentah untuk sistem lain'],
+]]);
+$dataItems = [];
+if ($canImport) {
+    $dataItems[] = ['label' => 'Impor kalender', 'url' => '/admin/konten/impor', 'icon' => 'upload', 'hint' => 'Unggah Excel/CSV; ada pratinjau sebelum disimpan'];
+    $dataItems[] = ['label' => 'Sinkronkan dengan berkas', 'url' => '/admin/konten/sinkron', 'icon' => 'layers', 'hint' => 'Bandingkan dengan berkas terbaru, pilih yang diterapkan'];
+}
+if ($canManage) {
+    $dataItems[] = ['label' => 'Unduh templat Excel', 'url' => '/admin/konten/templat', 'icon' => 'download', 'hint' => 'Berkas kosong siap diisi untuk kalender baru'];
+}
+if ($dataItems) {
+    echo $this->element('admin/menu', ['label' => 'Impor & templat', 'icon' => 'upload', 'items' => $dataItems]);
+}
+if ($canManage) {
+    echo $this->element('admin/menu', ['label' => 'Kelola', 'icon' => 'cog', 'items' => [
+        ['label' => 'Arsip', 'url' => '/admin/konten/arsip', 'icon' => 'layers', 'hint' => 'Konten lama dan yang dihapus, bisa dikembalikan'],
+        ['label' => 'Backup', 'url' => '/admin/konten/backup', 'icon' => 'shield', 'hint' => 'Salinan kalender dan arsip di server'],
+        ['label' => 'Pilar & PIC', 'url' => '/admin/konten/master', 'icon' => 'cog', 'hint' => 'Daftar pilihan untuk formulir dan filter'],
+    ]]);
+}
+?>
 <?php if ($canManage) : ?>
-    <a class="btn btn--ghost" href="/admin/konten/templat"><?= $this->Icon->i('download') ?>Templat Excel</a>
-    <a class="btn btn--ghost" href="/admin/konten/arsip"><?= $this->Icon->i('layers') ?>Arsip</a>
-    <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>
   </div>
@@ -171,13 +189,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
             <button class="btn btn--sm" type="submit">Simpan</button>
             <?= $this->Form->end() ?>
         </td>
-        <td class="rowact">
-          <a href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>">Ubah</a>
-            <?php if ($canManage) : ?>
-                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/arsip', 'data-confirm' => 'Arsipkan "' . $i->title . '"? Konten pindah ke Arsip dan bisa dikembalikan.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn" type="submit">Arsipkan</button><?= $this->Form->end() ?>
-                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Hapus "' . $i->title . '" dari Kalender Konten? Konten disembunyikan (hapus-lunak) dan tercatat di audit log.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Hapus</button><?= $this->Form->end() ?>
-            <?php endif; ?>
-        </td>
+        <td class="cell-act"><?= $this->element('admin/row/content', ['i' => $i, 'canManage' => $canManage, 'self' => $self]) ?></td>
       </tr>
         <?php endforeach; ?>
     </tbody>

@@ -25,10 +25,12 @@ $pct = $stats['people'] > 0 ? (int)round($stats['arrived'] * 100 / $stats['peopl
   <div><p class="ph__crumb">Acara · Civil Bukber</p><h1>Undangan &amp; check-in</h1>
   <p class="ph__sub">Satu undangan = satu kode QR. Perorangan berisi 1 orang; kelompok/keluarga berisi beberapa orang dan dapat masuk bertahap. Kuota divalidasi di server, aman dipindai beberapa petugas sekaligus.</p></div>
   <div class="ph__actions">
+    <a class="btn btn--ghost" href="/admin/bukber/baru"><?= $this->Icon->i('plus') ?>Tambah undangan</a>
+<?= $this->element('admin/menu', ['label' => 'Data', 'icon' => 'layers', 'items' => [
+    ['label' => 'Impor daftar', 'url' => '/admin/bukber/impor', 'icon' => 'upload', 'hint' => 'Unggah daftar undangan dari berkas'],
+    ['label' => 'Ekspor CSV', 'url' => '/admin/bukber/ekspor', 'icon' => 'download', 'hint' => 'Unduh daftar undangan saat ini'],
+]]) ?>
     <a class="btn btn--gold" href="/admin/bukber/pindai"><?= $this->Icon->i('eye') ?>Buka pemindai</a>
-    <a class="btn btn--ghost" href="/admin/bukber/baru"><?= $this->Icon->i('plus') ?>Tambah</a>
-    <a class="btn btn--ghost" href="/admin/bukber/impor"><?= $this->Icon->i('upload') ?>Impor</a>
-    <a class="btn btn--ghost" href="/admin/bukber/ekspor"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
   </div>
 </header>
 

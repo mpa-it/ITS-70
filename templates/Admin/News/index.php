@@ -46,11 +46,7 @@ $url = static function (array $over) use ($status, $q): string {
         <td><span class="st st--<?= h($stCls[$p->status] ?? 'todo') ?>"><?= h(NewsPost::STATUSES[$p->status] ?? $p->status) ?></span></td>
         <td class="nowrap"><?= $p->published_at ? h(IdDate::short($p->published_at->setTimezone('Asia/Jakarta'))) : '–' ?></td>
         <td class="nowrap cell-sub"><?= h($p->modified->setTimezone('Asia/Jakarta')->format('d-m-Y H:i')) ?></td>
-        <td class="rowact"><a href="/admin/berita/<?= (int)$p->id ?>/ubah">Ubah</a>
-          <?= $p->status === 'published' ? '<a href="/berita/' . h($p->slug) . '" rel="noopener">Lihat</a>' : '' ?>
-          <?php if ($canPublish) :
-                ?><?= $this->Form->create(null, ['url' => '/admin/berita/' . (int)$p->id . '/hapus', 'data-confirm' => 'Sembunyikan berita "' . $p->title . '"?']) ?><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?><?php
-          endif; ?></td>
+        <td class="cell-act"><?= $this->element('admin/row/news', ['p' => $p, 'canPublish' => $canPublish]) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

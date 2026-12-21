@@ -15,7 +15,7 @@ $coverId = $a->cover_photo_id ?: ($photos[0]->id ?? null);
 <p class="ph__sub"><?= count($photos) ?> foto · <?= $a->published ? 'tayang di situs' : 'belum tayang' ?> · alamat <code>/galeri/<?= h($a->slug) ?></code></p></div>
 <div class="ph__actions"><?= $a->published && $photos ? '<a class="btn btn--ghost" href="/galeri/' . h($a->slug) . '" rel="noopener">' . $this->Icon->i('eye') . 'Lihat di situs</a>' : '' ?>
 <?php if ($canPublish) :
-    ?><?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/hapus', 'data-confirm' => 'Sembunyikan album ini dari situs dan panel?']) ?><button class="btn btn--ghost" type="submit"><?= $this->Icon->i('trash') ?>Sembunyikan album</button><?= $this->Form->end() ?><?php
+    ?><?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/hapus', 'data-confirm' => 'Sembunyikan album ini dari situs dan panel?']) ?><button class="btn btn--ghost btn--ghost-danger" type="submit"><?= $this->Icon->i('trash') ?>Sembunyikan album</button><?= $this->Form->end() ?><?php
 endif; ?></div></header>
 <div class="dgrid">
   <div class="card">
@@ -57,10 +57,7 @@ endif; ?></div></header>
         <label class="visually-hidden" for="s-<?= (int)$p->id ?>">Urutan</label><input id="s-<?= (int)$p->id ?>" name="sort" type="number" min="0" max="9999" value="<?= (int)$p->sort ?>">
         <button class="btn btn--sm" type="submit" name="aksi" value="simpan">Simpan</button>
       <?= $this->Form->end() ?>
-      <p class="admphotos__act">
-        <?= $p->id !== $coverId ? $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/foto/' . (int)$p->id]) . '<input type="hidden" name="aksi" value="sampul"><button class="linkbtn" type="submit">Jadikan sampul</button>' . $this->Form->end() : '' ?>
-        <?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/foto/' . (int)$p->id, 'data-confirm' => 'Sembunyikan foto ini?']) ?><input type="hidden" name="aksi" value="hapus"><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?>
-      </p>
+      <div class="admphotos__act"><?= $this->element('admin/row/photo', ['p' => $p, 'a' => $a, 'coverId' => $coverId]) ?></div>
     </li>
   <?php endforeach; ?>
   </ul>

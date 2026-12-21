@@ -92,3 +92,44 @@
 })();
 
 /* Kode QR digambar oleh /js/qr.js (dipakai bersama halaman 2FA, undangan admin, dan undangan publik). */
+
+/* Menu tarik-turun (.menu): satu terbuka sekali; tutup saat klik di luar, Esc, atau memilih item. */
+(function () {
+  "use strict";
+  var menus = function () { return Array.prototype.slice.call(document.querySelectorAll("details.menu")); };
+  document.addEventListener("toggle", function (e) {
+    if (!e.target.matches || !e.target.matches("details.menu") || !e.target.open) { return; }
+    menus().forEach(function (m) { if (m !== e.target) { m.open = false; } });
+  }, true);
+  document.addEventListener("click", function (e) {
+    menus().forEach(function (m) { if (m.open && !m.contains(e.target)) { m.open = false; } });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") { return; }
+    menus().forEach(function (m) { if (m.open) { m.open = false; var s = m.querySelector("summary"); if (s) { s.focus(); } } });
+  });
+})();
+
+/* Menu aksi baris (.menu--float): ditempatkan dengan posisi tetap agar tidak terpotong tabel/kartu bergulir. */
+(function () {
+  "use strict";
+  function place(m) {
+    var s = m.querySelector("summary"), l = m.querySelector(".menu__list");
+    if (!s || !l) { return; }
+    l.style.position = "fixed"; l.style.visibility = "hidden"; l.style.left = "0px"; l.style.top = "0px"; l.style.right = "auto";
+    var r = s.getBoundingClientRect(), w = l.offsetWidth, h = l.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(8, Math.min(r.right - w, vw - w - 8));
+    var top = r.bottom + 6;
+    if (top + h > vh - 8 && r.top - 6 - h > 8) { top = r.top - 6 - h; }
+    l.style.left = left + "px"; l.style.top = top + "px"; l.style.visibility = "";
+  }
+  document.addEventListener("toggle", function (e) {
+    var m = e.target;
+    if (m && m.matches && m.matches("details.menu--float") && m.open) { place(m); }
+  }, true);
+  var closeFloat = function () {
+    Array.prototype.slice.call(document.querySelectorAll("details.menu--float[open]")).forEach(function (m) { m.open = false; });
+  };
+  window.addEventListener("scroll", closeFloat, { passive: true, capture: true });
+  window.addEventListener("resize", closeFloat);
+})();

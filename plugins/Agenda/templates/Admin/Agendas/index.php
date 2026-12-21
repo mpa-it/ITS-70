@@ -52,11 +52,7 @@ foreach ($agendas as $a) {
       <td><?= h($a->venue) ?></td>
       <td><?= $miss ? '<span class="st st--review">Kurang ' . h(implode(', ', $miss)) . '</span>' : '<span class="st st--published">Lengkap</span>' ?></td>
       <td><?= $st ? '<span class="chip chip--' . h($st) . '">' . h($labels[$st] ?? $st) . '</span>' . (isset($badges[$st]) ? '<span class="cell-sub">' . h($badges[$st]) . '</span>' : '') : '<span class="st st--todo">Tidak terbit</span>' ?></td>
-      <td class="rowact"><a class="btn btn--ghost btn--sm" href="/admin/agenda/<?= (int)$a->id ?>/ubah">Ubah</a>
-        <?php if ($a->published) :
-            ?><a href="/agenda/<?= h($a->slug) ?>" rel="noopener">Lihat</a><?php
-        endif; ?>
-        <?= $this->Form->create(null, ['url' => '/admin/agenda/' . (int)$a->id . '/hapus', 'data-confirm' => 'Sembunyikan agenda "' . $a->title . '"? Halaman agenda tidak lagi tampil di situs.']) ?><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?></td>
+      <td class="cell-act"><?= $this->element('admin/row/agenda', ['a' => $a]) ?></td>
     </tr>
 <?php endforeach; ?>
   </tbody>
