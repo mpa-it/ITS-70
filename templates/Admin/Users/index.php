@@ -30,19 +30,7 @@ $active = count(array_filter($list, static fn($u): bool => $u->is_active && $u->
           <?php if ($twoFactorOn) : ?><td><?= $u->hasTwoFactor() ? '<span class="st st--published">Aktif</span>' : ($u->requiresTwoFactor() ? '<span class="st st--review">Belum daftar</span>' : '<span class="muted">–</span>') ?></td><?php endif; ?>
           <td class="nowrap"><?= $u->last_login_at ? h($u->last_login_at->setTimezone('Asia/Jakarta')->format('d-m-Y H:i')) . '<span class="cell-sub">WIB</span>' : '<span class="muted">Belum pernah</span>' ?></td>
           <td><?= $on ? '<span class="st st--published">Aktif</span>' : '<span class="st st--postponed">Nonaktif</span>' ?></td>
-          <td class="rowact">
-          <?php if ($on) : ?>
-            <a href="/admin/pengguna/<?= (int)$u->id ?>/ubah">Ubah</a>
-            <?php if ($u->id !== $me) : ?>
-                <?php if ($u->hasTwoFactor()) :
-                    ?><?= $this->Form->create(null, ['url' => '/admin/pengguna/' . (int)$u->id . '/reset-2fa', 'data-confirm' => 'Reset 2FA ' . $u->email . '? Ia harus mendaftarkan autentikator lagi saat masuk.']) ?><button class="linkbtn" type="submit">Reset 2FA</button><?= $this->Form->end() ?><?php
-                endif; ?>
-                <?= $this->Form->create(null, ['url' => '/admin/pengguna/' . (int)$u->id . '/nonaktifkan', 'data-confirm' => 'Nonaktifkan akun ' . $u->email . '? Ia tidak dapat masuk sampai diaktifkan kembali.']) ?><button class="linkbtn linkbtn--danger" type="submit">Nonaktifkan</button><?= $this->Form->end() ?>
-            <?php endif; ?>
-          <?php else : ?>
-            <?= $this->Form->create(null, ['url' => '/admin/pengguna/' . (int)$u->id . '/aktifkan']) ?><button class="linkbtn" type="submit">Aktifkan</button><?= $this->Form->end() ?>
-          <?php endif; ?>
-          </td>
+          <td class="cell-act"><?= $this->element('admin/row/user', ['u' => $u, 'me' => $me, 'on' => $on]) ?></td>
         </tr>
       <?php endforeach; ?>
       </tbody>

@@ -57,10 +57,7 @@ endif; ?></div></header>
         <label class="visually-hidden" for="s-<?= (int)$p->id ?>">Urutan</label><input id="s-<?= (int)$p->id ?>" name="sort" type="number" min="0" max="9999" value="<?= (int)$p->sort ?>">
         <button class="btn btn--sm" type="submit" name="aksi" value="simpan">Simpan</button>
       <?= $this->Form->end() ?>
-      <p class="admphotos__act">
-        <?= $p->id !== $coverId ? $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/foto/' . (int)$p->id]) . '<input type="hidden" name="aksi" value="sampul"><button class="linkbtn" type="submit">Jadikan sampul</button>' . $this->Form->end() : '' ?>
-        <?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/foto/' . (int)$p->id, 'data-confirm' => 'Sembunyikan foto ini?']) ?><input type="hidden" name="aksi" value="hapus"><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?>
-      </p>
+      <div class="admphotos__act"><?= $this->element('admin/row/photo', ['p' => $p, 'a' => $a, 'coverId' => $coverId]) ?></div>
     </li>
   <?php endforeach; ?>
   </ul>

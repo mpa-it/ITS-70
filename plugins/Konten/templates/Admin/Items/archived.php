@@ -73,12 +73,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
         <td><?= $i->pillar_id !== null ? h($pillars[$i->pillar_id] ?? '–') : '–' ?></td>
         <td><?= h($picNames($i) ?: '–') ?></td>
         <td><span class="st st--<?= h($i->status) ?>"><?= h(ContentItem::STATUSES[$i->status] ?? $i->status) ?></span></td>
-        <td class="rowact">
-            <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/pulihkan', 'data-confirm' => ($jenis === 'arsip' ? 'Kembalikan "' : 'Pulihkan "') . $i->title . '" ke kalender aktif?']) ?>
-          <input type="hidden" name="jenis" value="<?= h($jenis) ?>">
-          <button class="linkbtn" type="submit"><?= $jenis === 'arsip' ? 'Kembalikan' : 'Pulihkan' ?></button>
-            <?= $this->Form->end() ?>
-        </td>
+        <td class="cell-act"><?= $this->element('admin/row/archived', ['i' => $i, 'jenis' => $jenis]) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

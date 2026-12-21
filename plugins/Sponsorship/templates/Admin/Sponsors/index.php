@@ -40,9 +40,7 @@ $clk = array_sum(array_map(static fn(array $x): int => $x['clicks'], $stats));
         <td class="num-cell"><?= number_format($st['impressions'], 0, ',', '.') ?></td>
         <td class="num-cell"><?= number_format($st['clicks'], 0, ',', '.') ?></td>
         <td><?= $s->published ? '<span class="st st--published">Tayang</span>' : '<span class="st st--todo">Belum tayang</span>' ?></td>
-        <td class="rowact"><a class="btn btn--ghost btn--sm" href="/admin/etalase/<?= (int)$s->id ?>/ubah">Ubah</a>
-          <?= $this->Form->create(null, ['url' => '/admin/etalase/' . (int)$s->id . '/tayang']) ?><input type="hidden" name="version" value="<?= (int)$s->version ?>"><button class="linkbtn" type="submit"><?= $s->published ? 'Sembunyikan' : 'Tayangkan' ?><span class="visually-hidden"> <?= h($s->name) ?></span></button><?= $this->Form->end() ?>
-          <a class="linkbtn linkbtn--danger" href="/admin/etalase/<?= (int)$s->id ?>/hapus"><?= $this->Icon->i('trash') ?>Hapus<span class="visually-hidden"> <?= h($s->name) ?></span></a></td>
+        <td class="cell-act"><?= $this->element('admin/row/sponsor', ['s' => $s]) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

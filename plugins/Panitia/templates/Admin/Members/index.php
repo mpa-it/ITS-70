@@ -36,8 +36,7 @@ foreach ($byRole as $list) {
       <li<?= $m->published ? '' : ' class="mlist__off"' ?>>
         <span><strong><?= h($m->fullName()) ?></strong><span class="cell-sub"><?= $m->angkatan ? 'Angkatan ' . h($m->angkatan) : 'Jabatan struktural' ?><?= $m->published ? '' : ' · tidak terbit' ?></span></span>
             <?= $m->angkatan && !$m->hasTitle() ? '<span class="st st--review">Gelar belum diisi</span>' : '' ?>
-        <span class="mlist__n"><a href="/admin/panitia/<?= (int)$m->id ?>/ubah">Ubah</a></span>
-            <?= $this->Form->create(null, ['url' => '/admin/panitia/' . (int)$m->id . '/hapus', 'data-confirm' => 'Sembunyikan ' . $m->fullName() . ' dari susunan panitia?']) ?><button class="linkbtn linkbtn--danger" type="submit">Sembunyikan</button><?= $this->Form->end() ?>
+            <?= $this->element('admin/row/member', ['m' => $m]) ?>
       </li>
         <?php endforeach; ?>
     </ul>

@@ -189,13 +189,7 @@ if ($canManage) {
             <button class="btn btn--sm" type="submit">Simpan</button>
             <?= $this->Form->end() ?>
         </td>
-        <td class="rowact">
-          <a href="/admin/konten/<?= (int)$i->id ?>/ubah?back=<?= rawurlencode($self) ?>">Ubah</a>
-            <?php if ($canManage) : ?>
-                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/arsip', 'data-confirm' => 'Arsipkan "' . $i->title . '"? Konten pindah ke Arsip dan bisa dikembalikan.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn" type="submit">Arsipkan</button><?= $this->Form->end() ?>
-                <?= $this->Form->create(null, ['url' => '/admin/konten/' . (int)$i->id . '/hapus', 'data-confirm' => 'Hapus "' . $i->title . '" dari Kalender Konten? Konten disembunyikan (hapus-lunak) dan tercatat di audit log.']) ?><input type="hidden" name="back" value="<?= h($self) ?>"><button class="linkbtn linkbtn--danger" type="submit">Hapus</button><?= $this->Form->end() ?>
-            <?php endif; ?>
-        </td>
+        <td class="cell-act"><?= $this->element('admin/row/content', ['i' => $i, 'canManage' => $canManage, 'self' => $self]) ?></td>
       </tr>
         <?php endforeach; ?>
     </tbody>

@@ -600,3 +600,17 @@ dl.kv > div { display: contents; }
   .ph__actions > .menu > summary { width: 100%; }
   .menu__list { left: 0; right: 0; max-width: none; min-width: 0; }
 }
+
+/* ---------- Aksi per baris: tombol utama + menu "Lainnya" (menu melayang agar tidak terpotong tabel) ---------- */
+td.cell-act { width: 1%; white-space: nowrap; text-align: right; }
+.rowact { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: .4rem; min-width: 0; }
+.rowact .rowact__form { margin: 0; }
+.rowact .btn--sm { min-height: 34px; }
+.menu--float .menu__list { min-width: 230px; }
+.menu__list form { margin: 0; }
+.menu__list button.menu__item { width: 100%; text-align: left; border: 0; background: none; font: inherit; cursor: pointer; }
+.menu__list button.menu__item:hover, .menu__list button.menu__item:focus-visible { background: var(--sky-50); }
+.menu__list button.menu__item--danger:hover, .menu__list button.menu__item--danger:focus-visible { background: #FDF1F0; }
+.menu__item--danger:hover { background: #FDF1F0; }
+.mlist li > .rowact { margin-left: auto; }
+@media (max-width: 640px) { .rowact { flex-wrap: wrap; } }
