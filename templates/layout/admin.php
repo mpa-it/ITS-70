@@ -17,6 +17,7 @@ if ($user) {
     $mgr = in_array($user->role, ['super_admin', 'admin'], true);
     $sa = $user->role === 'super_admin';
     $scanner = $user->role === 'petugas';
+    $konOnly = $user->role === 'medkom_its';
     if ($scanner) {
         $groups['Civil Bukber'] = [['/admin/bukber/pindai', 'Pindai QR', 'eye']];
     } else {
@@ -32,7 +33,10 @@ if ($user) {
     if ($acara) {
         $groups['Acara'] = $acara;
     }
-    if (!$scanner) {
+    if ($konOnly) {
+        $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers']];
+        unset($groups['Ringkasan']);
+    } elseif (!$scanner) {
         $groups['Media & Konten'] = [['/admin/konten', 'Kalender Konten', 'layers'], ['/admin/berita', 'Berita', 'file'], ['/admin/galeri', 'Galeri', 'eye']];
     }
     if ($mgr) {

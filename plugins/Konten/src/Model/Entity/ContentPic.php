@@ -12,8 +12,9 @@ use Cake\ORM\Entity;
  * @property string $name
  * @property int $sort
  * @property bool $active
+ * @property int|null $user_id Akun Medkom ITS yang hanya melihat konten PIC ini
  */
 class ContentPic extends Entity
 {
-    protected array $_accessible = ['*' => false, 'name' => true, 'sort' => true, 'active' => true];
+    protected array $_accessible = ['*' => false, 'name' => true, 'sort' => true, 'active' => true, 'user_id' => true];
 }

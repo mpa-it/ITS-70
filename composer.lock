@@ -1767,16 +1767,16 @@
         },
         {
             "name": "cakephp/twig-view",
-            "version": "2.1.3",
+            "version": "2.1.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/cakephp/twig-view.git",
-                "reference": "7479ad268bd9d1f749a37c462f5d18419ddbd096"
+                "reference": "abac83391a10badb79aba3fac172888b90335145"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/cakephp/twig-view/zipball/7479ad268bd9d1f749a37c462f5d18419ddbd096",
-                "reference": "7479ad268bd9d1f749a37c462f5d18419ddbd096",
+                "url": "https://api.github.com/repos/cakephp/twig-view/zipball/abac83391a10badb79aba3fac172888b90335145",
+                "reference": "abac83391a10badb79aba3fac172888b90335145",
                 "shasum": ""
             },
             "require": {
@@ -1825,7 +1825,7 @@
                 "issues": "https://github.com/cakephp/twig-view/issues",
                 "source": "https://github.com/cakephp/twig-view"
             },
-            "time": "2026-11-26T19:35:36+00:00"
+            "time": "2026-12-20T16:28:36+00:00"
         },
         {
             "name": "composer/class-map-generator",
@@ -6214,16 +6214,16 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/2b7fbfe19db684d368a8543aa6c36cca915a1c65",
+                "reference": "2b7fbfe19db684d368a8543aa6c36cca915a1c65",
                 "shasum": ""
             },
             "require": {
@@ -6278,7 +6278,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.0"
             },
             "funding": [
                 {
@@ -6290,7 +6290,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-12-19T18:43:43+00:00"
         }
     ],
     "aliases": [],

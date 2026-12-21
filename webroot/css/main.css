@@ -644,12 +644,9 @@ html:not(.js) .site-header { background: #fff; }
 .sphead__lead { max-width: 54ch; margin: 0 0 var(--sp-6); font-size: var(--fs-lg); line-height: 1.6; color: #D6E4F7; }
 .sphead__lead strong { color: #fff; }
 .sphead .btn-row { margin: 0; }
-.spfacts { margin: 0; display: grid; gap: 1px; background: rgb(227 201 139 / .3); border: 1px solid rgb(227 201 139 / .3); border-radius: var(--r-lg); overflow: hidden; }
-.spfacts div { display: grid; gap: .5rem; padding: var(--sp-4) var(--sp-5); background: rgb(1 36 86 / .82); }
-.spfacts dt { font: 700 .64rem/1 var(--font-brand); letter-spacing: .22em; text-transform: uppercase; color: var(--gold-300); }
-.spfacts dd { margin: 0; display: grid; grid-template-columns: 100px minmax(0, 1fr); align-items: center; gap: var(--sp-4); }
-.spfacts dd b { font-size: 2.4rem; line-height: 1; color: #fff; }
-.spfacts dd span { font-size: .88rem; color: #D6E4F7; }
+.spmark { display: grid; place-items: center; padding: var(--sp-4); }
+.spmark img { width: min(100%, 420px); height: auto; filter: drop-shadow(0 12px 34px rgb(1 20 60 / .35)); }
+@media (max-width: 900px) { .spmark img { width: min(72%, 280px); } }
 @media (max-width: 900px) { .sphead__grid { grid-template-columns: 1fr; } }
 
 .shead--center { text-align: center; justify-items: center; grid-template-columns: 1fr; }
@@ -1291,3 +1288,14 @@ h2 + .newsgrid, h2 + .albumgrid { margin-top: clamp(1.25rem, 3vw, 2rem); }
 .lgapps img[src*="terapan-idcard"] { object-fit: contain; background: #D2D4D6; }
 .place__frame { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
 @media (max-width: 640px) { .place__map { aspect-ratio: 4 / 3; } }
+
+/* Banner halaman dengan foto: gradasi mengikuti warna banner (navy untuk Sponsorship, putih-gading untuk Agenda dan Identitas Logo) */
+.sphead::before, .pagehead--agenda::before, .lghero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; background-repeat: no-repeat; }
+.sphead::before { background-image: linear-gradient(90deg, rgb(1 36 86 / .97) 0%, rgb(1 56 128 / .92) 42%, rgb(3 76 150 / .78) 74%, rgb(4 92 174 / .6) 100%), url("/img/banner-sponsorship.jpg"); }
+.pagehead--agenda::before { background-image: linear-gradient(90deg, rgb(255 255 255 / .98) 0%, rgb(247 250 253 / .94) 42%, rgb(234 244 254 / .72) 76%, rgb(206 230 252 / .5) 100%), url("/img/banner-agenda.jpg"); }
+.lghero::before { background-image: linear-gradient(90deg, rgb(255 255 255 / .98) 0%, rgb(247 250 253 / .93) 45%, rgb(236 245 254 / .9) 78%, rgb(228 241 254 / .82) 100%), url("/img/banner-identitas-logo.jpg"); }
+@media (max-width: 900px) {
+  .sphead::before { background-image: linear-gradient(180deg, rgb(1 36 86 / .96), rgb(1 56 128 / .9)), url("/img/banner-sponsorship.jpg"); }
+  .pagehead--agenda::before { background-image: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(240 247 253 / .92)), url("/img/banner-agenda.jpg"); }
+  .lghero::before { background-image: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(240 247 253 / .93)), url("/img/banner-identitas-logo.jpg"); }
+}

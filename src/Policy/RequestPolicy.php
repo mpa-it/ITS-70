@@ -17,6 +17,7 @@ final class RequestPolicy implements RequestPolicyInterface
 {
     public const PUBLIC = 'public'; // tanpa login
     public const AUTH = 'auth'; // login sebagai staf inti (Super Admin, Admin, Medkom)
+    public const KONTEN = 'konten'; // Kalender Konten: staf inti + Medkom ITS (dibatasi per PIC di pengontrol)
     public const ANY = 'any'; // login dengan peran apa pun, termasuk Petugas Check-in
     private const SA = User::ROLE_SUPER_ADMIN;
     private const AD = User::ROLE_ADMIN;
@@ -46,9 +47,11 @@ final class RequestPolicy implements RequestPolicyInterface
         'Logo' => ['index' => self::PUBLIC],
         'Admin/Content' => ['edit' => [self::SA, self::AD]],
         'Admin/Items' => [
-            'index' => self::AUTH, 'edit' => self::AUTH, 'status' => self::AUTH, 'export' => self::AUTH,
-            'add' => [self::SA, self::AD], 'delete' => [self::SA, self::AD],
-            'import' => [self::SA, self::AD], 'importApply' => [self::SA, self::AD], 'master' => [self::SA, self::AD],
+            'index' => self::KONTEN, 'edit' => self::KONTEN, 'status' => self::KONTEN, 'export' => self::KONTEN,
+            'add' => [self::SA, self::AD], 'master' => [self::SA, self::AD],
+            'delete' => [self::SA, self::AD], 'archive' => [self::SA, self::AD], 'archived' => [self::SA, self::AD],
+            'archiveBulk' => [self::SA, self::AD], 'restore' => [self::SA, self::AD], 'template' => [self::SA, self::AD],
+            'import' => self::AUTH, 'importApply' => self::AUTH, 'sync' => self::AUTH, 'syncApply' => self::AUTH,
         ],
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],
         'Admin/Auth' => ['login' => self::PUBLIC, 'logout' => self::ANY, 'google' => self::PUBLIC, 'googleCallback' => self::PUBLIC],
@@ -114,6 +117,9 @@ final class RequestPolicy implements RequestPolicyInterface
         }
         if ($rule === self::AUTH) {
             return in_array($user->role, User::STAFF_ROLES, true);
+        }
+        if ($rule === self::KONTEN) {
+            return in_array($user->role, User::KONTEN_ROLES, true);
         }
         if ($rule === self::ANY) {
             return in_array($user->role, User::ROLES, true);

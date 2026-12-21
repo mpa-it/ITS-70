@@ -28,6 +28,7 @@ use Cake\ORM\Entity;
  * @property string|null $link_published
  * @property string|null $import_key
  * @property int $version
+ * @property \Cake\I18n\DateTime|null $archived
  */
 class ContentItem extends Entity
 {

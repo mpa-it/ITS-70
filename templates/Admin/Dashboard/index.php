@@ -25,7 +25,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
   <div><p class="tag">Ringkasan · <?= h(IdDate::weekday($today)) ?>, <?= h(IdDate::long($today)) ?></p><h1><?= h($greet) ?>, <?= h($user->name) ?></h1>
   <p><?= $nextAgenda ? 'Agenda berikutnya: <strong>' . h($nextAgenda->title) . '</strong> · ' . h(IdDate::long($nextAgenda->starts_on)) : 'Tidak ada agenda mendatang.' ?></p></div>
 <?php if ($nextAgenda) : ?>
-  <div class="hello__cd" aria-label="Hari menuju agenda berikutnya"><span><b><?= IdDate::daysUntil($nextAgenda->starts_on) ?></b>hari lagi</span><span><b><?= IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></b>ke puncak</span></div>
+  <div class="hello__cd" aria-label="Hitung mundur"><span title="Menuju agenda berikutnya: <?= h($nextAgenda->title) ?>"><b><?= IdDate::daysUntil($nextAgenda->starts_on) ?></b>hari ke agenda</span><span title="Menuju puncak acara 20 November 2027"><b><?= IdDate::daysUntil(new \Cake\I18n\Date('2027-11-20')) ?></b>hari ke puncak</span></div>
 <?php endif; ?>
 </section>
 
@@ -57,7 +57,7 @@ $short = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Ok
     </div>
 
     <div class="card">
-      <div class="card__head"><h2>Sebaran konten per bulan</h2><p><span class="dot dot--published"></span> terbit · <span class="dot dot--draft"></span> lainnya · <span class="dot dot--postponed"></span> ditunda</p></div>
+      <div class="card__head"><h2>Sebaran konten per bulan</h2><p><i class="chartkey chartkey--pub"></i>terbit · <i class="chartkey chartkey--rest"></i>lainnya · <i class="chartkey chartkey--post"></i>ditunda</p></div>
 <?php if ($chart === []) : ?>
       <p class="muted">Belum ada konten.</p>
 <?php else : ?>

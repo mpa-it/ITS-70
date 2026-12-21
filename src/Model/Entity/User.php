@@ -32,13 +32,19 @@ class User extends Entity implements AuthIdentity, AuthzIdentity
     public const ROLE_SUPER_ADMIN = 'super_admin';
     public const ROLE_ADMIN = 'admin';
     public const ROLE_MEDKOM = 'medkom';
+    /** Medkom ITS: hanya Kalender Konten dan hanya konten yang PIC-nya tertaut ke akunnya. */
+    public const ROLE_MEDKOM_ITS = 'medkom_its';
     /** Petugas check-in Civil Bukber: hanya halaman pemindai (tanpa data pribadi tamu selain nama & jumlah). */
     public const ROLE_SCANNER = 'petugas';
-    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM, self::ROLE_SCANNER];
+    public const ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM, self::ROLE_MEDKOM_ITS, self::ROLE_SCANNER];
     /** Staf inti (panel penuh sesuai peran). Petugas sengaja tidak termasuk. */
     public const STAFF_ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM];
+    /** Peran yang boleh membuka Kalender Konten (Medkom ITS hanya melihat konten PIC-nya). */
+    public const KONTEN_ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN, self::ROLE_MEDKOM, self::ROLE_MEDKOM_ITS];
     /** Label tampilan peran. */
-    public const ROLE_LABELS = ['super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom', 'petugas' => 'Petugas Check-in'];
+    public const ROLE_LABELS = [
+        'super_admin' => 'Super Admin', 'admin' => 'Admin', 'medkom' => 'Medkom', 'medkom_its' => 'Medkom ITS', 'petugas' => 'Petugas Check-in',
+    ];
     /** Peran yang wajib 2FA. */
     public const TWO_FACTOR_ROLES = [self::ROLE_SUPER_ADMIN, self::ROLE_ADMIN];
 
