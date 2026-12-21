@@ -16,6 +16,8 @@ use Konten\Model\Entity\ContentItem;
 use Konten\Model\Table\ContentItemsTable;
 use Konten\Model\Table\ContentPicsTable;
 use Konten\Model\Table\ContentPillarsTable;
+use Konten\Service\ContentBackup;
+use Konten\Service\ContentExporter;
 use Konten\Service\ContentImporter;
 use Konten\Service\ContentSync;
 use Konten\Service\ContentTemplate;
@@ -311,74 +313,98 @@ class ItemsController extends AppController
             ->withStringBody($bin);
     }
 
-    /** Ekspor CSV (UTF-8 + BOM agar terbaca Excel), mengikuti filter yang aktif. Sel berawalan rumus dinetralkan. */
+    /** Ekspor mengikuti filter yang aktif, dalam tiga format: csv (UTF-8 + BOM), xlsx (Excel), pdf. Sel berawalan rumus dinetralkan. */
     public function export(): Response
     {
         $f = $this->filters();
-        $pillars = $this->pillars()->options();
-        $pics = $this->pics()->options();
-        $days = ['', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
-        $fh = fopen('php://temp', 'w+');
-        if ($fh === false) {
-            throw new LogicException('Tidak dapat membuat berkas sementara.');
+        $format = strtolower(trim((string)$this->request->getQuery('format', 'csv')));
+        if (!isset(ContentExporter::FORMATS[$format])) {
+            throw new BadRequestException('Format ekspor tidak dikenal.');
         }
-        fwrite($fh, "\xEF\xBB\xBF");
-        $cell = static fn(?string $v): string => preg_match('/^[=+\-@\t\r]/', (string)$v) ? "'" . $v : (string)$v;
-        fputcsv(
-            $fh,
-            [
-                'Tanggal',
-                'Hari',
-                'Judul / brief',
-                'Topik',
-                'Pilar',
-                'Sub-pilar',
-                'Kanal',
-                'Detail kanal / format',
-                'PIC',
-                'Status',
-                'CTA',
-                'Catatan / brief',
-                'Catatan revisi',
-                'Link draf',
-                'Link referensi',
-                'Link terbit',
-                'Agenda',
-            ],
-            ',',
-            '"',
-            '',
-        );
-        foreach ($this->filtered($f)->all() as $i) {
-            if (!$i instanceof ContentItem) {
-                continue;
-            }
-            $picNames = array_values(array_filter(array_map(static fn(int $id): string => $pics[$id] ?? '', $i->picIdList())));
-            fputcsv($fh, array_map($cell, [
-                $i->scheduled_on->format('Y-m-d'), $days[(int)$i->scheduled_on->format('N')], $i->title, $i->topic,
-                $i->pillar_id !== null ? ($pillars[$i->pillar_id] ?? '') : '', $i->sub_pillar, implode(', ', $i->channelList()), $i->format_detail,
-                implode(', ', $picNames), ContentItem::STATUSES[$i->status] ?? $i->status, $i->cta, $i->notes, $i->revision_notes,
-                $i->link_draft, $i->link_ref, $i->link_published, $i->agenda_slug,
-            ]), ',', '"', '');
+        $ex = new ContentExporter();
+        $rows = $ex->rows($this->filtered($f)->all(), $this->pillars()->options(), $this->pics()->options());
+        $stamp = Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi');
+        if ($format === 'csv') {
+            $body = $ex->csv($rows);
+        } elseif ($format === 'xlsx') {
+            $body = $ex->xlsx($rows);
+        } else {
+            $label = array_filter([
+                $f['status'] !== '' ? 'status ' . (ContentItem::STATUSES[$f['status']] ?? '') : '',
+                $f['kanal'] !== '' ? 'kanal ' . (ContentItem::CHANNELS[$f['kanal']] ?? '') : '',
+                $f['q'] !== '' ? 'cari "' . $f['q'] . '"' : '',
+                $f['lewat'] ? 'lewat tanggal' : '',
+            ]);
+            $body = $ex->pdf(
+                $rows,
+                'Kalender Konten 70th Teknik Sipil ITS',
+                count($rows) . ' konten' . ($label !== [] ? ' | ' . implode(', ', $label) : '') . ' | dibuat '
+                    . Clock::now()->setTimezone('Asia/Jakarta')->format('d-m-Y H:i') . ' WIB',
+            );
         }
-        rewind($fh);
-        $csv = (string)stream_get_contents($fh);
-        fclose($fh);
         (new AuditLogger())->log(
             'konten.exported',
             $this->currentUser()->id,
             'ContentItems',
             null,
-            ['filter' => array_filter($f, static fn($v): bool => $v !== '' && $v !== 0 && $v !== false)],
+            ['format' => $format, 'filter' => array_filter($f, static fn($v): bool => $v !== '' && $v !== 0 && $v !== false)],
             $this->request->clientIp(),
         );
 
-        return $this->response->withType('csv')->withCharset('UTF-8')
-            ->withHeader(
-                'Content-Disposition',
-                'attachment; filename="kalender-konten-70th-' . Clock::now()->setTimezone('Asia/Jakarta')->format('Ymd-Hi') . '.csv"',
-            )
-            ->withStringBody($csv);
+        return $this->response
+            ->withHeader('Content-Type', ContentExporter::FORMATS[$format])
+            ->withHeader('Content-Disposition', 'attachment; filename="kalender-konten-70th-' . $stamp . '.' . $format . '"')
+            ->withHeader('Cache-Control', 'no-store')
+            ->withStringBody($body);
+    }
+
+    /** Halaman Backup: buat backup kalender aktif atau arsip, dan unduh backup yang sudah ada. */
+    public function backups(): void
+    {
+        $svc = new ContentBackup();
+        $this->set([
+            'kinds' => ContentBackup::KINDS, 'keep' => ContentBackup::KEEP,
+            'lists' => ['kalender' => $svc->list('kalender'), 'arsip' => $svc->list('arsip')],
+        ]);
+    }
+
+    public function backupCreate(): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $kind = (string)$this->request->getData('jenis');
+        if (!isset(ContentBackup::KINDS[$kind])) {
+            throw new BadRequestException('Jenis backup tidak dikenal.');
+        }
+        try {
+            $r = (new ContentBackup())->create($kind);
+        } catch (RuntimeException) {
+            $this->Flash->error('Backup gagal dibuat. Periksa izin folder storage di server.');
+
+            return $this->redirect('/admin/konten/backup');
+        }
+        (new AuditLogger())->log(
+            'konten.backup_created',
+            $this->currentUser()->id,
+            'ContentItems',
+            null,
+            ['jenis' => $kind, 'jumlah' => $r['count']],
+            $this->request->clientIp(),
+        );
+        $this->Flash->success('Backup ' . ContentBackup::KINDS[$kind] . ' dibuat: ' . $r['count'] . ' konten.');
+
+        return $this->redirect('/admin/konten/backup');
+    }
+
+    public function backupDownload(): Response
+    {
+        $name = (string)$this->request->getQuery('berkas', '');
+        $path = (new ContentBackup())->path($name);
+        if ($path === null) {
+            throw new RecordNotFoundException('Backup tidak ditemukan.');
+        }
+        (new AuditLogger())->log('konten.backup_downloaded', $this->currentUser()->id, 'ContentItems', null, ['berkas' => $name], $this->request->clientIp());
+
+        return $this->response->withFile($path, ['download' => true, 'name' => $name])->withHeader('Cache-Control', 'no-store');
     }
 
     /** Impor: unggah -> pratinjau (disimpan sementara, terikat pengguna) -> simpan. */

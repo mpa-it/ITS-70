@@ -28,6 +28,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <p class="ph__sub">Database konten sebelumnya. Konten arsip tidak muncul di kalender aktif, tetapi tetap tersimpan dan bisa dikembalikan. Tab "Terhapus" menampung konten yang pernah dihapus.</p>
   </div>
   <div class="ph__actions">
+    <a class="btn btn--ghost" href="/admin/konten/backup"><?= $this->Icon->i('download') ?>Backup arsip</a>
     <a class="btn btn--ghost" href="/admin/konten/templat"><?= $this->Icon->i('download') ?>Templat Excel</a>
     <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor kalender baru</a>
   </div>

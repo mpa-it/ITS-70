@@ -18,6 +18,9 @@ class KontenPlugin extends BasePlugin
             $b->connect('/konten', $i + ['action' => 'index']);
             $b->connect('/konten/baru', $i + ['action' => 'add']);
             $b->connect('/konten/ekspor', $i + ['action' => 'export']);
+            $b->connect('/konten/backup', $i + ['action' => 'backups']);
+            $b->connect('/konten/backup/buat', $i + ['action' => 'backupCreate']);
+            $b->connect('/konten/backup/unduh', $i + ['action' => 'backupDownload']);
             $b->connect('/konten/impor', $i + ['action' => 'import']);
             $b->connect('/konten/impor/simpan', $i + ['action' => 'importApply']);
             $b->connect('/konten/sinkron', $i + ['action' => 'sync']);

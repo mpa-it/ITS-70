@@ -41,7 +41,10 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <p class="ph__sub">Rencana unggahan tim Media 70th: jadwal, pilar, kanal, PIC, dan status. Klik konten untuk mengubah<?= $canManage ? ', atau klik tanggal untuk menambah' : '' ?>.</p>
   </div>
   <div class="ph__actions">
-    <a class="btn btn--ghost" href="<?= h(str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null]))) ?>"><?= $this->Icon->i('download') ?>Ekspor CSV</a>
+<?php $exUrl = static fn(string $fmt): string => str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null, 'format' => $fmt])); ?>
+    <a class="btn btn--ghost" href="<?= h($exUrl('csv')) ?>"><?= $this->Icon->i('download') ?>CSV</a>
+    <a class="btn btn--ghost" href="<?= h($exUrl('xlsx')) ?>"><?= $this->Icon->i('download') ?>Excel</a>
+    <a class="btn btn--ghost" href="<?= h($exUrl('pdf')) ?>"><?= $this->Icon->i('download') ?>PDF</a>
 <?php if ($canImport) : ?>
     <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
     <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
@@ -49,6 +52,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
 <?php if ($canManage) : ?>
     <a class="btn btn--ghost" href="/admin/konten/templat"><?= $this->Icon->i('download') ?>Templat Excel</a>
     <a class="btn btn--ghost" href="/admin/konten/arsip"><?= $this->Icon->i('layers') ?>Arsip</a>
+    <a class="btn btn--ghost" href="/admin/konten/backup"><?= $this->Icon->i('download') ?>Backup</a>
     <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>
