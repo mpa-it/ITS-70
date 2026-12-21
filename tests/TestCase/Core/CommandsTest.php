@@ -42,4 +42,34 @@ class CommandsTest extends AppTestCase
         $this->assertOutputContains('sudah ada; tidak ada perubahan');
         $this->assertSame(User::ROLE_ADMIN, $this->getTableLocator()->get('Users')->find()->where(['email' => 'ada@example.test'])->firstOrFail()->get('role'));
     }
+
+    public function testImportStaffIsDryRunByDefaultIdempotentAndSkipsExisting(): void
+    {
+        $this->makeUser(User::ROLE_ADMIN, 'ada@example.test');
+        $csv = tempnam(sys_get_temp_dir(), 'stf');
+        file_put_contents($csv, "email,nama,peran,aktif\nada@example.test,Sudah Ada,medkom,1\nBaru@Example.test,Orang Baru,medkom_its,1\nlama@example.test,Nonaktif,admin,0\n");
+        $users = $this->getTableLocator()->get('Users');
+
+        $this->exec('import_staff ' . $csv);
+        $this->assertExitSuccess();
+        $this->assertOutputContains('Simulasi');
+        $this->assertSame(0, $users->find()->where(['email' => 'baru@example.test'])->count());
+
+        $this->exec('import_staff ' . $csv . ' --terapkan');
+        $this->assertExitSuccess();
+        $baru = $users->find()->where(['email' => 'baru@example.test'])->firstOrFail();
+        $this->assertSame(User::ROLE_MEDKOM_ITS, $baru->get('role'));
+        $this->assertTrue((bool)$baru->get('is_active'));
+        $this->assertFalse((bool)$users->find()->where(['email' => 'lama@example.test'])->firstOrFail()->get('is_active'));
+        $this->assertSame(User::ROLE_ADMIN, $users->find()->where(['email' => 'ada@example.test'])->firstOrFail()->get('role'));
+
+        $this->exec('import_staff ' . $csv . ' --terapkan');
+        $this->assertOutputContains('Dibuat: 0 akun');
+        $this->assertSame(3, $users->find()->count());
+
+        file_put_contents($csv, "email,nama,peran,aktif\nbukan-email,X,admin,1\n");
+        $this->exec('import_staff ' . $csv . ' --terapkan');
+        $this->assertExitError();
+        unlink($csv);
+    }
 }
