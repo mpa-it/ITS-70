@@ -15,7 +15,7 @@ $coverId = $a->cover_photo_id ?: ($photos[0]->id ?? null);
 <p class="ph__sub"><?= count($photos) ?> foto · <?= $a->published ? 'tayang di situs' : 'belum tayang' ?> · alamat <code>/galeri/<?= h($a->slug) ?></code></p></div>
 <div class="ph__actions"><?= $a->published && $photos ? '<a class="btn btn--ghost" href="/galeri/' . h($a->slug) . '" rel="noopener">' . $this->Icon->i('eye') . 'Lihat di situs</a>' : '' ?>
 <?php if ($canPublish) :
-    ?><?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/hapus', 'data-confirm' => 'Sembunyikan album ini dari situs dan panel?']) ?><button class="btn btn--ghost" type="submit"><?= $this->Icon->i('trash') ?>Sembunyikan album</button><?= $this->Form->end() ?><?php
+    ?><?= $this->Form->create(null, ['url' => '/admin/galeri/' . (int)$a->id . '/hapus', 'data-confirm' => 'Sembunyikan album ini dari situs dan panel?']) ?><button class="btn btn--ghost btn--ghost-danger" type="submit"><?= $this->Icon->i('trash') ?>Sembunyikan album</button><?= $this->Form->end() ?><?php
 endif; ?></div></header>
 <div class="dgrid">
   <div class="card">

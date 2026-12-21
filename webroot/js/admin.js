@@ -92,3 +92,20 @@
 })();
 
 /* Kode QR digambar oleh /js/qr.js (dipakai bersama halaman 2FA, undangan admin, dan undangan publik). */
+
+/* Menu tarik-turun (.menu): satu terbuka sekali; tutup saat klik di luar, Esc, atau memilih item. */
+(function () {
+  "use strict";
+  var menus = function () { return Array.prototype.slice.call(document.querySelectorAll("details.menu")); };
+  document.addEventListener("toggle", function (e) {
+    if (!e.target.matches || !e.target.matches("details.menu") || !e.target.open) { return; }
+    menus().forEach(function (m) { if (m !== e.target) { m.open = false; } });
+  }, true);
+  document.addEventListener("click", function (e) {
+    menus().forEach(function (m) { if (m.open && !m.contains(e.target)) { m.open = false; } });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") { return; }
+    menus().forEach(function (m) { if (m.open) { m.open = false; var s = m.querySelector("summary"); if (s) { s.focus(); } } });
+  });
+})();

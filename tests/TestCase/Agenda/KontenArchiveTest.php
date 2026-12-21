@@ -41,7 +41,7 @@ class KontenArchiveTest extends AppTestCase
         $i = $this->item('Konten Lama');
         $this->get('/admin/konten?tampil=daftar');
         $this->assertResponseContains('Konten Lama');
-        $this->assertResponseContains('Templat Excel');
+        $this->assertResponseContains('templat Excel');
         $this->get('/admin/konten/' . $i->id . '/arsip');
         $this->assertResponseCode(405);
         $this->post('/admin/konten/' . $i->id . '/arsip', ['back' => '/admin/konten']);

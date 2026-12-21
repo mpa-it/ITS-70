@@ -41,19 +41,33 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <p class="ph__sub">Rencana unggahan tim Media 70th: jadwal, pilar, kanal, PIC, dan status. Klik konten untuk mengubah<?= $canManage ? ', atau klik tanggal untuk menambah' : '' ?>.</p>
   </div>
   <div class="ph__actions">
-<?php $exUrl = static fn(string $fmt): string => str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null, 'format' => $fmt])); ?>
-    <a class="btn btn--ghost" href="<?= h($exUrl('csv')) ?>"><?= $this->Icon->i('download') ?>CSV</a>
-    <a class="btn btn--ghost" href="<?= h($exUrl('xlsx')) ?>"><?= $this->Icon->i('download') ?>Excel</a>
-    <a class="btn btn--ghost" href="<?= h($exUrl('pdf')) ?>"><?= $this->Icon->i('download') ?>PDF</a>
-<?php if ($canImport) : ?>
-    <a class="btn btn--ghost" href="/admin/konten/impor"><?= $this->Icon->i('upload') ?>Impor</a>
-    <a class="btn btn--ghost" href="/admin/konten/sinkron"><?= $this->Icon->i('layers') ?>Sinkronkan</a>
-<?php endif; ?>
+<?php
+$exUrl = static fn(string $fmt): string => str_replace('/admin/konten', '/admin/konten/ekspor', $url(['tampil' => null, 'bulan' => null, 'format' => $fmt]));
+echo $this->element('admin/menu', ['label' => 'Ekspor', 'icon' => 'download', 'items' => [
+    ['label' => 'Excel (.xlsx)', 'url' => $exUrl('xlsx'), 'icon' => 'file', 'hint' => 'Untuk diolah atau dibagikan ke tim'],
+    ['label' => 'PDF', 'url' => $exUrl('pdf'), 'icon' => 'file', 'hint' => 'Siap cetak, rapi untuk rapat'],
+    ['label' => 'CSV', 'url' => $exUrl('csv'), 'icon' => 'list', 'hint' => 'Data mentah untuk sistem lain'],
+]]);
+$dataItems = [];
+if ($canImport) {
+    $dataItems[] = ['label' => 'Impor kalender', 'url' => '/admin/konten/impor', 'icon' => 'upload', 'hint' => 'Unggah Excel/CSV; ada pratinjau sebelum disimpan'];
+    $dataItems[] = ['label' => 'Sinkronkan dengan berkas', 'url' => '/admin/konten/sinkron', 'icon' => 'layers', 'hint' => 'Bandingkan dengan berkas terbaru, pilih yang diterapkan'];
+}
+if ($canManage) {
+    $dataItems[] = ['label' => 'Unduh templat Excel', 'url' => '/admin/konten/templat', 'icon' => 'download', 'hint' => 'Berkas kosong siap diisi untuk kalender baru'];
+}
+if ($dataItems) {
+    echo $this->element('admin/menu', ['label' => 'Impor & templat', 'icon' => 'upload', 'items' => $dataItems]);
+}
+if ($canManage) {
+    echo $this->element('admin/menu', ['label' => 'Kelola', 'icon' => 'cog', 'items' => [
+        ['label' => 'Arsip', 'url' => '/admin/konten/arsip', 'icon' => 'layers', 'hint' => 'Konten lama dan yang dihapus, bisa dikembalikan'],
+        ['label' => 'Backup', 'url' => '/admin/konten/backup', 'icon' => 'shield', 'hint' => 'Salinan kalender dan arsip di server'],
+        ['label' => 'Pilar & PIC', 'url' => '/admin/konten/master', 'icon' => 'cog', 'hint' => 'Daftar pilihan untuk formulir dan filter'],
+    ]]);
+}
+?>
 <?php if ($canManage) : ?>
-    <a class="btn btn--ghost" href="/admin/konten/templat"><?= $this->Icon->i('download') ?>Templat Excel</a>
-    <a class="btn btn--ghost" href="/admin/konten/arsip"><?= $this->Icon->i('layers') ?>Arsip</a>
-    <a class="btn btn--ghost" href="/admin/konten/backup"><?= $this->Icon->i('download') ?>Backup</a>
-    <a class="btn btn--ghost" href="/admin/konten/master"><?= $this->Icon->i('cog') ?>Pilar &amp; PIC</a>
     <a class="btn btn--gold" href="/admin/konten/baru?back=<?= rawurlencode($self) ?>" data-dialog-open="dlg-add"><?= $this->Icon->i('plus') ?>Tambah konten</a>
 <?php endif; ?>
   </div>
