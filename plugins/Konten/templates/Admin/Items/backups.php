@@ -37,7 +37,10 @@ $this->assign('title', 'Backup Kalender Konten');
         <td><?= h($b['name']) ?></td>
         <td><?= h(date('d-m-Y H:i', $b['time'])) ?></td>
         <td><?= h(number_format($b['size'] / 1024, 1, ',', '.')) ?> KB</td>
-        <td><a class="linkbtn" href="/admin/konten/backup/unduh?berkas=<?= h(rawurlencode($b['name'])) ?>">Unduh</a></td>
+        <td class="cell-act"><?= $this->element('admin/rowact', ['who' => $b['name'],
+          'primary' => ['label' => 'Unduh', 'url' => '/admin/konten/backup/unduh?berkas=' . rawurlencode($b['name']), 'icon' => 'download'],
+          'items' => [['label' => 'Pulihkan dari backup ini', 'url' => '/admin/konten/backup/pulihkan?berkas=' . rawurlencode($b['name']), 'icon' => 'layers',
+              'hint' => 'Ada pratinjau dulu; tidak ada yang dihapus']]]) ?></td>
       </tr>
         <?php endforeach; ?>
     </tbody>

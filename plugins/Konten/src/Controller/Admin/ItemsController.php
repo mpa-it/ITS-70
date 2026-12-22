@@ -19,6 +19,7 @@ use Konten\Model\Table\ContentPillarsTable;
 use Konten\Service\ContentBackup;
 use Konten\Service\ContentExporter;
 use Konten\Service\ContentImporter;
+use Konten\Service\ContentRestore;
 use Konten\Service\ContentSync;
 use Konten\Service\ContentTemplate;
 use LogicException;
@@ -391,6 +392,57 @@ class ItemsController extends AppController
             $this->request->clientIp(),
         );
         $this->Flash->success('Backup ' . ContentBackup::KINDS[$kind] . ' dibuat: ' . $r['count'] . ' konten.');
+
+        return $this->redirect('/admin/konten/backup');
+    }
+
+    /** Pratinjau pemulihan: apa yang akan ditambahkan/dikembalikan dari satu berkas backup. Belum menyimpan apa pun. */
+    public function backupRestore(): void
+    {
+        $name = (string)$this->request->getQuery('berkas', '');
+        $path = (new ContentBackup())->path($name);
+        if ($path === null) {
+            throw new RecordNotFoundException('Backup tidak ditemukan.');
+        }
+        $restore = new ContentRestore();
+        try {
+            $data = $restore->load($path);
+        } catch (RuntimeException) {
+            throw new BadRequestException('Berkas backup tidak dapat dibaca.');
+        }
+        $this->set(['berkas' => $name, 'meta' => ['jenis' => (string)($data['jenis'] ?? ''), 'dibuat' => (string)($data['dibuat'] ?? '')],
+            'plan' => $restore->plan($data), 'modes' => ContentRestore::MODES]);
+    }
+
+    public function backupRestoreApply(): ?Response
+    {
+        $this->request->allowMethod(['post']);
+        $name = (string)$this->request->getData('berkas');
+        $mode = (string)$this->request->getData('mode');
+        $path = (new ContentBackup())->path($name);
+        if ($path === null || !isset(ContentRestore::MODES[$mode])) {
+            throw new BadRequestException('Permintaan pemulihan tidak valid.');
+        }
+        try {
+            $r = (new ContentRestore())->apply((new ContentRestore())->load($path), $mode);
+        } catch (RuntimeException) {
+            $this->Flash->error('Pemulihan gagal dan tidak mengubah data. Periksa berkas backup dan izin folder storage.');
+
+            return $this->redirect('/admin/konten/backup');
+        }
+        (new AuditLogger())->log(
+            'konten.backup_restored',
+            $this->currentUser()->id,
+            'ContentItems',
+            null,
+            [
+                'berkas' => $name, 'mode' => $mode, 'ditambah' => $r['inserted'], 'dikembalikan' => $r['updated'],
+                'dilewati' => $r['skipped'], 'cadangan' => $r['safety'],
+            ],
+            $this->request->clientIp(),
+        );
+        $this->Flash->success('Pemulihan selesai: ' . $r['inserted'] . ' ditambahkan, ' . $r['updated'] . ' dikembalikan, ' . $r['skipped']
+            . ' dilewati. Kondisi sebelumnya sudah dibackup otomatis.');
 
         return $this->redirect('/admin/konten/backup');
     }

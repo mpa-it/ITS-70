@@ -121,4 +121,52 @@ class KontenExportBackupTest extends AppTestCase
         $this->post('/admin/konten/backup/buat', ['jenis' => 'kalender']);
         $this->assertResponseCode(403);
     }
+
+    public function testRestoreAddsMissingAndRevertsChangedWithSafetyBackupAndNeverDeletes(): void
+    {
+        $keep = $this->item('Tetap Sama', '2027-08-01');
+        $gone = $this->item('Akan Hilang', '2027-08-02', ['notes' => 'isi asli']);
+        $chg = $this->item('Judul Asli', '2027-08-03');
+        $this->loginFully('admin');
+        $this->post('/admin/konten/backup/buat', ['jenis' => 'kalender']);
+        $name = (new ContentBackup())->list('kalender')[0]['name'];
+
+        $t = $this->getTableLocator()->get('Konten.ContentItems');
+        $t->deleteAll(['id' => $gone]); // hilang permanen
+        $t->updateAll(['title' => 'Judul Diubah', 'archived' => '2027-08-04 00:00:00'], ['id' => $chg]);
+        $extra = $this->item('Konten Baru Sesudah Backup', '2027-09-01');
+
+        $this->get('/admin/konten/backup/pulihkan?berkas=' . rawurlencode($name));
+        $this->assertResponseOk();
+        $this->assertResponseContains('Akan Hilang');
+        $this->assertResponseContains('Judul Asli');
+        $this->assertSame(0, $t->find()->where(['id' => $gone])->count(), 'pratinjau tidak mengubah data');
+
+        $this->post('/admin/konten/backup/pulihkan/simpan', ['berkas' => $name, 'mode' => 'hilang']);
+        $this->assertRedirect('/admin/konten/backup');
+        $this->assertSame('isi asli', $t->get($gone)->notes);
+        $this->assertSame('Judul Diubah', $t->get($chg)->title, 'mode hilang tidak menyentuh yang sudah ada');
+
+        $this->post('/admin/konten/backup/pulihkan/simpan', ['berkas' => $name, 'mode' => 'semua']);
+        $this->assertSame('Judul Asli', $t->get($chg)->title);
+        $this->assertNull($t->get($chg)->archived);
+        $this->assertSame($keep, $t->get($keep)->id);
+        $this->assertSame(1, $t->find()->where(['id' => $extra])->count(), 'konten baru tidak pernah dihapus');
+        $this->assertGreaterThanOrEqual(3, count((new ContentBackup())->list('kalender')), 'backup pengaman otomatis dibuat');
+        $this->assertSame(2, $this->getTableLocator()->get('AuditLogs')->find()->where(['action' => 'konten.backup_restored'])->count());
+
+        $this->post('/admin/konten/backup/pulihkan/simpan', ['berkas' => $name, 'mode' => 'aneh']);
+        $this->assertResponseCode(400);
+        $this->get('/admin/konten/backup/pulihkan?berkas=' . rawurlencode('../x.json'));
+        $this->assertResponseCode(404);
+    }
+
+    public function testMedkomCannotRestore(): void
+    {
+        $this->loginFully('medkom');
+        $this->get('/admin/konten/backup/pulihkan?berkas=konten-kalender-20270101-000000.json');
+        $this->assertResponseCode(403);
+        $this->post('/admin/konten/backup/pulihkan/simpan', ['berkas' => 'x', 'mode' => 'hilang']);
+        $this->assertResponseCode(403);
+    }
 }
