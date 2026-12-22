@@ -53,7 +53,12 @@ final class ContentBackup
             throw new RuntimeException('Backup gagal disusun.');
         }
         $dir = self::dir();
-        $name = 'konten-' . $kind . '-' . $now->format('Ymd-His') . '.json';
+        $base = 'konten-' . $kind . '-' . $now->format('Ymd-His');
+        $name = $base . '.json';
+        $n = 2;
+        while (is_file($dir . $name)) { // jangan pernah menimpa backup yang sudah ada (mis. dua backup dalam satu detik)
+            $name = $base . '-' . $n++ . '.json';
+        }
         $tmp = $dir . $name . '.tmp';
         if (file_put_contents($tmp, $json, LOCK_EX) === false || !rename($tmp, $dir . $name)) {
             throw new RuntimeException('Backup tidak dapat disimpan.');
@@ -71,7 +76,7 @@ final class ContentBackup
         foreach (glob(self::dir() . 'konten-' . $kind . '-*.json') ?: [] as $f) {
             $out[] = ['name' => basename($f), 'size' => (int)filesize($f), 'time' => (int)filemtime($f)];
         }
-        usort($out, static fn(array $a, array $b): int => strcmp($b['name'], $a['name']));
+        usort($out, static fn(array $a, array $b): int => strnatcmp($b['name'], $a['name']));
 
         return $out;
     }
@@ -79,7 +84,7 @@ final class ContentBackup
     /** Jalur berkas backup yang valid, atau null (nama di-whitelist ketat: tidak ada penelusuran folder). */
     public function path(string $name): ?string
     {
-        if (preg_match('/^konten-(kalender|arsip)-\d{8}-\d{6}\.json$/', $name) !== 1) {
+        if (preg_match('/^konten-(kalender|arsip)-\d{8}-\d{6}(-\d+)?\.json$/', $name) !== 1) {
             return null;
         }
         $p = self::dir() . $name;

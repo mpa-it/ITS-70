@@ -52,6 +52,7 @@ final class RequestPolicy implements RequestPolicyInterface
             'delete' => [self::SA, self::AD], 'archive' => [self::SA, self::AD], 'archived' => [self::SA, self::AD],
             'archiveBulk' => [self::SA, self::AD], 'restore' => [self::SA, self::AD], 'template' => [self::SA, self::AD],
             'backups' => [self::SA, self::AD], 'backupCreate' => [self::SA, self::AD], 'backupDownload' => [self::SA, self::AD],
+            'backupRestore' => [self::SA, self::AD], 'backupRestoreApply' => [self::SA, self::AD],
             'import' => self::AUTH, 'importApply' => self::AUTH, 'sync' => self::AUTH, 'syncApply' => self::AUTH,
         ],
         'Admin/Agendas' => ['index' => [self::SA, self::AD], 'edit' => [self::SA, self::AD], 'delete' => [self::SA, self::AD]],

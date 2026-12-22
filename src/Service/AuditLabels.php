@@ -24,7 +24,7 @@ final class AuditLabels
         'konten.archived' => 'Mengarsipkan konten', 'konten.archived_bulk' => 'Mengarsipkan kalender konten sampai tanggal tertentu',
         'konten.unarchived' => 'Mengembalikan konten dari arsip', 'konten.restored' => 'Memulihkan konten yang dihapus',
         'konten.exported' => 'Mengekspor kalender konten', 'konten.backup_created' => 'Membuat backup kalender konten',
-        'konten.backup_downloaded' => 'Mengunduh backup kalender konten',
+        'konten.backup_downloaded' => 'Mengunduh backup kalender konten', 'konten.backup_restored' => 'Memulihkan kalender konten dari backup',
         'konten.master' => 'Mengubah pilar/PIC', 'logo.content' => 'Mengubah konten identitas logo',
         'panitia.created' => 'Menambah anggota panitia', 'panitia.updated' => 'Mengubah anggota panitia', 'panitia.deleted' => 'Menyembunyikan anggota panitia',
         'proposal.uploaded' => 'Mengunggah proposal', 'proposal.downloaded' => 'Proposal diunduh',
