@@ -58,6 +58,9 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
 </form>
 
 <div class="card card--flush<?= $jenis === 'terhapus' ? ' card--deleted' : '' ?>">
+<?php if ($jenis === 'terhapus') : ?>
+  <p class="deletednote"><?= $this->Icon->i('shield') ?>Data terhapus: tidak tampil di kalender. Pulihkan untuk mengembalikannya.</p>
+<?php endif; ?>
 <?php if ($items === []) : ?>
   <div class="empty"><?= $this->Icon->i('layers') ?><p><strong><?= $jenis === 'arsip' ? 'Belum ada konten di arsip.' : 'Tidak ada konten yang dihapus.' ?></strong></p></div>
 <?php else : ?>

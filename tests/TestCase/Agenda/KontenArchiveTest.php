@@ -89,6 +89,7 @@ class KontenArchiveTest extends AppTestCase
         $this->get('/admin/konten/arsip?jenis=terhapus');
         $this->assertResponseContains('Terhapus Dulu');
         $this->assertResponseContains('card--deleted');
+        $this->assertResponseContains('Data terhapus');
         $this->post('/admin/konten/' . $i->id . '/pulihkan', ['jenis' => 'terhapus']);
         $this->assertNull($this->row($i->id)->deleted);
         $this->post('/admin/konten/' . $i->id . '/pulihkan', ['jenis' => 'terhapus']);

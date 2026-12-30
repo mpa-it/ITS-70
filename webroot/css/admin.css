@@ -627,11 +627,9 @@ html { scrollbar-gutter: stable; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* Arsip: tab "Terhapus" dan tabelnya diberi nada merah-redup yang halus sebagai pembeda */
+/* Arsip: tab "Terhapus" diberi nada coklat-merah redup; tabelnya tetap bergaya standar dengan penanda tipis */
 .seg a[aria-current="page"][data-tone="deleted"] { background: #8A4A44; }
 .card--deleted { border-top: 3px solid #D8A9A4; }
-.card--deleted thead th { background: #FBF1F0; color: #6E3A35; }
-.card--deleted tbody tr td { background: #FEF9F8; }
 .card--deleted tbody tr td:first-child { box-shadow: inset 3px 0 0 #E3B9B4; }
-.card--deleted tbody tr:hover td { background: #FBEFED; }
-.card--deleted .cell-title { color: #5B3733; }
+.deletednote { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .55rem 1.2rem; border-bottom: 1px solid var(--line); font-size: .8rem; color: #7A4640; }
+.deletednote .ico-svg { width: 15px; height: 15px; flex: none; }
