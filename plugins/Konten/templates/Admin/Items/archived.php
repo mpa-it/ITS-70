@@ -18,7 +18,7 @@ use App\Service\IdDate;
 use Konten\Model\Entity\ContentItem;
 
 $this->assign('title', 'Arsip Kalender Konten');
-$u = static fn(array $o): string => '/admin/konten/arsip?' . http_build_query(array_filter(['jenis' => $jenis, 'q' => $q] + $o, static fn($v): bool => $v !== '' && $v !== null));
+$u = static fn(array $o): string => '/admin/konten/arsip?' . http_build_query(array_filter(array_replace(['jenis' => $jenis, 'q' => $q], $o), static fn($v): bool => $v !== '' && $v !== null));
 $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(array_map(static fn(int $id): string => $pics[$id] ?? '', $i->picIdList())));
 ?>
 <header class="ph">

@@ -63,6 +63,22 @@ class KontenArchiveTest extends AppTestCase
         $this->assertContains('konten.unarchived', $logs);
     }
 
+    public function testArchivePageTabsLinkAcrossAndRowsHaveNoEmptyMenu(): void
+    {
+        $this->loginFully('super_admin');
+        $i = $this->item('Konten Arsip Tab');
+        $this->post('/admin/konten/' . $i->id . '/arsip', ['back' => '/admin/konten']);
+        $this->get('/admin/konten/arsip');
+        $this->assertResponseOk();
+        $this->assertResponseContains('Konten Arsip Tab');
+        // Tab "Terhapus" harus menuju jenis=terhapus (bukan tetap di arsip).
+        $this->assertResponseContains('href="/admin/konten/arsip?jenis=terhapus"');
+        // Aksi baris hanya satu tombol utama; tidak ada menu "Lainnya" kosong.
+        $this->assertResponseContains('Kembalikan');
+        $this->assertResponseNotContains('>Lainnya');
+        $this->assertResponseNotContains('menu--float');
+    }
+
     public function testDeletedItemsAreListedAndRestorable(): void
     {
         $this->loginFully('super_admin');

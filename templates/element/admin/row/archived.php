@@ -8,6 +8,7 @@
  */
 echo $this->element('admin/rowact', [
     'who' => $i->title,
+    'items' => [],
     'primary' => [
         'label' => $jenis === 'arsip' ? 'Kembalikan' : 'Pulihkan', 'post' => '/admin/konten/' . (int)$i->id . '/pulihkan', 'icon' => 'check',
         'fields' => ['jenis' => $jenis],

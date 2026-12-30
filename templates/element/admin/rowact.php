@@ -9,7 +9,8 @@
  * @var string $who nama baris, dibacakan pembaca layar (mis. judul konten)
  */
 $primary = $primary ?? null;
-$items = $items ?? [];
+// Hanya item menu yang valid: variabel tampilan halaman bernama $items (mis. daftar entitas) ikut terwarisi ke elemen.
+$items = array_values(array_filter((array)($items ?? []), static fn($it): bool => is_array($it) && isset($it['label'])));
 $who = (string)($who ?? '');
 $sr = $who !== '' ? '<span class="visually-hidden"> ' . h($who) . '</span>' : '';
 $form = function (array $it, string $btnClass, bool $icon) use ($sr): string {
