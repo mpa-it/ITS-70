@@ -133,3 +133,26 @@
   window.addEventListener("scroll", closeFloat, { passive: true, capture: true });
   window.addEventListener("resize", closeFloat);
 })();
+
+/* Pindah tab/halaman pada daftar yang sama: pertahankan posisi gulir agar tidak melompat ke atas. */
+(function () {
+  "use strict";
+  var KEY = "adm.keepscroll";
+  try {
+    var saved = JSON.parse(window.sessionStorage.getItem(KEY) || "null");
+    if (saved && saved.path === window.location.pathname && typeof saved.y === "number") {
+      window.sessionStorage.removeItem(KEY);
+      window.scrollTo(0, saved.y);
+    }
+  } catch (err) { /* sessionStorage tidak tersedia: abaikan */ }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[data-keepscroll]") : null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+    try {
+      var u = new URL(a.href, window.location.href);
+      if (u.pathname === window.location.pathname) {
+        window.sessionStorage.setItem(KEY, JSON.stringify({ path: u.pathname, y: window.scrollY }));
+      }
+    } catch (err) { /* abaikan */ }
+  });
+})();

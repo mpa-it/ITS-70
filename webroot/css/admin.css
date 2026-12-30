@@ -614,3 +614,24 @@ td.cell-act { width: 1%; white-space: nowrap; text-align: right; }
 .menu__item--danger:hover { background: #FDF1F0; }
 .mlist li > .rowact { margin-left: auto; }
 @media (max-width: 640px) { .rowact { flex-wrap: wrap; } }
+
+/* Transisi halus: tanpa lompatan layout, scroll, atau kemunculan menu mendadak */
+html { scrollbar-gutter: stable; }
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .14s; animation-timing-function: ease-out; }
+.seg a { transition: background-color .16s ease, color .16s ease; }
+.menu[open] > .menu__list { animation: menu-in .14s ease-out; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] > .menu__list { animation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Arsip: tab "Terhapus" dan tabelnya diberi nada merah-redup yang halus sebagai pembeda */
+.seg a[aria-current="page"][data-tone="deleted"] { background: #8A4A44; }
+.card--deleted { border-top: 3px solid #D8A9A4; }
+.card--deleted thead th { background: #FBF1F0; color: #6E3A35; }
+.card--deleted tbody tr td { background: #FEF9F8; }
+.card--deleted tbody tr td:first-child { box-shadow: inset 3px 0 0 #E3B9B4; }
+.card--deleted tbody tr:hover td { background: #FBEFED; }
+.card--deleted .cell-title { color: #5B3733; }

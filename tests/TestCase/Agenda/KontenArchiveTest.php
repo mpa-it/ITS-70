@@ -77,6 +77,8 @@ class KontenArchiveTest extends AppTestCase
         $this->assertResponseContains('Kembalikan');
         $this->assertResponseNotContains('>Lainnya');
         $this->assertResponseNotContains('menu--float');
+        $this->assertResponseNotContains('card--deleted');
+        $this->assertResponseContains('data-keepscroll');
     }
 
     public function testDeletedItemsAreListedAndRestorable(): void
@@ -86,6 +88,7 @@ class KontenArchiveTest extends AppTestCase
         $this->post('/admin/konten/' . $i->id . '/hapus', ['back' => '/admin/konten']);
         $this->get('/admin/konten/arsip?jenis=terhapus');
         $this->assertResponseContains('Terhapus Dulu');
+        $this->assertResponseContains('card--deleted');
         $this->post('/admin/konten/' . $i->id . '/pulihkan', ['jenis' => 'terhapus']);
         $this->assertNull($this->row($i->id)->deleted);
         $this->post('/admin/konten/' . $i->id . '/pulihkan', ['jenis' => 'terhapus']);

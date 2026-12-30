@@ -47,8 +47,8 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
 <div class="viewbar">
   <p class="muted"><?= (int)$count ?> konten<?= $q !== '' ? ' sesuai pencarian' : '' ?>.</p>
   <nav class="seg" aria-label="Jenis">
-    <a href="<?= h($u(['jenis' => 'arsip', 'hal' => null])) ?>"<?= $jenis === 'arsip' ? ' aria-current="page"' : '' ?>>Arsip (<?= (int)$arsipN ?>)</a>
-    <a href="<?= h($u(['jenis' => 'terhapus', 'hal' => null])) ?>"<?= $jenis === 'terhapus' ? ' aria-current="page"' : '' ?>>Terhapus (<?= (int)$hapusN ?>)</a>
+    <a href="<?= h($u(['jenis' => 'arsip', 'hal' => null])) ?>" data-keepscroll<?= $jenis === 'arsip' ? ' aria-current="page"' : '' ?>>Arsip (<?= (int)$arsipN ?>)</a>
+    <a href="<?= h($u(['jenis' => 'terhapus', 'hal' => null])) ?>" data-keepscroll data-tone="deleted"<?= $jenis === 'terhapus' ? ' aria-current="page"' : '' ?>>Terhapus (<?= (int)$hapusN ?>)</a>
   </nav>
 </div>
 <form class="toolbar" method="get" action="/admin/konten/arsip" role="search" aria-label="Cari di arsip">
@@ -57,7 +57,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
   <button class="btn" type="submit"><?= $this->Icon->i('filter') ?>Cari</button>
 </form>
 
-<div class="card card--flush">
+<div class="card card--flush<?= $jenis === 'terhapus' ? ' card--deleted' : '' ?>">
 <?php if ($items === []) : ?>
   <div class="empty"><?= $this->Icon->i('layers') ?><p><strong><?= $jenis === 'arsip' ? 'Belum ada konten di arsip.' : 'Tidak ada konten yang dihapus.' ?></strong></p></div>
 <?php else : ?>
@@ -81,7 +81,7 @@ $picNames = static fn(ContentItem $i): string => implode(', ', array_filter(arra
     <?php if ($pages > 1) : ?>
   <div class="pager"><span>Halaman <?= (int)$page ?> dari <?= (int)$pages ?></span><nav aria-label="Halaman">
         <?php for ($p = 1; $p <= $pages; $p++) :
-            ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($u(['hal' => $p])) . '">' . $p . '</a>' ?><?php
+            ?><?= $p === $page ? '<span class="is-cur" aria-current="page">' . $p . '</span>' : '<a href="' . h($u(['hal' => $p])) . '" data-keepscroll>' . $p . '</a>' ?><?php
         endfor; ?></nav></div>
     <?php endif; ?>
 <?php endif; ?>
